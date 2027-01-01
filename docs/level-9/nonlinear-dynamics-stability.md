@@ -94,6 +94,8 @@ A constant-power load presents $Z_{in} = -V^2/P$ to its source.
 
 ## Cascaded converter stability
 
+A cascade is checked interface by interface. Each interface needs its own source and load impedances, and a change in one converter can move the impedance seen at another. **Worked example 516.** If the first converter's output impedance rises from $0.5$ to $2\ \Omega$ through a control change, the ratio at the next interface falls from $8$ to $2$, so the margin shrinks even though the converter is still stable alone.
+
 In a chain of converters, every interface must satisfy the impedance criterion.
 
 **Worked example 470.** An interface with $|Z_o| = 0.5\ \Omega$ and $|Z_{in}| = 4\ \Omega$ has a ratio of $8$, so it passes. The other interfaces in the chain need the same check.

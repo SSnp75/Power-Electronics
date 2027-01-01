@@ -24,6 +24,8 @@ A direct-bonded copper (DBC) substrate bonds copper sheets to a ceramic. An acti
 
 ## Double-sided cooling
 
+Removing heat from both faces of a die gives two parallel thermal paths, so the resistances combine as $R_{total} = R_1R_2/(R_1 + R_2)$. **Worked example 515.** A top path of $1\ \text{K/W}$ and a bottom path of $1.5\ \text{K/W}$ give $R_{total} = 1.5/2.5 = 0.6\ \text{K/W}$, which is $40\%$ below the better single path. The gain is largest when the two paths are close in value.
+
 Double-sided cooling removes heat from both faces of the die. The two paths run in parallel, so the combined thermal resistance is
 
 $$
@@ -45,6 +47,8 @@ A press-pack device has no bond wires. A mechanical clamp presses the die betwee
 An embedded module places the die inside the PCB or a laminated substrate. Its interconnects are short and the parasitic inductance is low. Heat must leave through the board, so the thermal vias and copper planes in [PCB design](../level-6/pcb-design.md) become part of the power path.
 
 ## Parasitic extraction and package inductance optimization
+
+A field solver extracts inductance from the flux linked by the loop: $L = \Phi/I$. **Worked example 514.** A loop linking $2\ \text{nWb}$ of flux per ampere has $L = 2\ \text{nH}$. Optimization shortens the loop, paralleling the current paths to split it, and placing the decoupling capacitor close to the module, and each change is checked by extracting again.
 
 The package's loop inductance sets the overshoot on each switching edge, as in worked example 126 of [Power device physics](../level-2/power-device-physics.md). Extract the inductance from the layout or the package model, then compare it with the device's voltage margin. Reduce it by shortening the loop, paralleling the current paths, and placing the decoupling capacitor close to the module.
 

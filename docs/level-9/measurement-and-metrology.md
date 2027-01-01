@@ -68,6 +68,8 @@ $$
 
 ## Wide-bandgap device characterization
 
+Wide-bandgap devices switch at edges so fast that the measurement path dominates the result. Characterize them with a short probe loop, a current sensor sized for the edge, and a fixed gate resistor. Record the gate resistor, bus voltage, load current, and junction temperature with each switching-energy result, because changing any of them changes the energy.
+
 WBG devices switch at high $dv/dt$ and $di/dt$, so the measurement system adds error. Keep the probe loop small, use a current probe with enough bandwidth, and deskew the channels. Compare measurements at the same gate resistor, bus voltage, and temperature, because each changes the result.
 
 ## Oscilloscope deskew and uncertainty
@@ -90,15 +92,21 @@ A power analyzer's accuracy is typically stated as a percentage of reading plus 
 
 ## Calorimetric loss measurement
 
+The accuracy of a calorimetric measurement depends on how well the temperature rise is resolved. **Worked example 510.** A temperature rise of $0.5\ \text{K}$ read with a $0.01\ \text{K}$ resolution carries a $2\%$ uncertainty, since $0.01/0.5 = 2\%$. A longer flow, which raises the rise, or a better sensor reduces that uncertainty. Calibrate the calorimeter with a known heater before trusting its losses.
+
 A calorimeter measures the heat a converter produces. For a liquid loop, the heat is $P = \dot m c_p \Delta T$.
 
 **Worked example 416.** Water at $0.1\ \text{kg/s}$ with an outlet-inlet rise of $0.5\ \text{K}$ carries $P = 0.1\cdot4186\cdot0.5 = 209\ \text{W}$ of heat. A calorimeter measures total loss directly, without the error of summing individual loss terms.
 
 ## Frequency-response analyzers
 
+A frequency-response analyzer sweeps its injection frequency on a logarithmic grid. **Worked example 509.** A sweep from $10\ \text{Hz}$ to $1\ \text{MHz}$ covers five decades. At $100$ points per decade it takes $500$ points, and each point needs enough cycles at its frequency to settle, so low frequencies take the longest.
+
 A frequency-response analyzer injects a small sinusoid into the loop and measures the response at each frequency, giving the loop gain $T(j\omega)$ directly. Inject at a point where the loop is closed, keep the amplitude small enough to stay linear, and choose the injection point so that the measured loop is the true loop.
 
 ## Control-loop injection measurements
+
+A small perturbation is injected at the control input, and the loop gain is the ratio of the returned signal to the injected one. **Worked example 508.** An injection of $10\ \text{mV}$ that returns as $50\ \text{mV}$ at the error node gives $|T| = 5$, or $20\log_{10}5 = 14\ \text{dB}$ of loop gain at that frequency. Repeat the measurement across the band to obtain crossover and phase margin.
 
 Inject a perturbation at the control input, measure the output, and compute $T = -v_{meas}/v_{inj}$ for a voltage-mode loop. Check the measured phase margin against a model before you trust either one.
 
@@ -124,21 +132,29 @@ A differential probe reads the difference between two nodes. Its common-mode rej
 
 ## High-bandwidth current probes
 
+A probe also adds a propagation delay and a skew relative to the voltage probe. The delay does not change the amplitude, but it shifts the current waveform in time, which changes the computed power at each edge. Measure the skew with a known fixture and correct it before computing switching energy.
+
 A current probe's bandwidth sets the fastest edge it can resolve. The rule of thumb is $f_{BW} \approx 0.35/t_{rise}$.
 
 **Worked example 465.** A current probe must resolve a $5\ \text{ns}$ rise, so it needs about $0.35/5\ \text{ns} = 70\ \text{MHz}$ of bandwidth.
 
 ## Rogowski coils
 
+The integrator that recovers the current has a time constant $\tau = RC$. For the output to track a pulse of duration $t_p$ without drooping, $\tau$ must be much longer than $t_p$. **Worked example 506.** An integrator with $\tau = 10\ \text{ms}$ tracking a $20\ \mu\text{s}$ pulse loses only about $t_p/\tau = 0.2\%$ of the reading to droop, which is acceptable for a pulse measurement.
+
 A Rogowski coil outputs $v = M\,di/dt$, so the current is recovered by integration: $i(t) = \frac{1}{M}\int v\,dt$. Its open core makes it suitable for high currents, and its output needs an integrator with a stable reference.
 
 ## Precision shunt measurement
+
+At high frequency a shunt's own inductance adds an impedance that can exceed its resistance. **Worked example 507.** A $2\ \text{m}\Omega$ shunt with $10\ \text{nH}$ of self-inductance at $1\ \text{MHz}$ has reactance $X = 2\pi\cdot10^{6}\cdot10\times10^{-9} = 0.063\ \Omega$, about $31$ times its resistance. The shunt then measures the impedance of the path, not the current alone, so use a current sensor with a bandwidth suited to the frequency.
 
 A shunt measures current as $V = IR$. Its accuracy depends on its tolerance, tempco, and inductance.
 
 **Worked example 466.** A $2\ \text{m}\Omega$ shunt at $50\ \text{A}$ reads $100\ \text{mV}$. A $0.05\%$ tolerance on the resistance adds $0.05\%\cdot100\ \text{mV} = 0.05\ \text{mV}$ of reading error, before the temperature effect.
 
 ## Double-pulse testing
+
+The test runs in four steps: the first pulse charges the inductor to the target current, the gate turns off and the freewheel path carries that current, the second pulse turns the device on while the current is measured, and the voltage and current are logged together. Deskew the channels first, and hold the gate resistor, bus voltage, and temperature fixed across runs, because each one changes $E_{on}$ and $E_{off}$.
 
 Double-pulse testing applies two pulses. The first charges the inductor to the test current, and the second is the measured switching event.
 

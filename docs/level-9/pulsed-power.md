@@ -38,6 +38,8 @@ Pulse switches must hold the full voltage off and then conduct a large current o
 
 ## Pulsed capacitor discharge
 
+**Worked example 512.** A $1\ \mu\text{F}$ capacitor charged to $1\ \text{kV}$ discharging through $10\ \Omega$ has a time constant $\tau = RC = 10\ \mu\text{s}$ and an initial current $V/R = 100\ \text{A}$. The current decays with that time constant, so the pulse is roughly $3\tau = 30\ \mu\text{s}$ long.
+
 A capacitor discharging through a resistance $R$ has a time constant $\tau = RC$. For a short pulse, the discharge current starts at $V/R$ and decays exponentially.
 
 ## High-current pulse measurement
@@ -53,6 +55,8 @@ A pulsed current of tens of kiloamperes can be measured with a Rogowski coil or 
 Solid-state pulsed switches use stacks of devices with balanced voltage and current, and they are limited by the device's dynamic ratings. Their advantage is long life and high repetition rate.
 
 ## Repetitive pulse operation
+
+**Worked example 511.** A $2\ \text{J}$ pulse at $500\ \text{Hz}$ is $1\ \text{kW}$ of average power. A $100\ \mu\text{s}$ pulse at that rate has a duty cycle of $500\cdot100\times10^{-6} = 5\%$. The duty cycle sets how much of the time the load is energized, and the average power sets the heat the supply must remove.
 
 Average power is the energy per pulse times the repetition rate:
 

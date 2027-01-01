@@ -24,6 +24,8 @@ Corona is a discharge at a high-field point in air that ionizes the gas without 
 
 ## High-voltage switching transients
 
+Long cables reflect fast edges. The round-trip delay of a cable of length $\ell$ is $T = 2\ell/v$, and a reflection at the far end doubles the voltage when the load is open. **Worked example 513.** A $20\ \text{m}$ cable with propagation velocity $2\times10^8\ \text{m/s}$ has a round trip of $2\cdot20/(2\times10^8) = 200\ \text{ns}$. An edge shorter than that reaches the far end as a separate wave and can overshoot, which is why short edges need short leads or termination.
+
 Switching a high-voltage circuit changes the voltage across the insulation quickly. The transient voltage across a series inductance is $V = L\,di/dt$, as for the loop inductance in [PCB design](../level-6/pcb-design.md). A large bus or a long cable can add a reflection that doubles the voltage at the far end.
 
 ## Series-connected semiconductor devices
