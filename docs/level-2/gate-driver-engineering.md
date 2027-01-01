@@ -130,6 +130,8 @@ In an isolated driver, common-mode transient immunity (CMTI) is the rate of chan
 
 ## Gate-driver PCB layout
 
+**Worked example 101.** A gate loop with a $10\ \text{mm}$ run, $1\ \text{mm}$ spacing between the gate and return traces, and $5\ \text{mm}$ trace width has inductance $L \approx \mu_0\, l\, d/w = 1.2566\times10^{-6}\cdot0.01\cdot0.2 = 2.5\ \text{nH}$. With $C_{iss} = 1\ \text{nF}$ it rings at about $1/(2\pi\sqrt{2.5\times10^{-9}\cdot10^{-9}}) \approx 100\ \text{MHz}$. Keeping the gate trace and its return together and short is the main way to lower this inductance.
+
 Keep the driver close to the switch, with a short, tight loop from the driver output through the gate resistor to the gate and back to the source. Route the gate loop away from the power loop. Decouple the driver supply with a local capacitor placed right at the driver's supply pins. Use a Kelvin source connection where the package has one, as on the [PCB design](../level-6/pcb-design.md) page.
 
 ## Practice problems
