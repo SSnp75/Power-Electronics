@@ -17,6 +17,8 @@ $$
 
 Every nodal and mesh method below is KCL or KVL written for a particular set of unknowns.
 
+**Worked example 0.** Three resistors $R_1 = 2\ \Omega$, $R_2 = 4\ \Omega$, and $R_3 = 6\ \Omega$ are in series across $12\ \text{V}$. The series current is $I = 12/12 = 1\ \text{A}$. KVL around the loop gives the voltage drops $2\ \text{V}$, $4\ \text{V}$, and $6\ \text{V}$, which sum to $12\ \text{V}$. KCL holds at each junction because the same $1\ \text{A}$ enters and leaves each node.
+
 ## Nodal analysis
 
 Choose a reference (ground) node and write KCL at each other node, with currents written as voltage differences divided by resistance.

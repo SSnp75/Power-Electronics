@@ -24,7 +24,9 @@ The gate loop carries the switching charge to and from the gate. If the gate dri
 
 ## Kelvin connections
 
-A Kelvin source pin carries only gate current. The power current flows through a separate pin. This removes the common-source inductance from the gate loop. Use Kelvin connections for current sensing as well: route the sense lines from the sense-resistor pads, not from the main current path.
+A Kelvin source pin carries only gate current. Without a Kelvin pin, the power-source current flows through the package's common-source inductance, $L_s$, and the drop $L_s\,di/dt$ opposes the gate drive.
+
+**Worked example 0c.** With $L_s = 5\ \text{nH}$ and $di/dt = 2\ \text{A/ns}$, the common-source drop is $5\times10^{-9}\cdot2\times10^{9} = 10\ \text{V}$. The gate sees a voltage that is $10\ \text{V}$ lower than the driver output during the fast edge, which slows turn-on and can cause turn-off ringing. A Kelvin connection removes this drop from the gate loop. The power current flows through a separate pin. This removes the common-source inductance from the gate loop. Use Kelvin connections for current sensing as well: route the sense lines from the sense-resistor pads, not from the main current path.
 
 ## Current-sense routing
 

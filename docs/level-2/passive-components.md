@@ -78,7 +78,13 @@ A class II ceramic (X7R or X5R) can lose a large share of its rated capacitance 
 
 ## Common-mode and differential-mode chokes
 
-A common-mode choke has two windings on one core, wound so that differential current flux cancels. It presents high impedance to common-mode current and little impedance to the differential line current. A differential-mode inductor is a plain inductor in the line. The choke, together with the X and Y capacitors, forms the EMI filter covered in [Level 6](../level-6/thermal-emi-reliability.md).
+A common-mode choke has two windings on one core, wound so that differential current flux cancels. Its impedance to common-mode current is the inductive reactance of its common-mode inductance $L_{cm}$:
+
+$$
+|Z_{cm}| = 2\pi f L_{cm}
+$$
+
+**Worked example 0b.** A $1\ \text{mH}$ common-mode choke at $150\ \text{kHz}$ presents $|Z_{cm}| = 2\pi\cdot150\times10^{3}\cdot10^{-3} = 942\ \Omega$ to common-mode current. Compared with a $50\ \Omega$ source and load, the choke attenuates common-mode noise strongly at this frequency. The differential current sees only the leakage inductance, which is much smaller, so the line current is barely affected. It presents high impedance to common-mode current and little impedance to the differential line current. A differential-mode inductor is a plain inductor in the line. The choke, together with the X and Y capacitors, forms the EMI filter covered in [Level 6](../level-6/thermal-emi-reliability.md).
 
 ## Polymer capacitors
 

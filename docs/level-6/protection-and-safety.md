@@ -27,7 +27,9 @@ The blanking time must be longer than the normal turn-on voltage fall. Too short
 
 ## Overtemperature protection
 
-A temperature sensor on the heatsink or inside the module reports to the controller. The controller reduces power at a warning threshold and shuts down at a fault threshold, with hysteresis so the unit does not oscillate. Use the sensor location that tracks the hottest device, not the nearest convenient point.
+A temperature sensor on the heatsink or inside the module reports to the controller.
+
+**Worked example 0d.** A controller uses warning, shutdown, and restart thresholds of $100\ \text{°C}$, $115\ \text{°C}$, and $95\ \text{°C}$. At $100\ \text{°C}$ it derates the power limit. At $115\ \text{°C}$ it shuts the converter down. It restarts only after the sensor falls back to $95\ \text{°C}$. The $20\ \text{°C}$ gap between shutdown and restart prevents the unit from cycling on and off around a single threshold. The controller reduces power at a warning threshold and shuts down at a fault threshold, with hysteresis so the unit does not oscillate. Use the sensor location that tracks the hottest device, not the nearest convenient point.
 
 ## Inrush and precharge
 

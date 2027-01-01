@@ -90,6 +90,14 @@ $$
 
 A desaturation detector senses the device's on-state voltage and turns the device off when it rises past a threshold, as covered in [Protection and safety](../level-6/protection-and-safety.md). The detector needs a blanking time to ignore the normal turn-on transient.
 
+The blanking capacitor $C_{blank}$ is charged by a constant current $I_{charge}$ that starts when the device turns on. Blanking ends when the capacitor reaches the comparator threshold $\Delta V$:
+
+$$
+t_{blank} = \frac{C_{blank}\,\Delta V}{I_{charge}}
+$$
+
+**Worked example 0a.** With $C_{blank} = 100\ \text{pF}$, $\Delta V = 7\ \text{V}$, and $I_{charge} = 250\ \mu\text{A}$, the blanking time is $t_{blank} = 100\times10^{-12}\cdot7/(250\times10^{-6}) = 2.8\ \mu\text{s}$. Any fault detected after this time trips the device. Choose a blanking time longer than the slowest normal turn-on voltage fall, and shorter than the device's short-circuit withstand time.
+
 ## Soft turn-off
 
 A fast turn-off produces a large $di/dt$ and a voltage overshoot at the device, $V = L\,di/dt$. Soft turn-off slows the final part of the turn-off, either by a second, higher gate resistor or by a controlled gate voltage, so the overshoot stays within the device rating. It costs turn-off loss, and it is the trade-off to weigh in each design.
