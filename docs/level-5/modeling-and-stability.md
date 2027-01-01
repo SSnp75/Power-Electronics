@@ -4,6 +4,8 @@ A control design starts from a model of the converter. This page covers how that
 
 ## Switched circuit models
 
+**Worked example 137.** A buck's switch node sits at $V_{in} = 12\ \text{V}$ when the switch conducts and at $0\ \text{V}$ when it does not. With $D = 0.4$, the average switch-node voltage is $0.4\cdot12 = 4.8\ \text{V}$.
+
 In each switch state, the converter is a linear circuit. A buck has one circuit with the switch on and one with the switch off. The instantaneous behavior switches between the two, which is too fast to control directly.
 
 ## State-space averaging
@@ -23,6 +25,8 @@ $$
 These are the large-signal averaged equations. They are nonlinear because $D$ multiplies $V_{in}$, and they hold as long as the converter stays in continuous conduction and the switching frequency is well above the loop bandwidth.
 
 ## Circuit averaging
+
+**Worked example 138.** The averaged switch-node voltage from worked example 137 is $D\,V_{in} = 4.8\ \text{V}$. The averaged circuit therefore replaces the switch and diode with a controlled source of value $D\,V_{in}$, and it reproduces the average behavior of the switched circuit.
 
 Circuit averaging replaces the switch and diode with an averaged model, such as the PWM switch model. It gives the same result as state-space averaging in a form that maps onto circuit simulation, and it is the usual way to build a small-signal model in a simulator.
 
@@ -81,6 +85,8 @@ A crossover near $40$ kHz would suffer large phase lag from the RHP zero. Design
 A continuous-time model uses $s$ as its variable, and a discrete-time model uses $z$ with a sample period $T_s$. A digital controller samples the output, so its loop is a discrete-time system even if the plant is continuous.
 
 ## Nonlinear and large-signal models
+
+**Worked example 139.** A buck with a $5\ \text{A}$ current limit that is asked to supply $6\ \text{A}$ cannot hold its output. The output sags until the average current equals the limit, and the large-signal model predicts that sag. A small-signal model linearized at the $6\ \text{A}$ point would not show the limit at all.
 
 Large-signal models capture the behavior far from the operating point: current limit, saturation of the magnetic component, and mode changes between CCM and DCM. Use them to check startup, load steps, and faults, which small-signal models cannot predict.
 

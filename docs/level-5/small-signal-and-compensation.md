@@ -55,6 +55,8 @@ Place the compensator zeros near the LC resonance, and place the poles near $f_{
 
 ## Current-mode control
 
+**Worked example 140.** In peak current mode the inner loop turns the LC double pole into a single pole at the load. With $R = 2\ \Omega$ and $C = 100\ \mu\text{F}$, that pole is at $f_p = 1/(2\pi RC) = 1/(2\pi\cdot2\times10^{-4}) = 796\ \text{Hz}$.
+
 Peak current-mode control adds an inner current loop. This turns the output LC double pole into a single pole near the load pole, which simplifies compensation. The trade-off is subharmonic oscillation at duty cycles above 50%, which requires slope compensation.
 
 ## Digital control delay

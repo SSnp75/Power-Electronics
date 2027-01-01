@@ -10,6 +10,8 @@ For a loop gain $T(s)$, the closed-loop response to a disturbance is reduced by 
 
 ## Voltage-mode control
 
+**Worked example 133.** A voltage-mode PWM compares a control voltage with a $2\ \text{V}$ ramp, so $D = V_c/2$. At $V_c = 1.0\ \text{V}$, $D = 0.5$. A $10\%$ rise in $V_c$ to $1.1\ \text{V}$ gives $D = 0.55$, a $10\%$ rise in duty.
+
 Voltage-mode control compares the output voltage with a reference and sets the duty cycle through a PWM comparator and a ramp. The plant has an LC double pole, so the compensator must supply phase lead near crossover. It is simple, but the loop gain depends on input voltage, which requires line feedforward for good line regulation.
 
 ## Peak current-mode control
@@ -33,6 +35,8 @@ $$
 Average current-mode control measures the average inductor current with a sense amplifier and regulates it through an error amplifier. No peak-to-average error remains, and subharmonic oscillation does not arise in the same way. The loop bandwidth is set by the current loop and the outer voltage loop, and the design needs a well-designed current sense with bandwidth well above the loop crossover.
 
 ## Valley current-mode control
+
+**Worked example 134.** The switch turns on when the valley current falls to the control level $I_c = 2.0\ \text{A}$. With a ripple of $\Delta I = 1.0\ \text{A}$, the current peaks at $2.0 + 1.0 = 3.0\ \text{A}$, and the average inductor current is about $I_c + \Delta I/2 = 2.5\ \text{A}$.
 
 Valley current-mode control samples the current at the valley of the ripple, and the switch turns on when the current falls to the control level. Its limitation is the maximum duty cycle, which is set by the current at the valley. It suits converters that operate at low duty cycle.
 
@@ -80,9 +84,13 @@ Feedforward adjusts the control from a measured disturbance, before the output r
 
 ## Cascaded control loops
 
+**Worked example 135.** An outer voltage loop at $5\ \text{kHz}$ with an inner current loop at $50\ \text{kHz}$ has a bandwidth ratio of $10$, which meets the rule of five. If the inner loop were moved to $15\ \text{kHz}$, the ratio would drop to $3$, and the two loops would interact.
+
 A cascaded loop nests an inner loop inside an outer loop. A common example is a voltage outer loop feeding a current inner loop, as in peak or average current-mode control. The inner loop must be much faster than the outer, typically at least five times faster, so that the two loops do not interact.
 
 ## Open-loop control and Type I compensators
+
+**Worked example 136.** A Type I compensator $K/s$ contributes $-90^\circ$ of phase at every frequency. A plant that already has $-90^\circ$ at crossover gives a total of $-180^\circ$, which leaves zero phase margin. The Type I compensator therefore suits plants whose lag near crossover is small.
 
 Open-loop control sets the duty cycle from a table or a feedforward formula and never measures the output. It is fast and simple, and it suits a converter whose load and input are nearly constant. Its error depends entirely on the plant's repeatability. A Type I compensator, the integrator described above, is the simplest closed-loop option and is used when the plant's phase lag near crossover is small.
 

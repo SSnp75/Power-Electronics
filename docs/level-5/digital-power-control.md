@@ -4,6 +4,8 @@ A digital controller replaces the analog compensator with code running on a micr
 
 ## Architecture
 
+**Worked example 127.** A loop at $500\ \text{kHz}$ with $0.2\ \mu\text{s}$ of sampling and $0.8\ \mu\text{s}$ of computation has a delay of $1.0\ \mu\text{s}$, half a switching period. At $f_c = 50\ \text{kHz}$ the phase lag is $360\cdot50\times10^{3}\cdot1\times10^{-6} = 18^\circ$.
+
 A digital power loop has four parts:
 
 1. **Sampling:** an ADC measures the output voltage or inductor current.
@@ -67,9 +69,13 @@ A control loop runs in an interrupt that fires at the PWM rate. Its execution ti
 
 ## Digital current-mode and voltage-mode control
 
+**Worked example 128.** A digital current loop inside a digital voltage loop adds both delays. If each loop has the $18^\circ$ lag from worked example 127 at $50\ \text{kHz}$, the outer loop has $36^\circ$ less phase than its analog counterpart, which must come from the compensator.
+
 Digital voltage-mode control uses one loop on the output voltage. Digital current-mode control adds an inner current loop, the same as analog current mode, and the inner loop's delay adds to the total.
 
 ## Adaptive control
+
+**Worked example 129.** An estimator updates an inductance estimate from the prediction error. For a nominal $10\ \mu\text{H}$, the estimate is bounded to $\pm20\%$, between $8$ and $12\ \mu\text{H}$. An estimate of $13\ \mu\text{H}$ hits the bound, so the controller stops adapting and raises a fault instead of trusting a drifted model.
 
 Adaptive control updates its parameters from measurement. It can track a changing load, a drifting inductance, or a capacitor's aging. Its risk is instability if the parameter estimate is wrong, so bound the parameter range and check stability over the full range.
 
@@ -91,15 +97,21 @@ where $L_o$ sets how fast the estimate converges. Observers let a design drop a 
 
 ## Fault detection
 
+**Worked example 130.** A $5\ \text{V}$ reference ADC channel has a plausibility window of $\pm0.1\ \text{V}$. A reading of $4.98\ \text{V}$ passes, and $5.4\ \text{V}$ fails and raises a fault. A stuck sensor shows as a value that does not change over $N$ samples. At $1\ \text{kHz}$ sampling with $N = 100$, a stuck channel is detected within $0.1\ \text{s}$.
+
 Digital control can detect faults from the measured signals. Examples include overcurrent trends, output voltage that does not track the reference, and an ADC reading that is stuck or out of range. A fault detector should be tested with injected faults, not only with normal operation.
 
 ## Telemetry and firmware validation
+
+**Worked example 131.** A control interrupt with a $2\ \mu\text{s}$ period and a measured worst-case jitter of $0.1\ \mu\text{s}$ has jitter at $0.1/2 = 5\%$ of the period. Validate the worst-case latency measured on the target processor, not the nominal figure from the datasheet.
 
 Telemetry reports voltages, currents, temperatures, and fault counts over a communication link. Log them at a rate that fits the interface, and keep the most recent fault history in non-volatile memory.
 
 Firmware validation tests the code against its requirements: timing on the target hardware, behavior at limits, fault injection, and regression after each change. Run the control code in simulation before it runs on hardware, and measure the real interrupt timing on the target.
 
 ## Microcontroller-based, DSP-based, and FPGA-based control
+
+**Worked example 132.** A $500\ \text{kHz}$ loop has a $2\ \mu\text{s}$ period. A $100\ \text{MHz}$ microcontroller executes $200$ cycles in that period, and a $200\ \text{MHz}$ DSP executes $400$. A control law of $300$ cycles fits the DSP with room for other tasks, but not the microcontroller.
 
 A microcontroller (MCU) is the simplest platform. It has a general CPU, timers, and ADCs, and it suits moderate-rate loops at low cost. A digital signal processor (DSP) adds hardware multiply-accumulate units and fast ADCs, which suit high-rate control loops. An FPGA runs the control logic in parallel hardware, which gives the lowest and most predictable latency, at the cost of a harder design and verification task.
 
