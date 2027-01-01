@@ -16,6 +16,8 @@ At $f_r$ the impedance is purely resistive, so the output voltage equals the ide
 
 ## Parallel resonant converter
 
+**Worked example 115.** A parallel tank with $L = 20\ \mu\text{H}$ and $C = 50\ \text{nF}$ has characteristic impedance $Z_0 = \sqrt{L/C} = \sqrt{400} = 20\ \Omega$. At resonance the tank impedance is $Q\,Z_0$, which is large, so the tank acts as a current source to the load in parallel with it.
+
 In a parallel resonant converter (PRC), the resonant tank sits in parallel with the load. The tank behaves as a current source to the load, so the output depends on the load, and a light load raises the voltage. Its gain at resonance is set by the tank impedance and the load, and it is used where a current output or a high-voltage output with a capacitive load is needed.
 
 ## LCC resonant converter
@@ -32,9 +34,13 @@ and the parallel resonance, set by $L_r$ in series with $C_p$ and the magnetizin
 
 ## Current-fed isolated converters
 
+**Worked example 116.** The input inductor of a current-fed converter holds $\tfrac{1}{2}LI^2$. With $L = 100\ \mu\text{H}$ at $20\ \text{A}$, that is $\tfrac{1}{2}\cdot10^{-4}\cdot400 = 20\ \text{mJ}$. The inductor must carry the full input current at all times, so its saturation current sets the design limit.
+
 A current-fed converter places an inductor in series with the input, so the input current is continuous and the input sees a current source. The primary switches then steer the inductor current through the transformer. Its advantages are low input ripple and a natural boost. Its limitations are a large input inductor, a need for a clamp for the switch voltage spike, and more complex control than a voltage-fed topology.
 
 ## Multiport isolated converters
+
+**Worked example 117.** A solar port delivers $2\ \text{kW}$ and a battery port delivers $1\ \text{kW}$ into a common transformer. With $5\%$ conversion loss, the load receives $3\,000\cdot0.95 = 2.85\ \text{kW}$. Power balance across the ports must hold at every operating point, or the stored energy in the battery changes unexpectedly.
 
 A multiport isolated converter uses one transformer with three or more windings or bridges. It connects a battery, a solar array, and a load through a single magnetic stage. The power flow between ports depends on phase shifts between the port bridges, in the same way as the dual active bridge. Control must account for the interaction: changing one port's power changes the others.
 

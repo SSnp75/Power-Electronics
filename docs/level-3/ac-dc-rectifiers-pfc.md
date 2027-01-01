@@ -62,6 +62,8 @@ evaluated at the instantaneous input voltage, which varies over the half cycle.
 
 ## Interleaved and bridgeless PFC
 
+**Worked example 103.** At $5\ \text{A}$ peak input, a diode bridge with two $1.0\ \text{V}$ diodes conducting loses $2\cdot1.0\cdot5 = 10\ \text{W}$. A bridgeless path with two MOSFETs of $R_{DS(on)} = 0.05\ \Omega$ loses $2\cdot5^2\cdot0.05 = 2.5\ \text{W}$. The bridgeless option cuts the rectifier loss to a quarter at this current.
+
 - **Interleaved boost:** two or more boost legs shifted in phase. The input and output ripple both fall, and the current splits across the legs, which lowers conduction loss per leg.
 - **Bridgeless PFC:** removes the input diode bridge from the current path. Two MOSFETs and two diodes (or a pair of MOSFETs in a totem-pole arrangement) carry current, which cuts the loss of two diode drops in every cycle.
 - **Totem-pole PFC:** a bridgeless boost that uses a fast high-frequency leg and a line-frequency leg. Wide-bandgap devices make it practical at high efficiency.
@@ -78,6 +80,8 @@ A three-phase active rectifier uses six switches in a bridge and a boost-type in
 
 ## Bidirectional AC-DC
 
+**Worked example 104.** A $10\ \text{kW}$ active front end on a $400\ \text{V}$ line-to-line grid at unity power factor carries $I = 10\,000/(\sqrt{3}\cdot400) = 14.4\ \text{A}$ in either direction. Its current rating covers both rectifying and regenerating operation.
+
 A bidirectional converter (an active front end) works as a rectifier when power flows from the grid and as an inverter when power flows back. Grid-tied battery systems and regenerative motor drives use this topology.
 
 ## Single-phase and three-phase diode rectifiers
@@ -91,6 +95,8 @@ A single-phase diode rectifier feeds a capacitor. The output voltage follows the
 Interleaved PFC runs two or more boost stages out of phase. It shares the current, lowers the input and output ripple, and uses smaller magnetics per phase. Its design follows the interleaving rule in [Modulation techniques](../level-4/modulation-techniques.md).
 
 ## PWM and regenerative rectifiers
+
+**Worked example 105.** A regenerative drive returning $5\ \text{kW}$ for $2\ \text{s}$ while a load slows down sends back $5000\cdot2 = 10\ \text{kJ}$ to the grid. The rectifier must be rated for that power and its control must stop the regeneration before the DC bus overvoltage limit.
 
 A PWM rectifier is an active rectifier: its switches shape the input current to follow the grid voltage, so it draws near-sinusoidal current at unity power factor. A regenerative rectifier is a PWM rectifier that can reverse power flow and return energy to the grid, which is how a motor drive or an elevator returns braking energy. The control and filter follow the rules in [DC-AC inverters](dc-ac-inverters.md).
 

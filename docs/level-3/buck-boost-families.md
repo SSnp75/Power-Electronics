@@ -4,6 +4,8 @@ These three converters are the building blocks for the rest of the curriculum. T
 
 ## Two principles used in every derivation
 
+**Worked example 107.** Charge balance for a capacitor carrying $+2\ \text{A}$ for $40\%$ of the period needs an average of zero. The other $60\%$ must carry $-2\cdot0.4/0.6 = -1.33\ \text{A}$, since $2\cdot0.4 = 0.8 = 1.33\cdot0.6$.
+
 **Volt-second balance.** In steady state, the average voltage across an inductor over one period is zero. So the volt-seconds applied during on time equal the volt-seconds applied during off time.
 
 **Charge balance.** In steady state, the average current through a capacitor over one period is zero.

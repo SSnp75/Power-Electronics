@@ -48,18 +48,26 @@ A three-level NPC output has $N = 3$ levels and a voltage step of $V_{dc}/2$, so
 
 ## Voltage-source and current-source inverters
 
+**Worked example 108.** A $1\ \text{mF}$ DC-link capacitor at $400\ \text{V}$ stores $\tfrac{1}{2}\cdot10^{-3}\cdot400^2 = 80\ \text{J}$. A $10\ \text{mH}$ inductor at $20\ \text{A}$ stores $\tfrac{1}{2}\cdot0.01\cdot400 = 2\ \text{J}$. The capacitor is the large energy reserve that keeps a voltage source stiff, and the inductor is the corresponding reserve in a current source.
+
 A voltage-source inverter (VSI) has a stiff DC link, usually a large capacitor, and behaves as a voltage source to the load. A current-source inverter (CSI) has a stiff DC link inductor and behaves as a current source. VSIs dominate modern power electronics because capacitors are smaller and cheaper than large DC-link inductors, and because they support higher-frequency PWM.
 
 ## Grid-following and grid-forming inverters
+
+**Worked example 109.** A grid-forming inverter acts as a voltage source $E = 1.0\ \text{pu}$ behind a reactance $X = 0.15\ \text{pu}$. Delivering $1.0\ \text{pu}$ of current in phase with its voltage, its terminal voltage is $V = E - jXI = 1 - j0.15$, so $|V| = 1.011\ \text{pu}$. A grid-following inverter instead locks to the grid voltage and injects current, and it has no internal voltage to hold.
 
 - **Grid-following:** the inverter measures the grid voltage angle with a phase-locked loop and injects a controlled current. It needs a stable grid to synchronize to.
 - **Grid-forming:** the inverter sets its own voltage and frequency, as a voltage source behind an impedance. It can supply a weak or islanded grid without a synchronizing reference.
 
 ## Standalone inverters
 
+**Worked example 110.** A standalone inverter with an output impedance of $0.5\ \Omega$ sees a $10\ \text{A}$ load step. Its output drops by $0.5\cdot10 = 5\ \text{V}$ before the control restores it. On a $230\ \text{V}$ output, the control must recover that $5\ \text{V}$ quickly to keep the voltage within its band.
+
 A standalone inverter regulates its own output voltage and frequency into a local load. It needs voltage control with a fast response to load steps, because the load is not stiff.
 
 ## Bidirectional inverters
+
+**Worked example 111.** Charging a battery from a $230\ \text{V}$ single-phase supply at $3\ \text{kW}$ draws $3000/230 = 13\ \text{A}$ from the grid at unity power factor. Discharging back at the same power draws the same current in the other direction, so the current rating applies to both modes.
 
 A bidirectional inverter also rectifies, so it can charge a battery from AC or send battery power to the grid. Its control must switch smoothly between the two modes.
 
@@ -88,6 +96,8 @@ $$
 For a 50 Hz grid and a 10 kHz switching frequency, this resonance sits between the grid frequency and the switching frequency, which is the usual placement for an LCL filter. Check the damping, because the resonance itself must not be excited by grid or control dynamics.
 
 ## Harmonic filtering and multilevel modulation
+
+**Worked example 112.** A two-level inverter switches between $\pm V_{dc}/2$, a step of $V_{dc}$. A three-level inverter on the same bus steps between $V_{dc}/2$, $0$, and $-V_{dc}/2$, so each step is $V_{dc}/2$. Halving the step halves the voltage change at each transition, and the filter must remove roughly half the harmonic amplitude.
 
 Multilevel inverters reduce the harmonic content of the output for a given switching frequency, because each added level shrinks the voltage step between transitions. Multilevel modulation uses level-shifted carriers or space-vector methods to place the switching states, as detailed in [Modulation techniques](../level-4/modulation-techniques.md). Any remaining harmonics go to the LCL filter described above.
 

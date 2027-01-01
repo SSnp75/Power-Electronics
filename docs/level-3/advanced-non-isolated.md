@@ -100,6 +100,8 @@ A bidirectional converter uses the same topology in both directions. A synchrono
 
 ## Operating modes: CCM, DCM, and BCM
 
+**Worked example 106.** In a boost operating in boundary conduction mode, the on-time is $t_{on} = L I_{pk}/V_{in}$ and the off-time is $t_{off} = L I_{pk}/(V_{out} - V_{in})$. With $L = 10\ \mu\text{H}$, $I_{pk} = 2\ \text{A}$, $V_{in} = 5\ \text{V}$, and $V_{out} = 12\ \text{V}$: $t_{on} = 4\ \mu\text{s}$, $t_{off} = 2.86\ \mu\text{s}$, and $f = 1/6.86\ \mu\text{s} \approx 146\ \text{kHz}$. The frequency rises and falls with the load, as the boundary mode requires.
+
 | Mode | Inductor current | Character |
 |---|---|---|
 | CCM (continuous conduction) | Never reaches zero | Ideal ratio holds, lowest peak current for a given load |

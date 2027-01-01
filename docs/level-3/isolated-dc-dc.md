@@ -62,6 +62,8 @@ with $D$ the duty cycle of each diagonal pair, at most 0.5.
 
 ## Phase-shifted full bridge
 
+**Worked example 113.** ZVS needs enough energy in the leakage inductance to charge and discharge the switch capacitances during the dead time. With $L_{lk} = 5\ \mu\text{H}$ carrying $10\ \text{A}$, the stored energy is $\tfrac{1}{2}\cdot5\times10^{-6}\cdot100 = 250\ \mu\text{J}$. If that energy exceeds the energy needed to swing the switch capacitances, the transition is zero-voltage. At light load the current falls and this margin shrinks, which is why ZVS is hardest at light load.
+
 The phase-shifted full bridge uses the phase shift between the two legs as the control variable. The leg switches run at a constant 50% duty, and the phase shift sets the effective duty applied to the transformer. Its key advantage is zero-voltage switching (ZVS) of all four switches over a wide load range, which the leakage inductance and output capacitances make possible.
 
 ## LLC resonant converter
@@ -101,6 +103,8 @@ P = \frac{400\cdot400\cdot(\pi/2)(\pi/2)}{2\pi^2\cdot10^{5}\cdot2\times10^{-5}} 
 $$
 
 ## Transformer reset methods
+
+**Worked example 114.** With a reset winding of equal turns, the core resets during the off time with the same volt-seconds as the on time, so the off interval must be at least as long as the on interval. A duty cycle of $D = 0.4$ leaves an off time of $0.6\,T$, which is enough to reset the core. At $D = 0.6$ it would not be, and the core would walk toward saturation.
 
 A transformer core that sees one-sided excitation needs a reset path. The options are:
 

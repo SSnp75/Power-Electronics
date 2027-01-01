@@ -24,6 +24,8 @@ The controller delivers about 71% of the full-voltage RMS at a 90° firing angle
 
 ## Cycloconverters
 
+**Worked example 102.** From a $50\ \text{Hz}$ input, an output of $15\ \text{Hz}$ spans $50/15 = 3.3$ input cycles per output cycle. Each output cycle is therefore assembled from about three input cycles, which is why the output frequency must stay well below the input.
+
 A cycloconverter synthesizes a low-frequency AC output directly from the input by selecting sections of the input waveform. Its output frequency must be well below the input frequency, typically no more than about one third to one half of it, because each output cycle needs several input cycles to shape.
 
 It suits large, low-speed drives such as mill motors and ship propulsion, where it needs no DC link and can run at high power.
