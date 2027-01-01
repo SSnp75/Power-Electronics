@@ -36,6 +36,8 @@ Computational fluid dynamics (CFD) models airflow and heat transfer over a heat 
 
 ## Electrothermal co-simulation
 
+**Worked example 73.** A device dissipates $P = P_0[1 + \alpha(T - 25)]$ with $P_0 = 10\ \text{W}$ at $25\ \text{°C}$ and $\alpha = 0.004\ \text{/K}$. Its thermal resistance is $5\ \text{K/W}$ and the ambient is $40\ \text{°C}$. Iterating $T = 40 + 5P$ gives $P = 10.6$ W, then $T = 93$ °C, $P = 12.7$ W, $T = 103.6$ °C, and so on, converging near $T \approx 106\ \text{°C}$ and $P \approx 13.2\ \text{W}$. A design check at the first estimate of $93\ \text{°C}$ would miss about $13\ \text{K}$ of rise.
+
 Losses depend on temperature, and temperature depends on losses. An electrothermal co-simulation couples the circuit simulator to a thermal network and iterates until both settle. A design that converges only with a fixed loss assumption may run away in reality.
 
 ## Hardware-in-the-loop and controller-in-the-loop simulation

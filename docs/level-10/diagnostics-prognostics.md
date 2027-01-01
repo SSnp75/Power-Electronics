@@ -4,6 +4,10 @@ Protection stops a fault from causing damage. Diagnostics identify which part ha
 
 ## Fault detection and isolation
 
+A residual compares a measurement with its model prediction: $r = y_{meas} - y_{model}$. A fault is flagged when $|r|$ exceeds a threshold set above the normal noise and model error.
+
+**Worked example 69.** A model predicts $12.00\ \text{V}$ at a node and the measurement is $12.30\ \text{V}$. The residual is $0.30\ \text{V}$. With a threshold of $0.10\ \text{V}$, the fault is flagged. A residual pattern across several sensors then shows which component is the likely cause.
+
 Fault detection decides that something is wrong. Fault isolation decides which component is at fault. Detection compares a measured signal with a model or a threshold. Isolation uses the pattern of residuals across several signals to find the source.
 
 ## Semiconductor short-circuit detection
@@ -11,6 +15,8 @@ Fault detection decides that something is wrong. Fault isolation decides which c
 Short-circuit detection is the desaturation or current-limit protection covered in [Protection and functional safety](../level-6/protection-and-safety.md). A diagnostic layer adds an event log, so the cause of each trip can be reviewed.
 
 ## Open-switch fault diagnosis
+
+**Worked example 70.** A leg should carry $5\ \text{A}$ average. One leg measures $2.5\ \text{A}$, a $50\%$ deviation. A $10\%$ threshold flags it. The deviation is the signature of an open device, because the current that should flow through that switch has no path.
 
 An open switch stops conducting in one direction. It shows as a distortion in the output current and an offset in the average current. Compare the measured average current of each leg against its expected value, and flag a sustained deviation.
 
@@ -29,6 +35,8 @@ A saturating inductor's inductance falls, so the current rises faster for the sa
 **Worked example 49.** If the inductance falls by half, the current rate $di/dt = V/L$ doubles at the same voltage. Monitoring $di/dt$ against its expected value detects saturation before the current becomes dangerous.
 
 ## Transformer fault detection
+
+**Worked example 71.** A transformer with an expected turns ratio of $10.0:1$ measures $9.6:1$. The error is $(10.0 - 9.6)/10.0 = 4\%$. A $2\%$ limit flags it. A shorted turn reduces the effective turns on one winding, which shifts the ratio this way.
 
 A shorted turn changes the magnetizing inductance and the leakage. Monitor the magnetizing current and the turns-ratio consistency between windings. A change in either beyond its normal band flags the fault.
 

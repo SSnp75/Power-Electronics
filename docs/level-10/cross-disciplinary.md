@@ -39,6 +39,8 @@ Check the bus specification for the limits that apply to your design. Bus length
 
 ## Requirements engineering
 
+**Worked example 74.** A project has $100$ requirements, and a verification plan covers $85$ of them, so coverage is $85\%$. The $15$ uncovered requirements are open risks until each one has a verification method and a planned test.
+
 A requirement is a testable statement of what the product must do. Each requirement needs an owner, a verification method, and a link to the design element that meets it. Change control records any change to a requirement and the effect on the others. Coverage is the share of requirements with a planned and executed verification.
 
 ## Environmental engineering

@@ -108,6 +108,10 @@ Active gate control uses feedback to adjust the gate drive during switching. The
 
 ## Gate ringing
 
+**Worked example 77.** A gate loop with $L_g = 5\ \text{nH}$ and input capacitance $C_{iss} = 1\ \text{nF}$ rings at $f = 1/(2\pi\sqrt{5\times10^{-9}\cdot10^{-9}}) \approx 71\ \text{MHz}$. Adding a gate resistor of a few ohms damps the ring, as a series resistance $R$ gives the damping ratio $\zeta = (R/2)\sqrt{C/L}$.
+
+Check the damping for this loop: $\sqrt{C/L} = \sqrt{10^{-9}/5\times10^{-9}} = 0.447$, so a $2\ \Omega$ gate resistor gives $\zeta = 1\cdot0.447 = 0.45$, which is underdamped but much less ringy than an undamped loop.
+
 The gate loop's inductance and the gate capacitance form a resonant circuit. A series gate resistor and a short return path damp the ringing. Ringing that exceeds the gate's absolute rating can damage the gate oxide, so check the peak gate voltage, not only the average.
 
 ## dv/dt immunity

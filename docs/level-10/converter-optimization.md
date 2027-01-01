@@ -54,6 +54,8 @@ Robust design chooses the design that performs acceptably under the worst combin
 
 ## Surrogate modeling
 
+**Worked example 75.** Two simulation runs give efficiency $90\%$ at a frequency of $1$ (normalized) and $94\%$ at $3$. A linear surrogate fits the line through these points with slope $(94 - 90)/(3 - 1) = 2\%$ per unit. It predicts $92\%$ at $2$. Run one more simulation at $2$ to test the prediction before trusting the surrogate beyond the two points.
+
 A surrogate model approximates an expensive simulation with a cheap fit, such as a polynomial or a neural network. It is valid only inside the range of its training data, so check its error at new points before using it for a decision.
 
 ## Efficiency, power-density, thermal, and EMI optimization
@@ -72,6 +74,8 @@ Optimization over all of these needs one model that links them, such as an elect
 Magnetic optimization chooses the core, turns, and wire to minimize loss at the operating flux. Semiconductor selection compares devices by their figure of merit at the operating point, not by datasheet values alone. Reliability-constrained optimization adds a minimum lifetime as a constraint. Cost optimization adds the bill of materials and the assembly cost, as in [Cross-disciplinary topics](cross-disciplinary.md).
 
 ## Automated design-space exploration
+
+**Worked example 76.** A full grid of $5$ levels for each of $4$ variables is $5^4 = 625$ evaluations. If each evaluation takes a minute, the grid takes about $10$ hours. A random sample of $100$ points covers the space more cheaply, and a surrogate fit to those points can then narrow the region for a finer search.
 
 A script sweeps the design variables, evaluates each candidate with the models, filters by the constraints, and reports the Pareto front. Log each run with its inputs, so that a result can be traced back to its assumptions.
 

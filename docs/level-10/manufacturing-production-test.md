@@ -39,6 +39,8 @@ Inspect the thermal interface material (TIM) layer for coverage and thickness, u
 
 ## Burn-in testing
 
+**Worked example 72.** A lot has $2\%$ early-life failures. A burn-in that catches $90\%$ of them leaves $2\%\cdot(1 - 0.9) = 0.2\%$ of the shipped units as early failures. The burn-in's cost is the test time and energy, which the early-life data justify.
+
 Burn-in runs the product at elevated temperature and load for a set time, to remove infant mortality. The burn-in time and temperature come from the early-life failure data of the product, not from a fixed rule.
 
 ## Production yield analysis
