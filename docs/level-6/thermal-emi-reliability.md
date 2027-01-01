@@ -120,11 +120,15 @@ A thermal interface material (TIM) fills the gap between a device and its sink. 
 
 ## Hotspot identification, infrared thermography, and power-module thermal design
 
+**Worked example 164.** A die dissipating $2\ \text{W}$ with $R_{\theta JC} = 1.5\ \text{K/W}$ sits $3\ \text{K}$ above its case. An infrared camera reads the case or package surface, so the junction is estimated as the surface reading plus this offset, not taken as the reading itself.
+
 A power module concentrates losses in a few dies, so its thermal design must cool each die through the base plate. The module datasheet gives the junction-to-case value for each die, and the hottest die sets the derating.
 
 A hotspot is the device or region with the highest temperature, which sets the design margin. Infrared thermography maps surface temperature. Its readings depend on emissivity, so calibrate the camera against a thermocouple, and remember that a camera sees the surface, not the junction.
 
 ## Electrothermal simulation
+
+**Worked example 165.** A device whose loss rises with temperature, as in the iteration of worked example 73 in the Level 10 simulation page, settles about $13\ \text{K}$ above the first single-pass estimate. A fixed-loss calculation underestimates the peak temperature by that amount.
 
 Losses depend on temperature, and temperature depends on losses. An electrothermal simulation iterates between the two until they settle. It shows runaway behavior that a single-pass estimate misses.
 

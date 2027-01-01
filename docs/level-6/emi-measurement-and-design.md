@@ -63,9 +63,13 @@ A shield reduces radiated emissions by providing a conductive enclosure. Its eff
 
 ## Near-field probing
 
+**Worked example 141.** Near-field probes give relative readings, not calibrated emissions. A $6\ \text{dB}$ change in the probe reading corresponds to a factor of two in field amplitude, since $20\log_{10}2 = 6\ \text{dB}$. Use the probe to find the hot spot, then confirm the fix with a calibrated measurement.
+
 A near-field probe measures the magnetic or electric field close to a component or trace. It does not give calibrated emissions, but it locates hot spots, such as a switch-node loop or a clock trace. Use it to find the source, then confirm the fix with a calibrated measurement.
 
 ## Pre-compliance testing
+
+**Worked example 142.** A measured level of $60\ \text{dB}\mu\text{V}$ against a $66\ \text{dB}\mu\text{V}$ limit gives a margin of $6\ \text{dB}$. If the production spread between units is $\pm3\ \text{dB}$, the worst unit keeps $3\ \text{dB}$ of margin, which is why the pre-compliance target is set at $6\ \text{dB}$.
 
 Pre-compliance testing uses a LISN, a spectrum analyzer, and a receiver or a near-field probe, before the accredited test. Its purpose is to find problems early, when they are cheap to fix. Record the setup, the cable routing, the load, and the operating mode, because emissions depend on all of them.
 
@@ -82,6 +86,8 @@ A structured approach works better than trial and error:
 **Worked example 37.** A conducted failure sits at $3\ \text{MHz}$, which matches the sixth harmonic of a $500\ \text{kHz}$ switching frequency. Increasing the gate resistor slows the edges and lowers the harmonic. If the failure moves with cable length, it is common mode.
 
 ## EMI-aware converter design
+
+**Worked example 143.** A $400\ \text{V}$ edge that takes $5\ \text{ns}$ has $dv/dt = 80\ \text{V/ns}$. Slowing it to $10\ \text{ns}$ gives $40\ \text{V/ns}$. With $C_{par} = 10\ \text{pF}$, the common-mode current $C_{par}\,dv/dt$ falls from $0.8\ \text{A}$ to $0.4\ \text{A}$. Slowing the edge is a cheap way to lower that current, at the cost of switching loss.
 
 Design for EMI from the start:
 

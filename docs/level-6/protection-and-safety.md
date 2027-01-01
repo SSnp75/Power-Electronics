@@ -63,9 +63,13 @@ A safe shutdown turns off the power path in a defined state, typically with all 
 
 ## Arc-fault considerations
 
+**Worked example 153.** Assume an arc drops $30\ \text{V}$ and carries $10\ \text{A}$ for $100\ \text{ms}$ before it is interrupted. The energy delivered to the arc is $30\cdot10\cdot0.1 = 30\ \text{J}$. That energy at the fault point explains why an arc can start a fire even at a modest current, and why detection must act in well under a second.
+
 An arc can form at a loose connection or a separation point under load. It produces heat and pressure, and it can persist if the current is not interrupted. Arc detection uses current or light sensing, and the system interrupts power when it detects an arc. Good mechanical design, with secure connections and no loose busbar joints, prevents most arcs.
 
 ## Functional safety
+
+**Worked example 154.** A safety function built from a sensor ($40$ FIT), a controller ($30$ FIT), and a driver ($30$ FIT) has a dangerous-failure rate that adds to $100$ FIT, since independent failure rates add in series. If the allocated budget is $150$ FIT, the function meets it with $50$ FIT to spare. The integrity level to claim depends on the standard's own tables, not on this sum alone.
 
 Functional safety shows that a system reduces the risk from its own failures to an acceptable level. The main standards are:
 
@@ -108,6 +112,8 @@ A ground-fault detector senses the imbalance between the outgoing and returning 
 
 ## Isolation monitoring
 
+**Worked example 155.** A $400\ \text{V}$ bus with an insulation resistance reading of $50\ \text{k}\Omega$ to earth leaks $400/50\,000 = 8\ \text{mA}$. A leakage of that size is a warning sign, so the monitor trips on the reading, not on a current that has already become dangerous.
+
 An ungrounded DC system, such as an EV traction bus, measures the insulation resistance between its live conductors and the chassis. A fall below the required value isolates the bus. Check the required minimum insulation resistance per volt of working voltage in the standard for your product.
 
 ## Short-circuit, overvoltage, and undervoltage protection
@@ -116,9 +122,13 @@ Short-circuit protection trips on a current that far exceeds the normal load, an
 
 ## Inrush-current limiting and fault-tolerant design
 
+**Worked example 156.** A $2\ \text{mF}$ bus capacitor charging to $400\ \text{V}$ through a $10\ \Omega$ limit draws $400/10 = 40\ \text{A}$ at the first instant. A $20\ \Omega$ resistor halves that to $20\ \text{A}$. The limit must stay within the surge rating of the source, the rectifier, and the resistor.
+
 Inrush-current limiting uses the precharge and soft-start methods above to keep the charging current within a device's surge rating. Fault-tolerant design lets a system keep operating, possibly in a degraded mode, after a single fault. It needs redundancy and fault detection, and it must not share a common failure path between the redundant parts.
 
 ## Safety-standard applicability, failure-mode analysis, and protection validation
+
+**Worked example 157.** A validation test injects an overcurrent fault and measures a $3\ \mu\text{s}$ response against a $2\ \mu\text{s}$ requirement. The test fails. The result goes back to the design as a defect with its measured value, and the protection is changed and retested.
 
 The applicable safety standard depends on the product and market. The functional safety standards in the section above set the process, and product safety standards such as IEC 62368-1 set the hazard limits. Failure-mode analysis is the FMEA described above, applied to each protection function. Protection validation tests each function with an injected fault and records the measured response time and the final state, so the result can be compared with the requirement.
 

@@ -4,9 +4,13 @@ Reliability is a property a design has to earn through analysis and testing, not
 
 ## Environmental and stress testing
 
+**Worked example 158.** A thermal-cycling profile from $-40\ \text{°C}$ to $85\ \text{°C}$ is a $125\ \text{K}$ swing per cycle. Over $100$ cycles the unit sees $125\cdot100 = 12\,500$ K-cycles of stress, the quantity used when comparing profiles.
+
 Environmental tests expose a product to temperature, humidity, vibration, and shock in defined profiles. Standards such as the IEC 60068 series set the conditions. These tests prove compliance with a defined environment, but they find few new weaknesses.
 
 ## HALT and HASS
+
+**Worked example 159.** A HALT run steps the temperature up by $10\ \text{K}$ per step from $25\ \text{°C}$. If the destruct limit is $135\ \text{°C}$, the run takes $(135 - 25)/10 = 11$ steps to reach it. The margin between the operating limit and the destruct limit sets the HASS screen level.
 
 Highly accelerated life testing (HALT) is a discovery test. It steps the stress up in temperature, vibration, and combined conditions until the product fails. The failures show the operating and destruct limits, and each failure gets a root cause and a fix. HALT is a design tool.
 
@@ -36,6 +40,8 @@ with $n$ often between $2$ and $3$ for solder joints.
 **Worked example 38.** A solder joint with $n = 2$ fails after $N_f$ cycles at $\Delta T = 60\ \text{K}$. If the swing doubles to $120\ \text{K}$, the life falls to $N_f/2^2 = N_f/4$. A design that doubles the temperature swing loses three quarters of its cycling life.
 
 ## Semiconductor degradation
+
+**Worked example 160.** A gate threshold drops by $0.2\ \text{V}$ over $1000$ hours of stress. If the gate drive provides $0.5\ \text{V}$ of threshold margin at the start, $0.3\ \text{V}$ remains. Track the margin over time, because the device fails when it reaches zero.
 
 Semiconductors degrade under bias and temperature. Standard qualification tests include:
 
@@ -67,6 +73,8 @@ where $\eta$ is the characteristic life and $\beta$ the shape. Values of $\beta 
 
 ## Field failure analysis and root-cause analysis
 
+**Worked example 161.** Of $100$ field returns, $60$ share one failure mode. A Pareto chart puts that mode first. Removing its cause removes $60\%$ of the returns, so the corrective action is checked against the return rate after the fix, not only against the lab test.
+
 When a field failure happens, collect the returned unit, its operating history, and its environment. Then follow a structured method:
 
 - **Pareto analysis** ranks failure modes by count, so effort goes to the largest one first.
@@ -76,6 +84,8 @@ When a field failure happens, collect the returned unit, its operating history, 
 Confirm each root cause with a test that reproduces the failure, then verify the fix with the same test.
 
 ## FMEA and fault-tree analysis
+
+**Worked example 162.** An FMEA item with severity $8$, occurrence $3$, and detection $4$ has $RPN = 8\cdot3\cdot4 = 96$. A fault tree for the same hazard would list the events that must occur together. Use the tree to check that an AND of independent barriers actually gives the low probability the FMEA assumes.
 
 The FMEA and fault-tree methods are covered in [Protection and functional safety](protection-and-safety.md). They are used in design to find failure modes before they reach the field.
 
@@ -94,6 +104,8 @@ Component derating is the practice of operating each part well below its rating.
 Reliability prediction estimates a system's failure rate from the failure rates of its parts. For parts in series, the system rate is the sum of the part rates, as in the series reliability section of [Thermal, EMI, and reliability](thermal-emi-reliability.md). Handbook models scale each part's rate with its stress and temperature. Those models are estimates, so confirm them with test data.
 
 ## Solder-joint fatigue and environmental testing
+
+**Worked example 163.** With the Coffin-Manson exponent $n = 2$, a joint cycled over a $30\ \text{K}$ swing lasts $(60/30)^2 = 4$ times as long as one cycled over $60\ \text{K}$. Reducing the swing is the most effective way to extend solder life.
 
 Solder joints fail from fatigue when thermal cycling repeatedly strains them, as in the cycling section above. Reduce the strain by matching expansion coefficients, by reducing the temperature swing, and by designing the joint for the cycle count the product must survive.
 
