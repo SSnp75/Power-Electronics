@@ -64,6 +64,8 @@ Isolation separates circuits that must not share a potential, such as mains and 
 
 ## Fault containment
 
+**Worked example 0u.** A common rule sizes a branch fuse at about $125\%$ of its continuous load. An $8\ \text{A}$ load therefore uses a $10\ \text{A}$ fuse, so a short in that branch opens the fuse rather than disturbing the bus. Confirm the rule against the wiring and the applicable code.
+
 A fault should stay in the smallest part of the system that can contain it. Fault zones use fuses, isolation switches, and current-limited buses, so that a short in one load does not take down the whole supply. The containment plan is verified by fault injection, as in [Protection and functional safety](../level-6/protection-and-safety.md).
 
 ## Redundancy strategies
@@ -77,6 +79,8 @@ Safety-critical functions, such as overcurrent trips and gate shutdowns, belong 
 The partitioning rule is simple: a function that must act within the time a device survives goes in hardware. Firmware that fails can be recovered, but a hardware trip does not need the firmware to be healthy.
 
 ## Digital telemetry architecture
+
+**Worked example 0v.** Four channels sampled at $100\ \text{Hz}$ with $16$-bit values generate $4\cdot16\cdot100 = 6400\ \text{bit/s}$, or $800\ \text{B/s}$. That fits comfortably on a $100\ \text{kbit/s}$ PMBus or CAN link, leaving room for status and fault messages.
 
 Telemetry architecture defines what the system measures, how often, and over which bus. Power telemetry often uses PMBus, a standard for power-supply monitoring over I²C-based links, or CAN in automotive systems. Define the sample rates, the data fields, and the logging policy. Telemetry that is not used for a decision is cost without benefit.
 

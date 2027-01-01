@@ -58,6 +58,8 @@ Vias also carry current. A via has a resistance and inductance, so a high-curren
 
 ## DC-link capacitor placement
 
+**Worked example 0o.** Suppose the connection between the DC-link capacitor and the switches adds $10\ \text{nH}$ of loop inductance. At $di/dt = 2\ \text{A/ns}$, the added overshoot is $10\times10^{-9}\cdot2\times10^{9} = 20\ \text{V}$. Moving the capacitor closer removes that term from the loop.
+
 The DC-link capacitor must sit closest to the switches it serves, with short, wide connections. A capacitor placed far away adds inductance and raises the voltage overshoot on the switches.
 
 Use several small ceramic capacitors close to the switches for high-frequency decoupling, and a bulk electrolytic or film capacitor farther away for low-frequency ripple.
@@ -73,6 +75,8 @@ Do not take spacing numbers from this page. Find the standard that applies to yo
 A typical four-layer power board places the power layers on the outside and a solid ground plane inside. The inner ground plane gives a low-impedance return for the switching loop and shields the signal layers. Put the power layers on the outside only when the current paths need that copper thickness.
 
 ## Busbars and laminated structures
+
+**Worked example 0p.** A parallel-plate busbar has inductance per unit length of about $\mu_0 d/w$, where $d$ is the spacing and $w$ the width. For a $0.1\ \text{m}$ run with $d = 0.5\ \text{mm}$ and $w = 50\ \text{mm}$, $L \approx 1.2566\times10^{-6}\cdot0.1\cdot(0.5/50) = 1.26\ \text{nH}$. A wide, closely spaced laminated pair holds the loop inductance to a few nanohenries.
 
 At high current, a laminated busbar replaces wires. Its two conductors are separated by a thin insulator and carry equal and opposite currents. This arrangement places the opposing fields close together, which cancels most of the loop inductance. Busbars are common in traction inverters and high-power modules.
 
