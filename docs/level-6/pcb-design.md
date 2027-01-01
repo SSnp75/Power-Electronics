@@ -2,7 +2,7 @@
 
 A converter's PCB is part of its circuit. Trace inductance, copper resistance, and thermal paths all change the measured efficiency, the switching waveforms, and the EMI. This page covers the layout rules that matter most for power stages.
 
-## Switching current loops
+## Switching-current loop
 
 The highest-frequency current in a converter flows in a small loop: the input capacitor, the high-side switch, the low-side switch, and back to the capacitor. Every nanohenry of loop inductance $L_{loop}$ produces a voltage spike when the current changes quickly:
 
@@ -66,7 +66,7 @@ Creepage is the shortest path along a surface between two conductors. Clearance 
 
 Do not take spacing numbers from this page. Find the standard that applies to your product and read the table for your voltage, pollution degree, and material group.
 
-## Multilayer stackups
+## Multilayer PCB stackup and copper-plane design
 
 A typical four-layer power board places the power layers on the outside and a solid ground plane inside. The inner ground plane gives a low-impedance return for the switching loop and shields the signal layers. Put the power layers on the outside only when the current paths need that copper thickness.
 

@@ -1,5 +1,7 @@
 # Circuit transients
 
+This page covers the transient analysis of RL, RC, and RLC circuits: their time constants, damping, and overshoot.
+
 ## First-order circuits
 
 ### RL circuit

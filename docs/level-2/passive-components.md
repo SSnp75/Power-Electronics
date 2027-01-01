@@ -10,7 +10,7 @@ Power resistors and current-sense resistors are rated by power, temperature coef
 
 A shunt with a $\pm 1\%$ tolerance and $\pm 50\ \text{ppm/°C}$ tempco introduces a current-limit error that grows with temperature. Include this error when you set the protection threshold.
 
-## Inductors
+## Power inductors
 
 An inductor stores energy $E = \tfrac{1}{2}LI^2$. Its key specifications are:
 

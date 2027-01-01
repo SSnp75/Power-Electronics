@@ -2,7 +2,7 @@
 
 This page covers the core materials a designer chooses from, the copper and core loss models that set a magnetic component's temperature, and the loss terms that belong to the whole converter: circulating current, dead-time loss, auxiliary power, and efficiency over the load range. It extends the [magnetics and loss budgets](magnetics-and-losses.md) page.
 
-## Core materials
+## Core-material selection
 
 | Material | Typical $B_{sat}$ | Frequency range | Character |
 |---|---|---|---|
@@ -16,13 +16,13 @@ Values are typical. Take $B_{sat}$ and loss curves from the manufacturer's datas
 
 **How to choose.** Start from the frequency and the DC bias. A ferrite suits a transformer with little DC bias. A powdered-iron core suits a choke with large DC current, because its gap makes saturation gradual. Nanocrystalline or amorphous material fits a high-efficiency design where the cost is justified.
 
-## Core loss with Steinmetz
+## Core-loss modeling with Steinmetz
 
 The Steinmetz relation from [Magnetics and loss budgets](magnetics-and-losses.md) gives core loss as $P_v = k f^{\alpha} B^{\beta}$. The ratio between two operating points follows directly:
 
 **Worked example 20.** A ferrite with $\alpha = 1.4$ and $\beta = 2.6$. Doubling frequency at constant $B$ raises loss by $2^{1.4} = 2.64$. Doubling $B$ at constant frequency raises loss by $2^{2.6} = 6.1$. Flux swing is the more sensitive knob, which is why a design that lowers $B_{pk}$ by adding turns or core area can cut core loss sharply.
 
-## Copper loss
+## Copper-loss modeling
 
 The DC loss is $I_{rms}^2 R_{dc}$. At high frequency the AC resistance rises with skin and proximity effects, as derived in [Magnetics and loss budgets](magnetics-and-losses.md).
 

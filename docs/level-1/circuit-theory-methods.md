@@ -73,7 +73,7 @@ $$
 
 **Worked example 5.** With $V_{th} = 8\ \text{V}$ and $R_{th} = 2\ \Omega$ from worked example 3, the maximum load power is $64/8 = 8\ \text{W}$, delivered when $R_L = 2\ \Omega$. Matching impedance maximizes power, but it halves the efficiency, so power converters avoid matching and aim for low source impedance.
 
-## AC steady state and phasors
+## AC steady-state analysis and phasors
 
 For a sinusoid at angular frequency $\omega$, use phasors. The impedances are
 

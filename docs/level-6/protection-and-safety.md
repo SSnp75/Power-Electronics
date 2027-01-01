@@ -108,7 +108,7 @@ Short-circuit protection trips on a current that far exceeds the normal load, an
 
 Inrush-current limiting uses the precharge and soft-start methods above to keep the charging current within a device's surge rating. Fault-tolerant design lets a system keep operating, possibly in a degraded mode, after a single fault. It needs redundancy and fault detection, and it must not share a common failure path between the redundant parts.
 
-## Safety standards, failure-mode analysis, and protection validation
+## Safety-standard applicability, failure-mode analysis, and protection validation
 
 The applicable safety standard depends on the product and market. The functional safety standards in the section above set the process, and product safety standards such as IEC 62368-1 set the hazard limits. Failure-mode analysis is the FMEA described above, applied to each protection function. Protection validation tests each function with an injected fault and records the measured response time and the final state, so the result can be compared with the requirement.
 

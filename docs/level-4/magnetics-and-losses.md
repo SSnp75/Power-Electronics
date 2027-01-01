@@ -40,7 +40,7 @@ Typical values for ferrite are $\alpha \approx 1.2$ to $1.6$ and $\beta \approx 
 
 Total core loss is $P_{core} = P_v V_e$, where $V_e$ is the effective core volume.
 
-## Copper loss and skin depth
+## Copper loss, transformer copper loss, and skin depth
 
 DC copper loss is $I_{rms}^2 R_{dc}$. At high frequency, current crowds toward the conductor surface. The skin depth is
 

@@ -56,7 +56,7 @@ $$
 V_{out} = V_{in}\,\frac{N_s}{N_p}\,\frac{D}{1 - D}
 $$
 
-## Synchronous buck and boost converters
+## Synchronous buck and synchronous boost converters
 
 A synchronous converter replaces the freewheeling or rectifying diode with a MOSFET. Its on-state loss is $I^2R_{DS(on)}$ instead of $V_F I$.
 

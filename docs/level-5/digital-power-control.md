@@ -47,7 +47,7 @@ Many microcontrollers and DSPs do not have fast floating-point units. Fixed-poin
 
 Choose the format so that the largest intermediate value fits, and check for overflow in multiplications, which need a wider accumulator.
 
-## Digital compensators
+## Digital compensators and discrete PID
 
 A digital compensator is a difference equation. A discrete PI controller is
 
@@ -97,7 +97,7 @@ Telemetry reports voltages, currents, temperatures, and fault counts over a comm
 
 Firmware validation tests the code against its requirements: timing on the target hardware, behavior at limits, fault injection, and regression after each change. Run the control code in simulation before it runs on hardware, and measure the real interrupt timing on the target.
 
-## Microcontroller, DSP, and FPGA platforms
+## Microcontroller-based, DSP-based, and FPGA-based control
 
 A microcontroller (MCU) is the simplest platform. It has a general CPU, timers, and ADCs, and it suits moderate-rate loops at low cost. A digital signal processor (DSP) adds hardware multiply-accumulate units and fast ADCs, which suit high-rate control loops. An FPGA runs the control logic in parallel hardware, which gives the lowest and most predictable latency, at the cost of a harder design and verification task.
 

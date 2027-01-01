@@ -2,7 +2,7 @@
 
 A snubber limits the voltage overshoot and ringing that parasitic inductance creates at a switch node. A clamp limits the voltage from energy trapped in leakage inductance. Both dissipate or recover energy, so each one costs efficiency, and a design should use the smallest snubber that meets the voltage and EMI targets.
 
-## Where the overshoot comes from
+## Switch-voltage overshoot and switching-node ringing
 
 When a switch turns off, the current in the loop inductance $L$ must go somewhere. The voltage overshoot is $V = L\,di/dt$, as on the [PCB design](../level-6/pcb-design.md) page. The stray capacitance of the switch, $C_{oss}$, rings with $L$, at
 

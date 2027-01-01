@@ -118,7 +118,9 @@ A thermal interface material (TIM) fills the gap between a device and its sink. 
 
 **Worked example 54.** A $50\ \mu\text{m}$ layer of TIM with $k = 3\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ gives $R = 50\times10^{-6}/(3\cdot10^{-4}) = 0.17\ \text{°C/W}$. A thinner, better-conducting layer cuts this value, and the mounting pressure sets the final thickness.
 
-## Hotspot identification and infrared thermography
+## Hotspot identification, infrared thermography, and power-module thermal design
+
+A power module concentrates losses in a few dies, so its thermal design must cool each die through the base plate. The module datasheet gives the junction-to-case value for each die, and the hottest die sets the derating.
 
 A hotspot is the device or region with the highest temperature, which sets the design margin. Infrared thermography maps surface temperature. Its readings depend on emissivity, so calibrate the camera against a thermocouple, and remember that a camera sees the surface, not the junction.
 

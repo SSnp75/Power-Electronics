@@ -82,7 +82,9 @@ $$
 
 Over the operating range, the converter regulates by changing frequency around this point.
 
-## Dual active bridge
+## Bidirectional isolated converters and the dual active bridge
+
+A bidirectional isolated converter moves power in both directions through a transformer. The dual active bridge below is the standard example.
 
 A dual active bridge (DAB) has an active bridge on each side of a transformer (or coupled inductor). The power flow is set by the phase shift $\varphi$ between the two bridges:
 

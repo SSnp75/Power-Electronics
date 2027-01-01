@@ -50,6 +50,10 @@ $$
 
 The output can be higher or lower than the input, depending on $D$. The switch and diode stresses are both high, which limits the buck-boost to low-power or specialized uses.
 
+## Duty-cycle relationship, inductor-current ripple, and output-voltage ripple
+
+The duty-cycle relationship is the volt-second result above, $D = V_{out}/V_{in}$ for an ideal buck. The inductor-current ripple is $\Delta I_L$ from the previous section. The output-voltage ripple is the inductor ripple flowing into the output capacitance and its ESR, as in worked example 5.
+
 ## Conduction modes
 
 In CCM, the inductor current never reaches zero. In discontinuous conduction mode (DCM), it does. The boundary is the critical inductance, where the ripple equals twice the average current, $\Delta I_L = 2I_{out}$ for a buck.

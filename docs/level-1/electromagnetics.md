@@ -13,7 +13,7 @@ In integral form, the four equations are:
 
 For converter magnetics, Faraday's law gives the voltage across a winding, and Ampère's law gives the magnetizing force.
 
-## Flux, flux density, and field intensity
+## Flux, flux density, and magnetic field intensity
 
 Magnetic flux $\Phi$ is the integral of flux density $B$ over an area: $\Phi = BA$ for uniform $B$ perpendicular to area $A$.
 

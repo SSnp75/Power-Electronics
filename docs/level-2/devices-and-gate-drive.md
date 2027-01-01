@@ -13,7 +13,9 @@
 | SiC MOSFET | High-voltage, high-frequency converters | Fast, low loss, high temperature | Demands careful gate drive and layout |
 | GaN HEMT | High-frequency, high-density converters | Very low $Q_g$ and $Q_{oss}$, no body-diode recovery | Low gate-voltage rating, sensitive layout |
 
-## Conduction loss
+## Conduction loss and RDS(on)
+
+$R_{DS(on)}$ is the drain-source resistance of a MOSFET in its on state.
 
 MOSFET conduction loss uses the RMS current through the channel:
 
@@ -25,7 +27,7 @@ $R_{DS(on)}$ rises with junction temperature. Datasheets give it at 25 °C and a
 
 IGBT conduction loss uses the saturation voltage, $P_{cond} \approx V_{CE(sat)} I_{avg}$ for a simple estimate. A diode uses $P = V_F I_{avg}$ plus $I_{rms}^2 r_d$ when the forward characteristic matters.
 
-## Switching loss
+## MOSFET switching loss
 
 For a hard-switched transition with linear voltage and current ramps, the loss per transition is
 
