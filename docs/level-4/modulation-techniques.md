@@ -1,0 +1,119 @@
+# Switching and modulation techniques
+
+Modulation decides when each switch turns on and off. It sets the output voltage, the harmonic content, the switching loss, and the EMI spectrum. This page covers the main PWM methods, variable-frequency schemes, and spectrum control.
+
+## Pulse-width modulation
+
+In PWM, a control signal is compared with a carrier waveform. The switch output is high when the control signal exceeds the carrier. The duty cycle follows the control signal, and the switching frequency stays fixed at the carrier frequency.
+
+For a triangular carrier with amplitude $V_{tri}$ and a control signal $v_c$, the duty cycle is $D = v_c/V_{tri}$. This is the modulator gain that the small-signal model in [Level 5](../level-5/small-signal-and-compensation.md) uses.
+
+## Sinusoidal PWM
+
+Sinusoidal PWM (SPWM) compares a sine reference with a triangular carrier. Unipolar SPWM uses one carrier and two complementary switch states per leg. Bipolar SPWM uses a single output transition per cycle and has a larger output ripple.
+
+Unipolar modulation halves the output ripple frequency relative to bipolar for the same switching frequency, and it is the usual choice for single-phase inverters.
+
+The modulation index is $m = \hat v_{ref}/\hat v_{tri}$, and the maximum linear modulation is $m = 1$.
+
+## Space-vector PWM
+
+Space-vector PWM (SVPWM) represents the three-phase output as a rotating vector in the $\alpha$-$\beta$ plane. The inverter can form six active vectors and two zero vectors. Within each sector, two adjacent active vectors and a zero vector produce the average output.
+
+SVPWM gives about 15% more linear voltage than SPWM, as shown in [Level 3](../level-3/dc-ac-inverters.md), and it reduces the output harmonics for the same switching frequency.
+
+## Hysteresis control
+
+Hysteresis control keeps a variable within a band around its reference. It switches whenever the variable crosses the band edge. The switching frequency is not fixed. It depends on the band width, the load, and the bus voltage.
+
+For a current loop with band $\pm h$ and load inductance $L$, the switching frequency is roughly
+
+$$
+f_{sw} \approx \frac{V_{dc}}{4 L h}
+$$
+
+for a simple bridge with a symmetric band.
+
+**Worked example 15.** With $V_{dc} = 400\ \text{V}$, $L = 2\ \text{mH}$, and a band of $\pm 0.1\ \text{A}$ (so $h = 0.1$ A):
+
+$$
+f_{sw} \approx \frac{400}{4\cdot2\times10^{-3}\cdot0.1} = \frac{400}{8\times10^{-4}} = 500\ \text{kHz}
+$$
+
+This is high enough to be a problem for switching loss. A wider band lowers the frequency but increases current ripple.
+
+Hysteresis control responds quickly and needs no carrier, but its variable frequency spreads EMI across the spectrum and makes filter design harder.
+
+## Pulse-frequency modulation
+
+Pulse-frequency modulation (PFM) fixes the on time and varies the off time, or varies the frequency at a fixed duty cycle. It reduces switching loss at light load, where the converter skips cycles. Its output ripple grows at light load, and its EMI spectrum moves with the load.
+
+## Constant-on-time and constant-off-time control
+
+Constant-on-time (COT) control fixes the on time and lets the off time adjust with the output voltage. The switching frequency then varies with the input and output voltages:
+
+$$
+f_{sw} = \frac{V_{out}}{V_{in}\,T_{on}}
+$$
+
+**Worked example 16.** A buck with $V_{in} = 12\ \text{V}$, $V_{out} = 5\ \text{V}$, and $T_{on} = 200\ \text{ns}$ runs at $f_{sw} = 5/(12\cdot2\times10^{-7}) \approx 2.08\ \text{MHz}$.
+
+COT has a fast transient response and needs little compensation, which makes it attractive for point-of-load regulators. Its drawbacks are a frequency that moves with the operating point and a need for an output-ripple design that does not depend on a fixed clock.
+
+Constant-off-time control works the same way with the off time fixed.
+
+## Variable-frequency switching
+
+Variable-frequency control changes the switching frequency to regulate the output. Resonant converters such as the LLC use this method (see [Level 3](../level-3/isolated-dc-dc.md)). Regulation comes from moving the operating point along the resonant gain curve.
+
+## Spread-spectrum modulation
+
+Spread-spectrum modulation varies the switching frequency slightly over time, usually by a few percent around a center value. It spreads the EMI energy across a wider band, so the peak in any narrow measurement band falls. It does not reduce the total emitted energy. The measured peak falls only when the spread is wide compared with the receiver's resolution bandwidth. Check the EMC standard before you rely on spread spectrum to pass a limit.
+
+## Phase-shift modulation
+
+Phase-shift modulation controls the phase between two legs or two bridges. It is the control variable in the phase-shifted full bridge and the dual active bridge, covered in [Level 3](../level-3/isolated-dc-dc.md).
+
+## Interleaving
+
+Interleaving runs $N$ converter phases at equal phase offsets of $360^\circ/N$. The ripple at the output falls, and the ripple frequency rises to $N f_{sw}$. For a two-phase interleaved buck at 50% duty, the output ripple cancels completely. Each phase carries half of the output current.
+
+## Zero-voltage and zero-current switching
+
+ZVS turns a switch on when its voltage is zero, so the output capacitance is not dumped into the channel. ZCS turns a switch off when its current is zero. Both methods are achieved through resonant or phase-shifted action, covered in [Level 2](../level-2/devices-and-gate-drive.md) and [Level 3](../level-3/isolated-dc-dc.md). Soft switching lowers switching loss at high frequency, which the Coss loss formula from [Level 1](../level-1/three-phase-and-losses.md) shows directly.
+
+## Selective harmonic elimination
+
+Selective harmonic elimination (SHE) chooses the switching angles within one quarter wave so that specific low-order harmonics are zero. For a three-level or multilevel inverter, $N$ switching angles can eliminate $N - 1$ harmonics while setting the fundamental to a target amplitude. The angles come from solving a set of nonlinear equations, usually offline, and the result is stored in a lookup table.
+
+SHE lowers the harmonic content at a low switching frequency, which cuts switching loss. Its drawback is the need for a precomputed table and a response that is slower to change than PWM.
+
+## Practice problems
+
+**Problem 1.** A triangular carrier has amplitude $V_{tri} = 2\ \text{V}$. Find the duty cycle for a control voltage of $1.5\ \text{V}$.
+
+??? success "Solution"
+    $D = 1.5/2 = 0.75$.
+
+**Problem 2.** A COT buck uses $V_{in} = 24\ \text{V}$, $V_{out} = 3.3\ \text{V}$, and $T_{on} = 150\ \text{ns}$. Find its switching frequency.
+
+??? success "Solution"
+    $f_{sw} = 3.3/(24\cdot1.5\times10^{-7}) = 3.3/(3.6\times10^{-6}) = 917\ \text{kHz}$.
+
+**Problem 3.** A hysteresis current loop uses $V_{dc} = 600\ \text{V}$, $L = 5\ \text{mH}$, and a band of $\pm 0.05\ \text{A}$. Find the switching frequency.
+
+??? success "Solution"
+    $f_{sw} \approx 600/(4\cdot5\times10^{-3}\cdot0.05) = 600/(10^{-3}) = 600\ \text{kHz}$.
+
+    A wider band of $\pm 0.2\ \text{A}$ gives $150\ \text{kHz}$, at four times the ripple.
+
+**Problem 4.** Two interleaved buck phases each deliver $4\ \text{A}$ at $f_{sw} = 300\ \text{kHz}$. Find the output ripple frequency and the current each phase carries.
+
+??? success "Solution"
+    Ripple frequency: $2 \cdot 300\ \text{kHz} = 600\ \text{kHz}$.
+
+    Each phase carries $8/2 = 4\ \text{A}$ of the $8\ \text{A}$ total, so the phases share the load equally in steady state.
+
+## Checkpoint
+
+Relate the modulation index to the output voltage for SPWM and SVPWM. Explain how the switching frequency of a hysteresis or COT controller depends on the operating point, and why spread spectrum affects only measured peaks.

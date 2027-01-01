@@ -1,0 +1,106 @@
+# High-reliability and specialized power systems
+
+Some systems cannot fail: a satellite power bus, a data center, a telecom site, or a flight instrument. This page covers the architectures used to keep them running, the radiation effects that matter in space, and the standard power-distribution building blocks.
+
+## Redundancy
+
+Redundancy adds spare capacity so that one failure does not interrupt power. The common form is N+1: N modules carry the load and one extra module stands by.
+
+**Worked example 26.** A 2 kW load uses three 1.5 kW modules, so $N = 2$ modules would carry the load alone. Each module of the three carries $2000/3 = 667\ \text{W}$ while all run. If one fails, the two remaining modules provide $2\cdot1500 = 3000\ \text{W}$ of capacity, which covers the 2 kW load with margin. The system is N+1.
+
+Size the modules so the survivors carry the full load. Two 1 kW modules for a 2 kW load would have no spare, and one failure would leave the load unsupported.
+
+**Availability of parallel units.** If each unit has availability $a$ and $n$ identical units run in parallel with any one sufficient to carry the load, the system availability is
+
+$$
+A = 1 - (1-a)^n
+$$
+
+With $a = 0.99$ and two units, $A = 1 - 0.01^2 = 0.9999$. Redundancy raises availability much faster than adding cost per unit, but it does not protect against common-cause failures such as a shared bus fault.
+
+## Derating
+
+Derating runs each component below its rated stress. Common guidelines set voltage derating to 50% to 80% of the rating and temperature derating to 20 to 30 °C below the maximum. Check the guideline the customer or standard requires.
+
+**Worked example 27.** A capacitor rated 100 V at a 105 °C maximum is used at 70 V and 85 °C. Its voltage derating is $70/100 = 70\%$, and its temperature margin is $20\ \text{°C}$. Both fall within a typical derating guideline.
+
+## Radiation effects
+
+Space electronics see radiation that terrestrial electronics do not. Two categories matter most:
+
+- **Total ionizing dose (TID):** cumulative damage, measured in krad(Si). It shifts threshold voltages and increases leakage over the mission.
+- **Single-event effects (SEE):** a single high-energy particle causes a sudden event. Single-event upset (SEU) flips a bit or a stored state. Single-event latch-up (SEL) creates a high-current state that can destroy a part if power is not removed.
+
+Power devices face single-event burnout (SEB) and single-event gate rupture (SEGR). Their tolerance depends on the device technology, voltage rating, and the linear energy transfer (LET) of the particle, so choose devices with radiation data for the mission's orbit and shielding.
+
+## Power distribution
+
+### 48 V distribution
+
+A 48 V distribution bus carries the same power at half the current of a 24 V bus, so its conductors are thinner and its losses are lower. Telecom and data center racks commonly distribute 48 V and convert it locally.
+
+**Worked example 28.** A 1 kW rack draws $1000/48 = 20.8\ \text{A}$ at 48 V, compared with $41.7\ \text{A}$ at 24 V. The conductor loss scales with the square of current, so the 48 V bus has one quarter of the loss at the same conductor resistance.
+
+### Intermediate bus architecture
+
+An intermediate bus architecture (IBA) converts the distribution voltage to an intermediate bus, often 12 V, and then uses point-of-load (POL) converters to make the final rails. Its main benefit is that one high-efficiency converter can serve many POLs, and each POL can be tuned to its load.
+
+### Point-of-load regulators
+
+A POL regulator is a buck or similar converter placed next to the load. Its design follows the non-isolated topologies in [Level 3](../level-3/buck-boost-families.md). Its placement minimizes the distance the high current travels on the board.
+
+### High-current regulators and hot-swap
+
+A high-current regulator, often multiphase, shares load current across phases. A hot-swap controller lets a module connect to a live bus. It limits inrush current with a MOSFET in its current-limit mode, so the bus capacitor charges at a safe rate.
+
+### Power sequencing
+
+Power sequencing brings up rails in a defined order and with defined timing, so that a processor does not see a core voltage before its I/O voltage. A sequencer enables each rail after the previous one reaches its power-good threshold.
+
+## Mission-critical validation
+
+Validation for a high-reliability system tests the whole power path, not only the converters. Typical tests include:
+
+- Full-load and light-load efficiency at the worst-case ambient.
+- Redundancy failover tests, removing one module and checking that the load stays within its limits.
+- Thermal cycling and power cycling to find solder and bond-wire fatigue.
+- Transient response to load steps and bus disturbances.
+- Fault injection for every protection function, with measured response times.
+
+Keep the evidence for each requirement. A reliability claim without test data or an analysis behind it is not a validated claim.
+
+## Practice problems
+
+**Problem 1.** A $3\ \text{kW}$ load uses four modules, each rated $1\ \text{kW}$. Does the design meet N+1?
+
+??? success "Solution"
+    The load needs $N = 3$ modules, so N+1 means four. The design has four.
+
+    With one failure, the remaining three modules provide $3\ \text{kW}$, which equals the load with no margin. The design meets N+1 at the limit. Add a fifth module if the load may grow or a module may run derated.
+
+**Problem 2.** Two redundant units each have availability $0.995$. Find the system availability. Compare it with a single unit.
+
+??? success "Solution"
+    $A = 1 - (1 - 0.995)^2 = 1 - 0.000025 = 0.999975$.
+
+    A single unit has $0.995$, so the pair cuts unavailability from $0.5\%$ to about $0.0025\%$.
+
+**Problem 3.** A $2.4\ \text{kW}$ rack draws from a 48 V bus through a conductor of $5\ \text{m}\Omega$ total resistance. Find the bus current and the conductor loss. Compare with a 24 V bus carrying the same power.
+
+??? success "Solution"
+    48 V: $I = 2400/48 = 50\ \text{A}$, loss $= 50^2\cdot0.005 = 12.5\ \text{W}$.
+
+    24 V: $I = 100\ \text{A}$, loss $= 100^2\cdot0.005 = 50\ \text{W}$.
+
+    The 48 V bus loses one quarter as much at the same resistance.
+
+**Problem 4.** A 12 V point-of-load rail runs at 35 A with an efficiency of 90%. Find the input current from the 12 V intermediate bus.
+
+??? success "Solution"
+    Output power: $12\cdot35 = 420\ \text{W}$. Input power: $420/0.9 = 467\ \text{W}$.
+
+    Input current: $467/12 = 38.9\ \text{A}$.
+
+## Checkpoint
+
+Size an N+1 system so that the remaining modules carry the full load. Compare a 48 V and a 24 V distribution bus for the same power and conductor. Describe the radiation effects that matter for a space power design.

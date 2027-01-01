@@ -1,39 +1,39 @@
 # Roadmap
 
-The curriculum has 8 mastery levels and 30 knowledge domains. The status column shows what this site covers today.
+The curriculum has 8 mastery levels and 30 knowledge domains. Every domain now has a written page. The table shows where each domain's content lives.
 
-| Level | Domain | Status |
+| Level | Domain | Content |
 |---|---|---|
-| 1 | 1. Electrical circuit theory | Partly written: [transients](level-1/circuit-transients.md), [three-phase and losses](level-1/three-phase-and-losses.md) |
-| 1 | 2. Mathematics for power electronics | Planned |
-| 1 | 3. Electromagnetic fundamentals | Partly written: [magnetics and losses](level-4/magnetics-and-losses.md) |
-| 1 | 4. Semiconductor physics | Partly written: [devices and gate drive](level-2/devices-and-gate-drive.md) |
-| 2 | 5. Power semiconductor devices | Written: [devices and gate drive](level-2/devices-and-gate-drive.md) |
-| 2 | 6. Passive components | Planned |
-| 2 | 7. Gate driver engineering | Written: [devices and gate drive](level-2/devices-and-gate-drive.md) |
-| 3 | 8-12. Non-isolated DC-DC, advanced topologies | Partly written: [buck, boost, buck-boost](level-3/buck-boost-families.md) |
-| 3 | 9. Isolated DC-DC converters | Planned |
-| 3 | 10. AC-DC converters | Planned |
-| 3 | 11. DC-AC inverters | Planned (see [grid inverters](level-7/solar-grid-motor.md)) |
-| 3 | 12. AC-AC converters | Planned |
-| 4 | 13. Switching and modulation | Planned |
-| 4 | 14. Magnetic component design | Written: [magnetics and losses](level-4/magnetics-and-losses.md) |
-| 4 | 15. Loss and efficiency analysis | Written: [magnetics and losses](level-4/magnetics-and-losses.md), [devices](level-2/devices-and-gate-drive.md) |
-| 4 | 16. Snubber and clamp circuits | Planned |
-| 5 | 17. Converter modeling | Written: [small-signal and compensation](level-5/small-signal-and-compensation.md) |
-| 5 | 18. Feedback control | Written: [small-signal and compensation](level-5/small-signal-and-compensation.md) |
-| 5 | 19. Digital power control | Partly written: [small-signal and compensation](level-5/small-signal-and-compensation.md) |
-| 6 | 20. PCB design | Planned |
-| 6 | 21. EMI and EMC | Partly written: [thermal, EMI, and reliability](level-6/thermal-emi-reliability.md) |
-| 6 | 22. Thermal engineering | Written: [thermal, EMI, and reliability](level-6/thermal-emi-reliability.md) |
-| 6 | 23. Protection and functional safety | Planned |
-| 6 | 24. Reliability engineering | Partly written: [thermal, EMI, and reliability](level-6/thermal-emi-reliability.md) |
-| 7 | 25. Renewable energy converters | Written: [solar, grid, motor](level-7/solar-grid-motor.md) |
-| 7 | 26. EV power electronics | Planned |
-| 7 | 27. Motor drives and industrial power | Written: [solar, grid, motor](level-7/solar-grid-motor.md) |
-| 7 | 28. High-reliability power systems | Planned |
-| 8 | 29. Advanced technologies | Planned |
-| 8 | 30. System architecture | Written: [architecture trade-offs](level-8/architecture-tradeoffs.md) |
+| 1 | 1. Electrical circuit theory | [Circuit transients](level-1/circuit-transients.md), [three-phase and losses](level-1/three-phase-and-losses.md) |
+| 1 | 2. Mathematics for power electronics | [Mathematics](level-1/math-for-power-electronics.md) |
+| 1 | 3. Electromagnetic fundamentals | [Magnetics and losses](level-4/magnetics-and-losses.md) |
+| 1 | 4. Semiconductor physics | [Devices and gate drive](level-2/devices-and-gate-drive.md) |
+| 2 | 5. Power semiconductor devices | [Devices and gate drive](level-2/devices-and-gate-drive.md) |
+| 2 | 6. Passive components | [Passive components](level-2/passive-components.md) |
+| 2 | 7. Gate driver engineering | [Devices and gate drive](level-2/devices-and-gate-drive.md) |
+| 3 | 8. Non-isolated DC-DC converters | [Buck, boost, and buck-boost](level-3/buck-boost-families.md) |
+| 3 | 9. Isolated DC-DC converters | [Isolated DC-DC](level-3/isolated-dc-dc.md) |
+| 3 | 10. AC-DC converters | [AC-DC rectifiers and PFC](level-3/ac-dc-rectifiers-pfc.md) |
+| 3 | 11. DC-AC inverters | [DC-AC inverters](level-3/dc-ac-inverters.md) |
+| 3 | 12. AC-AC converters | [AC-AC converters](level-3/ac-ac-converters.md) |
+| 4 | 13. Switching and modulation | [Modulation techniques](level-4/modulation-techniques.md) |
+| 4 | 14. Magnetic component design | [Magnetics and losses](level-4/magnetics-and-losses.md) |
+| 4 | 15. Loss and efficiency analysis | [Magnetics and losses](level-4/magnetics-and-losses.md), [devices](level-2/devices-and-gate-drive.md) |
+| 4 | 16. Snubber and clamp circuits | [Snubbers and clamps](level-4/snubbers-and-clamps.md) |
+| 5 | 17. Converter modeling | [Small-signal and compensation](level-5/small-signal-and-compensation.md) |
+| 5 | 18. Feedback control | [Small-signal and compensation](level-5/small-signal-and-compensation.md) |
+| 5 | 19. Digital power control | [Small-signal and compensation](level-5/small-signal-and-compensation.md) |
+| 6 | 20. Power electronics PCB design | [PCB design](level-6/pcb-design.md) |
+| 6 | 21. EMI and EMC | [Thermal, EMI, and reliability](level-6/thermal-emi-reliability.md) |
+| 6 | 22. Thermal engineering | [Thermal, EMI, and reliability](level-6/thermal-emi-reliability.md) |
+| 6 | 23. Protection and functional safety | [Protection and functional safety](level-6/protection-and-safety.md) |
+| 6 | 24. Reliability engineering | [Thermal, EMI, and reliability](level-6/thermal-emi-reliability.md), [high-reliability systems](level-7/high-reliability-systems.md) |
+| 7 | 25. Renewable energy converters | [Solar, grid, and motor drives](level-7/solar-grid-motor.md) |
+| 7 | 26. EV power electronics | [EV power electronics](level-7/ev-power-electronics.md) |
+| 7 | 27. Motor drives and industrial power | [Solar, grid, and motor drives](level-7/solar-grid-motor.md) |
+| 7 | 28. High-reliability power systems | [High-reliability systems](level-7/high-reliability-systems.md) |
+| 8 | 29. Advanced power electronics technologies | [Advanced technologies](level-8/advanced-technologies.md) |
+| 8 | 30. Power electronics system architecture | [Architecture trade-offs](level-8/architecture-tradeoffs.md) |
 
 ## Mastery checkpoints
 
@@ -45,5 +45,5 @@ Each level ends with a checkpoint. You have reached mastery at that level when y
 - **Level 4:** Design a converter from requirements through magnetic selection, switching-loss estimation, and thermal analysis.
 - **Level 5:** Develop a small-signal converter model, design its compensation network, and verify stability by simulation and measurement.
 - **Level 6:** Validate a converter's efficiency, thermal margins, EMI performance, protection behavior, and reliability assumptions.
-- **Level 7:** Design a converter for a real application, such as a PV inverter or motor drive, with its control and safety functions.
+- **Level 7:** Design a converter for a real application, such as a PV inverter, EV charger, or motor drive, with its control and safety functions.
 - **Level 8:** Develop a complete power-conversion architecture with requirements, topology trade-offs, models, simulation evidence, and a reliability assessment.

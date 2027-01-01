@@ -11,8 +11,8 @@ The projects build in order of difficulty. Each one applies the competencies fro
 | 5 | Isolated flyback supply | Transformer design, isolation | [Magnetics](../level-4/magnetics-and-losses.md) |
 | 6 | Interleaved DC-DC converter | Current sharing, multiphase control | [Buck-boost families](../level-3/buck-boost-families.md) |
 | 7 | Digital buck converter | MCU/DSP, feedback compensation | [Compensation](../level-5/small-signal-and-compensation.md) |
-| 8 | LLC resonant converter | Resonance, soft switching | Planned |
-| 9 | Three-phase inverter | PWM, motor control | [Solar, grid, motor](../level-7/solar-grid-motor.md) |
+| 8 | LLC resonant converter | Resonance, soft switching | [Isolated DC-DC](../level-3/isolated-dc-dc.md) |
+| 9 | Three-phase inverter | PWM, motor control | [DC-AC inverters](../level-3/dc-ac-inverters.md), [modulation](../level-4/modulation-techniques.md) |
 | 10 | Bidirectional DC-DC converter | Energy flow, advanced control | [Compensation](../level-5/small-signal-and-compensation.md) |
 | 11 | SiC/GaN-based converter | High-speed switching, EMI | [Devices](../level-2/devices-and-gate-drive.md), [EMI](../level-6/thermal-emi-reliability.md) |
 | 12 | Complete power platform | Architecture, protection, validation | [Architecture](../level-8/architecture-tradeoffs.md) |

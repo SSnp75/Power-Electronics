@@ -5,11 +5,11 @@ Level 8 moves from single converters to complete power systems. The question cha
 ## Topics
 
 - [Architecture trade-offs](architecture-tradeoffs.md): cascaded efficiency, power budgets, architecture comparisons, and reliability allocation.
-
-Expert topics such as advanced wide-bandgap packaging, solid-state transformers, and wireless power are on the [roadmap](../roadmap.md) and are not yet written.
+- [Advanced technologies](advanced-technologies.md): wide-bandgap frontiers, high-frequency and integrated power, multilevel and modular converters, solid-state transformers, wireless power, multiport converters, digital twins, and predictive maintenance.
 
 ## Mastery checkpoint
 
 - Write a power budget for a system, with efficiency and heat at each stage.
 - Compare two candidate architectures on efficiency, cost, size, and reliability.
 - Allocate a system reliability target across its subsystems.
+- Evaluate an advanced technology against its loss, thermal, and reliability limits.

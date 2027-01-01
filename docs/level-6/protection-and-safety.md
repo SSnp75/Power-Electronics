@@ -1,0 +1,119 @@
+# Protection and functional safety
+
+A converter must fail safely. Protection circuits detect faults and limit the damage, and functional safety methods show that the protection works. This page covers the protection functions most converters need and the basics of functional safety analysis.
+
+## Overcurrent protection
+
+Overcurrent protection limits the current a device or load can draw. The standard approach has three parts:
+
+1. **Sense:** a shunt resistor, current transformer, or the device's own sense pin.
+2. **Detect:** a comparator or ADC compares the sensed value with a threshold.
+3. **Act:** the controller turns off the switches, usually within a few microseconds for a hard fault, and then decides whether to retry.
+
+A two-level scheme uses a fast analog comparator for hard shorts and a slower digital limit for overload. The fast path must be fast enough to protect the device before its short-circuit withstand time expires.
+
+**Worked example 19.** A SiC MOSFET has a short-circuit withstand time of $3\ \mu\text{s}$. Its comparator and gate-drive turn-off take $1\ \mu\text{s}$. The protection margin is $3 - 1 = 2\ \mu\text{s}$, which covers the detection filter and the driver's propagation delay.
+
+## Desaturation detection
+
+An IGBT in a short circuit has a large collector-emitter voltage, so a desaturation circuit senses $V_{CE}$ during the on state. If $V_{CE}$ stays above a threshold for longer than a blanking time, the driver shuts the IGBT off.
+
+The blanking time must be longer than the normal turn-on voltage fall. Too short a blanking time causes false trips, and too long a time lets the device survive longer in a fault.
+
+## Overvoltage and undervoltage
+
+- **Overvoltage** on the DC bus or an output triggers shutdown or clamping. A bus clamp or a transient voltage suppressor (TVS) limits surge energy.
+- **Undervoltage lockout (UVLO)** on the gate-driver supply keeps switches off while the supply is too low to drive them fully. Without UVLO, a low gate voltage can leave a MOSFET in its linear region, where it dissipates large power.
+
+## Overtemperature protection
+
+A temperature sensor on the heatsink or inside the module reports to the controller. The controller reduces power at a warning threshold and shuts down at a fault threshold, with hysteresis so the unit does not oscillate. Use the sensor location that tracks the hottest device, not the nearest convenient point.
+
+## Inrush and precharge
+
+A discharged bus capacitor draws a large charging current when connected. Three methods limit it:
+
+- **NTC thermistor:** starts cold with high resistance, then heats and drops resistance. It dissipates power continuously.
+- **Precharge resistor with bypass relay:** a resistor limits the charge current until the bus reaches a set voltage, then a relay shorts it out. This is common in high-voltage systems.
+- **Soft start:** the controller ramps the output voltage or duty cycle slowly.
+
+**Worked example 20.** A $2\ \text{mF}$ bus capacitor charges to $400\ \text{V}$ through a $20\ \Omega$ precharge resistor. The time constant is $\tau = RC = 20\cdot2\times10^{-3} = 40\ \text{ms}$. The bus reaches 95% of its voltage after $3\tau = 120\ \text{ms}$, and the peak charge current is $400/20 = 20\ \text{A}$.
+
+## Shoot-through prevention
+
+In a half bridge, both switches conducting at once short the DC bus. Prevention uses dead time: a short interval when both switches are off. Dead time must be longer than the longest turn-off delay of the device, and it must account for the worst-case variation in the driver.
+
+## Ground-fault and isolation monitoring
+
+Ungrounded high-voltage systems, such as EV traction batteries, measure the insulation resistance between the high-voltage bus and chassis. A fault drops the insulation resistance, and the system isolates the bus. Regulations set the minimum insulation resistance per volt of bus voltage, so check the applicable standard.
+
+## Safe shutdown
+
+A safe shutdown turns off the power path in a defined state, typically with all switches off and the output discharged. A passive discharge resistor, an active discharge circuit, or both bring the bus to a safe voltage within a stated time after shutdown.
+
+## Arc-fault considerations
+
+An arc can form at a loose connection or a separation point under load. It produces heat and pressure, and it can persist if the current is not interrupted. Arc detection uses current or light sensing, and the system interrupts power when it detects an arc. Good mechanical design, with secure connections and no loose busbar joints, prevents most arcs.
+
+## Functional safety
+
+Functional safety shows that a system reduces the risk from its own failures to an acceptable level. The main standards are:
+
+- **IEC 61508:** the general framework for electrical and electronic safety systems, with safety integrity levels (SIL) from 1 to 4.
+- **ISO 26262:** the automotive version, with automotive safety integrity levels (ASIL) A to D.
+- **IEC 62368-1:** product safety for audio, video, and IT equipment, based on hazards and energy levels.
+
+These standards require an analysis of how the system can fail, how each failure is detected, and how the system responds.
+
+## Failure modes and effects analysis
+
+A failure modes and effects analysis (FMEA) lists each component, its failure modes, the effect of each failure, and the mitigation. A common scoring system ranks each failure by:
+
+- **Severity (S):** how bad the effect is, from 1 to 10.
+- **Occurrence (O):** how often the failure happens, from 1 to 10.
+- **Detection (D):** how likely the design is to detect the failure before harm, from 1 to 10.
+
+The risk priority number is $RPN = S \cdot O \cdot D$.
+
+**Worked example 21.** A gate-driver supply fault has severity 8, occurrence 3, and detection 4. The RPN is $8 \cdot 3 \cdot 4 = 96$. A detection improvement from 4 to 2, such as an added UVLO comparator, gives $8 \cdot 3 \cdot 2 = 48$. The RPN is one of several tools for ranking risks, and it does not replace a safety case.
+
+## Fault-tree analysis
+
+A fault tree works from a top-level hazard down to component failures, using AND and OR gates. For independent events:
+
+- An **AND** gate needs all inputs to fail: $P = P_1 \cdot P_2$.
+- An **OR** gate fails if any input fails: $P \approx P_1 + P_2$ when the probabilities are small.
+
+**Worked example 22.** A hazard needs both a sensor failure and a controller failure, each with probability $10^{-3}$. The AND gives $P = 10^{-6}$. If the same hazard occurs on either failure alone, the OR gives $P \approx 2\times10^{-3}$. The AND structure is much safer, so a design should use redundancy or independent detection to turn OR paths into AND paths.
+
+## Practice problems
+
+**Problem 1.** A protection path takes $0.8\ \mu\text{s}$ to detect and $0.6\ \mu\text{s}$ to turn off. The device survives $2.5\ \mu\text{s}$ of short circuit. Is the protection fast enough?
+
+??? success "Solution"
+    Total response: $0.8 + 0.6 = 1.4\ \mu\text{s}$. Margin: $2.5 - 1.4 = 1.1\ \mu\text{s}$. The protection is fast enough with margin, but a design should budget for worst-case delays from the datasheet.
+
+**Problem 2.** A $4\ \text{mF}$ bus capacitor charges to $600\ \text{V}$ through a $50\ \Omega$ precharge resistor. Find the time to reach 63% of the bus voltage, and the initial charge current.
+
+??? success "Solution"
+    $\tau = 50\cdot4\times10^{-3} = 0.2\ \text{s}$. The 63% point is one time constant, so $t = 0.2\ \text{s}$.
+
+    Initial current: $600/50 = 12\ \text{A}$.
+
+**Problem 3.** A FMEA item has severity 9, occurrence 2, and detection 5. Find the RPN, and the effect of cutting detection to 2.
+
+??? success "Solution"
+    $RPN = 9\cdot2\cdot5 = 90$. With detection 2, $RPN = 9\cdot2\cdot2 = 36$.
+
+    The detection change cut the RPN by more than half with one design change. The RPN ranks risks against each other, so use it to set priorities, not to prove the design is safe.
+
+**Problem 4.** A hazard occurs when a fault in either of two independent sensors goes undetected. Each sensor's undetected failure probability is $10^{-4}$. Find the hazard probability. Then explain how a voter (2-out-of-3 logic) changes the structure.
+
+??? success "Solution"
+    With an OR structure, the hazard is either sensor failing: $P \approx 2\times10^{-4}$.
+
+    A 2-out-of-3 voter needs two sensors to fail in a way that defeats it, so its failure probability is roughly three times the probability of any two of the three failing, which is much smaller than $10^{-4}$ for small failure rates. The structure turns the OR into a redundancy that requires multiple simultaneous failures.
+
+## Checkpoint
+
+Design a protection chain with sensing, detection, and action times. Build an FMEA table and a fault tree for one hazard, and explain how redundancy changes the structure.

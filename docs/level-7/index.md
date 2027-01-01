@@ -1,15 +1,17 @@
 # Level 7: Applications
 
-Level 7 applies the earlier levels to real systems: solar and grid-tied inverters, and motor drives.
+Level 7 applies the earlier levels to real systems: solar and grid-tied inverters, motor drives, EV power electronics, and high-reliability power systems.
 
 ## Topics
 
 - [Solar, grid, and motor drives](solar-grid-motor.md): maximum power point tracking, grid-tied inverter currents, and motor torque and speed relationships.
-
-EV chargers, traction inverters, and high-reliability power systems are on the [roadmap](../roadmap.md) and are not yet written.
+- [EV power electronics](ev-power-electronics.md): traction inverters, battery C-rate, onboard and DC fast chargers, bidirectional charging, and high-voltage safety.
+- [High-reliability systems](high-reliability-systems.md): N+1 redundancy, derating, radiation effects, 48 V distribution, point-of-load regulators, and validation.
 
 ## Mastery checkpoint
 
 - Explain how a maximum power point tracker finds the operating point of a PV array.
 - Size the output current of a grid-tied inverter from its power and grid voltage.
 - Relate motor torque, speed, and electrical frequency for a given motor.
+- Size an EV converter's input and loss from its power and efficiency.
+- Design an N+1 power system whose survivors carry the full load.
