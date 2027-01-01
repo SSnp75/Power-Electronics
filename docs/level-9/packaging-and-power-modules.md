@@ -34,9 +34,13 @@ $$
 
 ## Press-pack devices
 
+**Worked example 223.** A press-pack die of $1\ \text{cm}^2$ needs a clamp pressure of $5\ \text{MPa}$ for good contact. The clamp force is $F = pA = 5\times10^{6}\cdot10^{-4} = 500\ \text{N}$. Too little force raises the contact resistance, and too much can crack the die.
+
 A press-pack device has no bond wires. A mechanical clamp presses the die between two electrodes, which gives double-sided contact. Its advantages are low inductance, high current, and a failure mode that is usually a short circuit, which keeps a series string conducting. Its drawback is the need for a precise clamp force.
 
 ## Embedded power modules
+
+**Worked example 224.** A die embedded in a board has a loop inductance of $2\ \text{nH}$. At $di/dt = 5\ \text{A/ns}$ the overshoot is $2\times10^{-9}\cdot5\times10^{9} = 10\ \text{V}$, which is small against a $650\ \text{V}$ device rating. The low inductance is the main benefit of embedding.
 
 An embedded module places the die inside the PCB or a laminated substrate. Its interconnects are short and the parasitic inductance is low. Heat must leave through the board, so the thermal vias and copper planes in [PCB design](../level-6/pcb-design.md) become part of the power path.
 
@@ -75,6 +79,8 @@ with $n$ often between $4$ and $6$ for bond-wire failures in power cycling. The 
 **Worked example 68.** With $n = 5$, doubling the junction swing from $50\ \text{K}$ to $100\ \text{K}$ cuts the cycle life by $2^5 = 32$. A design that doubles the swing loses most of its power-cycling life.
 
 ## Advanced thermal interfaces
+
+**Worked example 225.** A phase-change material layer of $20\ \mu\text{m}$ with $k = 5\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ has $R = 20\times10^{-6}/(5\cdot10^{-4}) = 0.04\ \text{K/W}$. Compare that with a $50\ \mu\text{m}$ grease layer at $1\ \text{W/(m·K)}$, which gives $0.5\ \text{K/W}$. The thinner, better material is worth the cost when the device is close to its limit.
 
 Advanced thermal interface materials (TIM) include thin sintered layers, phase-change materials, and liquid-metal compounds. Choose the material for its conductivity, its thickness under pressure, and its life under thermal cycling. Covered in [Thermal, EMI, and reliability](../level-6/thermal-emi-reliability.md).
 

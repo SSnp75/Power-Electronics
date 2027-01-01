@@ -84,6 +84,8 @@ $$
 
 ## Power analyzer accuracy
 
+**Worked example 216.** An analyzer specified at $\pm0.1\%$ of reading plus $\pm0.05\%$ of range, measuring $100\ \text{W}$ on a $1000\ \text{W}$ range, has an error of $0.1\%\cdot100 + 0.05\%\cdot1000 = 0.1 + 0.5 = 0.6\ \text{W}$. That is $0.6\%$ of the reading. A smaller range would cut the error at this reading.
+
 A power analyzer's accuracy is typically stated as a percentage of reading plus a percentage of range. Check which of these applies at the operating point, because a small reading on a large range has a large relative error.
 
 ## Calorimetric loss measurement
@@ -101,6 +103,8 @@ A frequency-response analyzer injects a small sinusoid into the loop and measure
 Inject a perturbation at the control input, measure the output, and compute $T = -v_{meas}/v_{inj}$ for a voltage-mode loop. Check the measured phase margin against a model before you trust either one.
 
 ## Automated converter characterization
+
+**Worked example 217.** A sweep of $5$ input voltages, $4$ load points, and $3$ temperatures is $5\cdot4\cdot3 = 60$ operating points. At $2$ minutes per point the sweep takes two hours, and every point is logged with its setup so that a later comparison is valid.
 
 An automated test bench sweeps input voltage, load, and temperature, logs each operating point, and compares the result with the model. Automation removes operator error, but each run must record its setup, because a sweep with a changed probe or fixture is not comparable with one without it.
 
