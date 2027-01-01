@@ -62,9 +62,11 @@ nav:
       - level-2/index.md
       - Devices, losses, and gate drive: level-2/devices-and-gate-drive.md
       - Passive components: level-2/passive-components.md
+      - Gate driver engineering: level-2/gate-driver-engineering.md
   - Level 3 - Converter topologies:
       - level-3/index.md
       - Buck, boost, and buck-boost: level-3/buck-boost-families.md
+      - Advanced non-isolated converters: level-3/advanced-non-isolated.md
       - Isolated DC-DC converters: level-3/isolated-dc-dc.md
       - AC-DC rectifiers and PFC: level-3/ac-dc-rectifiers-pfc.md
       - DC-AC inverters: level-3/dc-ac-inverters.md
@@ -77,6 +79,7 @@ nav:
   - Level 5 - Modeling and control:
       - level-5/index.md
       - Small-signal models and compensation: level-5/small-signal-and-compensation.md
+      - Digital power control: level-5/digital-power-control.md
   - Level 6 - Hardware, EMI, and reliability:
       - level-6/index.md
       - Thermal, EMI, and reliability: level-6/thermal-emi-reliability.md
@@ -85,6 +88,7 @@ nav:
   - Level 7 - Applications:
       - level-7/index.md
       - Solar, grid, and motor drives: level-7/solar-grid-motor.md
+      - Motor drives and industrial power: level-7/motor-drives.md
       - EV power electronics: level-7/ev-power-electronics.md
       - High-reliability systems: level-7/high-reliability-systems.md
   - Level 8 - Architecture:

@@ -1,0 +1,147 @@
+# Gate driver engineering
+
+The gate driver sets when a power device turns on and off, how fast its edges are, and how it behaves in a fault. A poor gate driver causes most of the false turn-ons, ringing, and device failures in real converters. This page covers the driver functions in the order a designer meets them.
+
+## Gate-drive voltage
+
+The drive voltage must exceed the threshold voltage with margin, and it must stay within the gate's absolute rating. For a MOSFET, the on state needs the gate driven to the level where $R_{DS(on)}$ is low. Its datasheet gives $R_{DS(on)}$ at a stated $V_{GS}$, so the drive voltage must reach that value.
+
+## Gate charge and gate-drive power
+
+Gate-drive power is $P_g = Q_g V_{drv} f_{sw}$, as covered in [Devices and gate drive](devices-and-gate-drive.md). The driver must also deliver the peak current to charge the gate quickly:
+
+$$
+I_{peak} \approx \frac{V_{drv}}{R_{g,total}}
+$$
+
+where $R_{g,total}$ includes the driver output resistance, the external gate resistor, and the internal gate resistance.
+
+## Gate resistor and switching speed
+
+The gate resistor sets the charge current. A larger gate resistor slows the edges, which cuts $dv/dt$, ringing, and EMI, and increases switching loss. A smaller one does the opposite.
+
+The current that charges the gate-drain capacitance sets $dv/dt$:
+
+$$
+\frac{dv}{dt} = \frac{I_{drive}}{C_{gd}}
+$$
+
+**Worked example 43.** A driver supplies $1\ \text{A}$ of charging current into a $C_{gd}$ of $50\ \text{pF}$. The drain edge reaches:
+
+$$
+\frac{dv}{dt} = \frac{1}{50\times10^{-12}} = 2\times10^{10}\ \text{V/s} = 20\ \text{V/ns}
+$$
+
+This is a fast edge that will couple noise into the gate loop. Halving the drive current halves $dv/dt$ and doubles the transition time.
+
+## Isolated gate drivers
+
+An isolated gate driver provides galvanic isolation between the controller and the power stage. Isolation barriers use magnetic, capacitive, or optical coupling. The key specification is the working isolation voltage and the isolation test rating, set by the standard for your product.
+
+A high-side driver in a half bridge must float above the switch node, which moves between the rails many times each cycle. Isolation or a bootstrap supply makes this possible.
+
+## Bootstrap drivers
+
+A bootstrap driver powers the high-side gate from a capacitor charged through a diode when the low-side switch is on. Its capacitor must hold enough charge to drive the gate through one on period without the voltage dropping below the driver's UVLO.
+
+$$
+C_{boot} \ge \frac{Q_g}{\Delta V_{boot}}
+$$
+
+where $\Delta V_{boot}$ is the allowed voltage droop, plus leakage. In practice, use a margin of several times the calculated value.
+
+**Worked example 44.** A high-side MOSFET has $Q_g = 60\ \text{nC}$ and the bootstrap droop must stay under $0.5\ \text{V}$:
+
+$$
+C_{boot} \ge \frac{60\times10^{-9}}{0.5} = 120\ \text{nF}
+$$
+
+A $1\ \mu\text{F}$ capacitor gives comfortable margin and also covers the driver's quiescent current.
+
+## High-side and low-side drivers
+
+A low-side driver references the source to ground and is simpler. A high-side driver must handle the floating reference and the voltage slew at the switch node. The two sides also need matched propagation delays, because a mismatch in a half bridge shortens the dead time.
+
+## Dead-time generation
+
+Dead time prevents shoot-through in a half bridge. The controller or the driver inserts it between the turn-off of one switch and the turn-on of the other. Choose it from the device's turn-off delay and the driver's tolerance:
+
+$$
+t_{dead} \ge t_{off,max} - t_{on,min} + t_{margin}
+$$
+
+Too little dead time causes shoot-through. Too much adds body-diode conduction and reduces the effective duty cycle.
+
+## Miller clamp
+
+The Miller effect couples the drain's rising $dv/dt$ into the gate through $C_{gd}$. If the gate is not held low, the induced current raises the gate voltage and can turn the device back on. A Miller clamp provides a low-impedance path from the gate to the negative or low rail during the off state, so the induced current flows away from the gate. Many integrated drivers include this feature.
+
+## Negative gate bias
+
+A negative off voltage, such as $-5\ \text{V}$, gives extra margin against false turn-on. Its cost is a larger gate swing and more gate-drive power:
+
+$$
+\Delta V_{gate} = V_{drv,on} - V_{off}
+$$
+
+**Worked example 45.** A driver swings from $-5\ \text{V}$ to $+15\ \text{V}$, so $\Delta V_{gate} = 20\ \text{V}$. A $0\ \text{V}$ off state would give $15\ \text{V}$ of swing, which is $25\%$ less gate-drive energy. The negative bias costs energy in exchange for noise margin.
+
+## Desaturation detection
+
+A desaturation detector senses the device's on-state voltage and turns the device off when it rises past a threshold, as covered in [Protection and safety](../level-6/protection-and-safety.md). The detector needs a blanking time to ignore the normal turn-on transient.
+
+## Soft turn-off
+
+A fast turn-off produces a large $di/dt$ and a voltage overshoot at the device, $V = L\,di/dt$. Soft turn-off slows the final part of the turn-off, either by a second, higher gate resistor or by a controlled gate voltage, so the overshoot stays within the device rating. It costs turn-off loss, and it is the trade-off to weigh in each design.
+
+## Active gate control
+
+Active gate control uses feedback to adjust the gate drive during switching. The driver senses $di/dt$ or $dv/dt$ and changes the gate current to hold a target. It gives a controlled edge across temperature and load, at the cost of a more complex driver and a need for a reliable sense signal.
+
+## Gate ringing
+
+The gate loop's inductance and the gate capacitance form a resonant circuit. A series gate resistor and a short return path damp the ringing. Ringing that exceeds the gate's absolute rating can damage the gate oxide, so check the peak gate voltage, not only the average.
+
+## dv/dt immunity
+
+A device's immunity to dv/dt is set by its gate threshold and the impedance at the gate. A high $dv/dt$ with a high gate impedance can turn the device on falsely. Keep the off-state gate impedance low, and use negative bias or a Miller clamp where the $dv/dt$ is high.
+
+## Common-mode transient immunity
+
+In an isolated driver, common-mode transient immunity (CMTI) is the rate of change of the voltage between the two sides of the isolation barrier that the driver tolerates without corrupting its signal. A half bridge's switch node can slew at tens of volts per nanosecond, so choose a driver whose CMTI exceeds the worst-case slew in your system.
+
+**Worked example 46.** A switch node slews $800\ \text{V}$ in $10\ \text{ns}$, which is $80\ \text{V/ns} = 80\ \text{kV}/\mu\text{s}$. The driver's CMTI must exceed $80\ \text{kV}/\mu\text{s}$, with margin. A driver rated $100\ \text{kV}/\mu\text{s}$ covers this case.
+
+## Gate-driver PCB layout
+
+Keep the driver close to the switch, with a short, tight loop from the driver output through the gate resistor to the gate and back to the source. Route the gate loop away from the power loop. Decouple the driver supply with a local capacitor placed right at the driver's supply pins. Use a Kelvin source connection where the package has one, as on the [PCB design](../level-6/pcb-design.md) page.
+
+## Practice problems
+
+**Problem 1.** A driver supplies $2\ \text{A}$ into a $C_{gd}$ of $40\ \text{pF}$. Find $dv/dt$.
+
+??? success "Solution"
+    $dv/dt = 2/(40\times10^{-12}) = 5\times10^{10}\ \text{V/s} = 50\ \text{V/ns}$.
+
+**Problem 2.** A bootstrap supply for a $Q_g = 90\ \text{nC}$ device must hold the droop to $0.3\ \text{V}$. Find the minimum bootstrap capacitance.
+
+??? success "Solution"
+    $C_{boot} \ge 90\times10^{-9}/0.3 = 300\ \text{nF}$. Choose a larger value, such as $1\ \mu\text{F}$, for margin and leakage.
+
+**Problem 3.** A driver is rated $+15\ \text{V}$ / $-5\ \text{V}$. Find the gate swing, and the gate-drive energy per cycle for $Q_g = 60\ \text{nC}$ (taking the swing as $Q_g$ times the voltage, for comparison).
+
+??? success "Solution"
+    Swing: $15 - (-5) = 20\ \text{V}$. Gate energy per cycle with $Q_g V$: $60\times10^{-9}\cdot20 = 1.2\ \mu\text{J}$.
+
+    A $0$ to $15\ \text{V}$ drive gives $60\times10^{-9}\cdot15 = 0.9\ \mu\text{J}$, so the negative bias costs $0.3\ \mu\text{J}$ per cycle. At $200\ \text{kHz}$ that is $0.06\ \text{W}$.
+
+**Problem 4.** A switch node slews $400\ \text{V}$ in $5\ \text{ns}$. Find the slew rate in $\text{kV}/\mu\text{s}$, and decide whether a driver rated $50\ \text{kV}/\mu\text{s}$ is adequate.
+
+??? success "Solution"
+    $400\ \text{V}/5\ \text{ns} = 80\ \text{V/ns} = 80\ \text{kV}/\mu\text{s}$.
+
+    A $50\ \text{kV}/\mu\text{s}$ driver is not adequate. Choose a driver with CMTI above $80\ \text{kV}/\mu\text{s}$, with margin.
+
+## Checkpoint
+
+Set a gate resistor for a target $dv/dt$ and size a bootstrap capacitor for a given gate charge. Explain how a Miller clamp and negative bias prevent false turn-on, and check CMTI against the switch-node slew rate.

@@ -6,6 +6,7 @@ Level 2 teaches how to choose a switch, a diode, and the passive parts around th
 
 - [Devices, losses, and gate drive](devices-and-gate-drive.md): diodes, MOSFETs, IGBTs, SiC and GaN devices, gate charge, gate-drive power, and junction temperature.
 - [Passive components](passive-components.md): resistors, inductors, transformers, capacitors (ripple current, ESR, electrolytic lifetime, ceramic bias), and EMI chokes.
+- [Gate driver engineering](gate-driver-engineering.md): gate resistor and $dv/dt$, bootstrap supplies, dead time, Miller clamp, negative bias, soft turn-off, and CMTI.
 
 ## Mastery checkpoint
 

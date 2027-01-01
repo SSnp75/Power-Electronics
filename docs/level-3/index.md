@@ -9,6 +9,7 @@ Level 3 derives how each converter family moves energy. Two principles run throu
 - [AC-DC rectifiers and PFC](ac-dc-rectifiers-pfc.md): uncontrolled and controlled rectifiers, boost PFC, interleaved and bridgeless PFC, Vienna and three-phase active rectifiers.
 - [DC-AC inverters](dc-ac-inverters.md): single-phase and three-phase inverters, multilevel topologies, grid-following and grid-forming control, and LCL filters.
 - [AC-AC converters](ac-ac-converters.md): phase-controlled AC regulators, cycloconverters, matrix converters, and solid-state transformers.
+- [Advanced non-isolated converters](advanced-non-isolated.md): SEPIC, Ćuk, zeta, four-switch buck-boost, interleaved and multiphase, switched-capacitor, cascaded high-ratio, and bidirectional converters.
 
 ## Mastery checkpoint
 

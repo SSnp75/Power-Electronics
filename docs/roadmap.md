@@ -10,8 +10,8 @@ The curriculum has 8 mastery levels and 30 knowledge domains. Every domain now h
 | 1 | 4. Semiconductor physics | [Devices and gate drive](level-2/devices-and-gate-drive.md) |
 | 2 | 5. Power semiconductor devices | [Devices and gate drive](level-2/devices-and-gate-drive.md) |
 | 2 | 6. Passive components | [Passive components](level-2/passive-components.md) |
-| 2 | 7. Gate driver engineering | [Devices and gate drive](level-2/devices-and-gate-drive.md) |
-| 3 | 8. Non-isolated DC-DC converters | [Buck, boost, and buck-boost](level-3/buck-boost-families.md) |
+| 2 | 7. Gate driver engineering | [Gate driver engineering](level-2/gate-driver-engineering.md) |
+| 3 | 8. Non-isolated DC-DC converters | [Buck, boost, and buck-boost](level-3/buck-boost-families.md), [advanced non-isolated](level-3/advanced-non-isolated.md) |
 | 3 | 9. Isolated DC-DC converters | [Isolated DC-DC](level-3/isolated-dc-dc.md) |
 | 3 | 10. AC-DC converters | [AC-DC rectifiers and PFC](level-3/ac-dc-rectifiers-pfc.md) |
 | 3 | 11. DC-AC inverters | [DC-AC inverters](level-3/dc-ac-inverters.md) |
@@ -22,7 +22,7 @@ The curriculum has 8 mastery levels and 30 knowledge domains. Every domain now h
 | 4 | 16. Snubber and clamp circuits | [Snubbers and clamps](level-4/snubbers-and-clamps.md) |
 | 5 | 17. Converter modeling | [Small-signal and compensation](level-5/small-signal-and-compensation.md) |
 | 5 | 18. Feedback control | [Small-signal and compensation](level-5/small-signal-and-compensation.md) |
-| 5 | 19. Digital power control | [Small-signal and compensation](level-5/small-signal-and-compensation.md) |
+| 5 | 19. Digital power control | [Digital power control](level-5/digital-power-control.md) |
 | 6 | 20. Power electronics PCB design | [PCB design](level-6/pcb-design.md) |
 | 6 | 21. EMI and EMC | [Thermal, EMI, and reliability](level-6/thermal-emi-reliability.md) |
 | 6 | 22. Thermal engineering | [Thermal, EMI, and reliability](level-6/thermal-emi-reliability.md) |
@@ -30,7 +30,7 @@ The curriculum has 8 mastery levels and 30 knowledge domains. Every domain now h
 | 6 | 24. Reliability engineering | [Thermal, EMI, and reliability](level-6/thermal-emi-reliability.md), [high-reliability systems](level-7/high-reliability-systems.md) |
 | 7 | 25. Renewable energy converters | [Solar, grid, and motor drives](level-7/solar-grid-motor.md) |
 | 7 | 26. EV power electronics | [EV power electronics](level-7/ev-power-electronics.md) |
-| 7 | 27. Motor drives and industrial power | [Solar, grid, and motor drives](level-7/solar-grid-motor.md) |
+| 7 | 27. Motor drives and industrial power | [Motor drives](level-7/motor-drives.md), [solar, grid, and motor drives](level-7/solar-grid-motor.md) |
 | 7 | 28. High-reliability power systems | [High-reliability systems](level-7/high-reliability-systems.md) |
 | 8 | 29. Advanced power electronics technologies | [Advanced technologies](level-8/advanced-technologies.md) |
 | 8 | 30. Power electronics system architecture | [Architecture trade-offs](level-8/architecture-tradeoffs.md) |

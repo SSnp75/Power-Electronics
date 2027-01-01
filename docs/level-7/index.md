@@ -5,6 +5,7 @@ Level 7 applies the earlier levels to real systems: solar and grid-tied inverter
 ## Topics
 
 - [Solar, grid, and motor drives](solar-grid-motor.md): maximum power point tracking, grid-tied inverter currents, and motor torque and speed relationships.
+- [Motor drives and industrial power](motor-drives.md): DC, BLDC, PMSM, and induction drives, field-oriented and direct torque control, sensorless and encoder feedback, regeneration, and servos.
 - [EV power electronics](ev-power-electronics.md): traction inverters, battery C-rate, onboard and DC fast chargers, bidirectional charging, and high-voltage safety.
 - [High-reliability systems](high-reliability-systems.md): N+1 redundancy, derating, radiation effects, 48 V distribution, point-of-load regulators, and validation.
 
