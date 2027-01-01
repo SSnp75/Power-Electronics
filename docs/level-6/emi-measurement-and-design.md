@@ -29,6 +29,8 @@ A peak reading with a wide bandwidth can exceed the quasi-peak limit, so always 
 
 ## Common-mode and differential-mode noise
 
+**Worked example 87.** An X capacitor of $0.1\ \mu\text{F}$ at $150\ \text{kHz}$ has an impedance of $1/(2\pi\cdot150\times10^{3}\cdot0.1\times10^{-6}) = 10.6\ \Omega$. It shunts differential-mode noise across the line, so its value sets the differential attenuation at that frequency.
+
 Differential-mode noise flows in the supply loop. Common-mode noise flows through the parasitic capacitance to earth, as derived in [Thermal, EMI, and reliability](thermal-emi-reliability.md). Each has its own filter element: a differential-mode inductor or X capacitor for the first, and a common-mode choke with Y capacitors for the second.
 
 ## Filter corner and attenuation

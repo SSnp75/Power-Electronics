@@ -61,6 +61,8 @@ where $m_P$ and $m_Q$ are the droop coefficients. Each inverter reduces its freq
 
 ## Grid synchronization
 
+**Worked example 88.** A frequency error of $0.2\ \text{Hz}$ makes the phase reference drift at $360\cdot0.2 = 72^\circ$ per second. A PLL must have enough bandwidth to track this drift with only a small residual phase error.
+
 A grid-following inverter needs the grid's phase and frequency. A phase-locked loop (PLL) tracks them. A synchronous-reference-frame PLL (SRF-PLL) transforms the grid voltage into the rotating frame and drives the angle so that the quadrature component is zero. It must stay stable during grid faults and distorted voltage, which is why its bandwidth is set with care.
 
 ## Grid support functions

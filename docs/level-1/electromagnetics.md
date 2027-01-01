@@ -69,6 +69,8 @@ Doubling the lamination thickness quadruples the eddy loss, so thin laminations 
 
 ## Skin and proximity effects
 
+**Worked example 79.** Skin depth scales as $1/\sqrt{f}$. From $0.209\ \text{mm}$ at $100\ \text{kHz}$, the depth at $50\ \text{kHz}$ is $0.209\cdot\sqrt{100/50} = 0.296\ \text{mm}$. Halving the frequency raises the depth by $\sqrt{2}$.
+
 Skin effect concentrates current near the conductor surface at high frequency. Proximity effect does the same from nearby conductors' fields. Both raise the winding's AC resistance, and both are covered with the skin depth formula in [Magnetics and loss budgets](../level-4/magnetics-and-losses.md).
 
 ## Leakage and mutual inductance
@@ -100,6 +102,8 @@ At 400 V and 100 kHz, 2 pF carries a displacement current of about $C\,dv/dt$ wi
 Magnetic energy in an inductor is $E = \tfrac{1}{2}LI^2$. The energy density in a material is $B^2/(2\mu)$. Electric energy in a capacitor is $E = \tfrac{1}{2}CV^2$.
 
 ## High-frequency electromagnetic effects
+
+**Worked example 80.** The free-space wavelength is $\lambda = c/f$, which is $30\ \text{m}$ at $10\ \text{MHz}$ and $0.3\ \text{m}$ at $1\ \text{GHz}$. A $3\ \text{cm}$ trace is $0.1\%$ of a wavelength at $10\ \text{MHz}$, so it acts as a lumped element, but it is $10\%$ of a wavelength at $1\ \text{GHz}$ and behaves as a transmission line.
 
 At high frequency, the wavelength becomes comparable to the board and cable dimensions, so trace lengths act as transmission lines, and radiation from loops becomes significant. Loop area and dimensions that were negligible at 50 Hz set the EMI behavior at 10 MHz. This is the physical reason for the layout rules in [PCB design](../level-6/pcb-design.md).
 

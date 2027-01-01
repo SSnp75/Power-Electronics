@@ -107,6 +107,8 @@ A neutral current of $1.73\ \text{A}$ flows even though the line currents are la
 
 ## Frequency-domain analysis
 
+**Worked example 78.** For an RC low-pass with $R = 1\ \text{k}\Omega$ and $C = 1\ \mu\text{F}$, $H(j\omega) = 1/(1 + j\omega RC)$. The corner is $f_c = 1/(2\pi RC) = 159\ \text{Hz}$. At $f = 1\ \text{kHz}$, $\omega RC = 6.28$, so $|H| = 1/\sqrt{1 + 39.5} = 0.157$, or $-16.1\ \text{dB}$.
+
 For a linear circuit, the transfer function from input to output is the ratio of their phasors at each frequency. Its magnitude and phase form the Bode plot covered in [Mathematics](math-for-power-electronics.md). Use the frequency-domain view when a filter or a loop's response matters, and the time-domain view when you need the waveform.
 
 ## Voltage, current, power, and energy

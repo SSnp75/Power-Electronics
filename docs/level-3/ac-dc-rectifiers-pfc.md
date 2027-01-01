@@ -86,6 +86,8 @@ A single-phase diode rectifier feeds a capacitor. The output voltage follows the
 
 ## Interleaved PFC
 
+**Worked example 83.** Two interleaved boost phases at $D = 0.3$ have a combined input ripple of $|1 - 2\cdot0.3| = 0.4$ of one phase's ripple, so the input filter sees $40\%$ of the single-phase ripple.
+
 Interleaved PFC runs two or more boost stages out of phase. It shares the current, lowers the input and output ripple, and uses smaller magnetics per phase. Its design follows the interleaving rule in [Modulation techniques](../level-4/modulation-techniques.md).
 
 ## PWM and regenerative rectifiers

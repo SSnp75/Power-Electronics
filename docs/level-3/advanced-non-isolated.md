@@ -94,6 +94,8 @@ $$
 
 ## Bidirectional DC-DC converters
 
+**Worked example 84.** A $48\ \text{V}$ battery charged at $2\ \text{kW}$ carries $2000/48 = 41.7\ \text{A}$. When power reverses and the battery discharges into the bus, the same current flows the other way, so the converter's current rating must cover both directions.
+
 A bidirectional converter uses the same topology in both directions. A synchronous buck that steps a bus down to a battery also steps the battery's voltage up to the bus when power flows back. Battery charging and regenerative energy recovery depend on this capability. Control must switch smoothly between the two modes, and the converter's loss and current limits must hold in both.
 
 ## Operating modes: CCM, DCM, and BCM
@@ -107,6 +109,8 @@ A bidirectional converter uses the same topology in both directions. A synchrono
 The boundary is the critical inductance, covered in the [buck, boost, and buck-boost](buck-boost-families.md) page. DCM's conversion ratio is load-dependent, so closed-loop control must track it.
 
 ## Volt-second and charge balance
+
+**Worked example 85.** An inductor sees $+10\ \text{V}$ for $DT$ and $-5\ \text{V}$ for $(1-D)T$. Volt-second balance gives $10D = 5(1-D)$, so $D = 1/3$.
 
 Volt-second balance fixes the inductor and transformer behavior, and charge balance fixes the capacitor current. Both must hold in steady state. A transient that breaks them, such as a step load, starts a transient that the loop must settle.
 
@@ -123,6 +127,8 @@ where $\Delta t$ is the time until the loop responds. Faster control (higher cro
 **Worked example 42.** A $5\ \text{A}$ load step with a $2\ \mu\text{s}$ response time and $100\ \mu\text{F}$ of output capacitance gives $\Delta V \approx 5\cdot2\times10^{-6}/100\times10^{-6} = 0.1\ \text{V}$.
 
 ## Start-up behavior
+
+**Worked example 86.** Soft-starting a $100\ \mu\text{F}$ output capacitor to $5\ \text{V}$ over $10\ \text{ms}$ needs a charging current of $I = C\,dV/dt = 100\times10^{-6}\cdot500 = 0.05\ \text{A}$ with no load. A load adds to that current, so the ramp must be sized for the load present at start-up.
 
 At start-up, the output capacitor is discharged and the inductor current can overshoot. A soft start ramps the reference or the duty cycle, so the inductor current and the capacitor charge current stay within limits. Check that the start-up ramp does not saturate the magnetics or exceed the switch current rating, and that the converter starts into a pre-biased output without sinking current.
 

@@ -94,6 +94,8 @@ Stopping this rotor must return or dissipate $617\ \text{J}$, which a braking re
 
 ## Servo drives
 
+**Worked example 89.** A servo with a $4096$-count encoder and a $10{:}1$ gearbox resolves $4096\cdot10 = 40\,960$ counts per output revolution, or $360/40\,960 = 0.0088^\circ$ at the load. The gearbox's backlash, not the encoder, then limits the real positioning accuracy.
+
 A servo drive holds position precisely, with a position loop outside the speed loop and the current loop. Its bandwidth depends on the motor inertia, the load, and the encoder resolution. Servo drives are common in machine tools and robotics.
 
 ## Industrial power converters and active front ends

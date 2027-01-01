@@ -71,6 +71,8 @@ Switching a bipolar device (a PN diode, or an IGBT's minority-carrier region) re
 
 ## Reverse recovery
 
+**Worked example 81.** A diode with $Q_{rr} = 200\ \text{nC}$ switching $400\ \text{V}$ loses $\tfrac{1}{2}Q_{rr}V = 40\ \mu\text{J}$ per event. At $100\ \text{kHz}$ that is $40\times10^{-6}\cdot10^5 = 4\ \text{W}$.
+
 When a PN diode switches from forward to reverse, its stored charge must be swept out before it can block. The reverse current peaks and then collapses, and that collapse causes the voltage overshoot and loss described in [Three-phase power and losses](three-phase-and-losses.md).
 
 ## Thermal effects

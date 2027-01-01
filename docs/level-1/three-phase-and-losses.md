@@ -92,6 +92,8 @@ At this frequency the capacitive loss alone is 0.8 W, so it can dominate the dev
 
 ## Total harmonic distortion and harmonic filtering
 
+**Worked example 82.** Harmonics of $10\%$ (3rd), $5\%$ (5th), and $2\%$ (7th) of the fundamental give $\text{THD} = \sqrt{0.10^2 + 0.05^2 + 0.02^2} = \sqrt{0.0129} = 11.4\%$. The 3rd harmonic dominates, so a filter tuned to it gives the largest reduction.
+
 Total harmonic distortion (THD) is the ratio of the RMS value of the harmonics to the fundamental, as defined above. A harmonic filter is a passive or active network that removes specific harmonics from the line. A passive filter is a tuned LC branch at the harmonic frequency, and an active filter injects the opposite harmonic current. Both reduce the distortion that a load draws from the grid.
 
 ## Practice problems
