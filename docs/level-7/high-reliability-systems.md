@@ -75,6 +75,8 @@ Keep the evidence for each requirement. A reliability claim without test data or
 
 ## Aerospace and avionics power
 
+**Worked example 575.** A $28\ \text{V}$ bus with a $\pm10\%$ window runs from $25.2$ to $30.8\ \text{V}$. Equipment must operate across that whole range, and the derating applies to the upper limit, where the voltage stresses the components most.
+
 Aircraft power often uses a $28\ \text{V}$ DC bus, with AC and high-voltage buses in larger aircraft. Avionics must meet environmental standards such as RTCA DO-160, which cover temperature, altitude, vibration, and electromagnetic interference. Derating is usually stricter than in commercial equipment.
 
 ## Satellite power systems

@@ -92,6 +92,8 @@ A modular architecture uses identical converter modules that can be added or rem
 
 ## Cascaded converter architecture
 
+**Worked example 576.** Three stages at $98\%$ each give an overall efficiency of $0.98^3 = 94.1\%$. The third stage adds loss at the same rate as the first, so the cascade's total loss grows faster than its stage count suggests.
+
 In a cascade, one converter's output feeds the next. The overall efficiency is the product of the stage efficiencies, $\eta = \eta_1\eta_2\cdots\eta_n$, so each added stage must earn its loss.
 
 ## Parallel converter operation

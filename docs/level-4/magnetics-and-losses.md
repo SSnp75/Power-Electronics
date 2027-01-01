@@ -44,6 +44,8 @@ Total core loss is $P_{core} = P_v V_e$, where $V_e$ is the effective core volum
 
 ## Copper loss, transformer copper loss, and skin depth
 
+**Worked example 574.** A winding of $10\ \text{m}$ of copper wire with cross-section $1\ \text{mm}^2 = 10^{-6}\ \text{m}^2$ has $R_{dc} = \rho l/A = 1.72\times10^{-8}\cdot10/10^{-6} = 0.172\ \Omega$. At $5\ \text{A}$ RMS its copper loss is $25\cdot0.172 = 4.3\ \text{W}$, and skin and proximity effects raise this at high frequency.
+
 DC copper loss is $I_{rms}^2 R_{dc}$. At high frequency, current crowds toward the conductor surface. The skin depth is
 
 $$

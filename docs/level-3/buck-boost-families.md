@@ -14,6 +14,8 @@ Volt-second balance gives the conversion ratio. Charge balance gives the output-
 
 ## Buck converter (step-down)
 
+**Worked example 573.** A buck from $12\ \text{V}$ to $5\ \text{V}$ has ideal duty $D = 5/12 = 0.417$. Its average inductor current equals the output current, so a $2\ \text{A}$ load means $2\ \text{A}$ in the inductor on average, with the ripple riding on top of it.
+
 With the switch on, the inductor sees $V_{in} - V_{out}$. With the switch off, it sees $-V_{out}$. Volt-second balance gives
 
 $$

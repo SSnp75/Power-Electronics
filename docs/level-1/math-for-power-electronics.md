@@ -93,6 +93,8 @@ The Nyquist frequency of the sampler is $f_s/2$. Content above it folds back and
 
 ## Numerical and probabilistic tools
 
+**Worked example 569.** A simulation step of $0.1\ \mu\text{s}$ resolves a $2\ \mu\text{s}$ switching period with $20$ points, which is enough to follow the edges. A step of $1\ \mu\text{s}$ gives only two points per period and misses the switching detail, so the step is chosen from the fastest event, not from the total run time.
+
 Numerical integration (for example, the forward Euler or Runge-Kutta methods) is how circuit simulators solve switched models. Use a step small enough that several steps fall within a switching period.
 
 Statistical tools appear in component tolerance stack-ups and reliability. A typical case is the root-sum-square of independent tolerances: $\Delta_{total} = \sqrt{\sum \Delta_i^2}$.
@@ -132,6 +134,8 @@ Independent tolerances combine as a root-sum-square, not a straight sum. Worst-c
 **Worked example 24.** A divider with components of $\pm5\%$ and $\pm3\%$ tolerance has an RSS tolerance of $\sqrt{5^2 + 3^2} = 5.8\%$ and a worst-case tolerance of $8\%$. Use the RSS value for typical yield and the worst case when a failure would be dangerous.
 
 ## Nonlinear dynamics
+
+**Worked example 570.** The system $\dot x = -x^3$ has a stable origin. With $V = x^2/2$, $\dot V = x\dot x = -x^4 < 0$ for $x \neq 0$, so $V$ decreases along every trajectory. Starting from $x(0) = 2$, the state decays toward zero, though more slowly than a linear system because the restoring term weakens near the origin.
 
 Converters with current-mode control, hysteresis, or a saturating inductor are nonlinear. Their small-signal model is valid only near the operating point. A subharmonic oscillation at duty cycles above $50\%$, covered in [Feedback control methods](../level-5/feedback-control-methods.md), is a nonlinear effect that a linear model cannot show.
 

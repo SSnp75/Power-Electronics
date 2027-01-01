@@ -27,6 +27,8 @@ A production test runs a fixed sequence on each unit and records the result. Sta
 
 ## Power-stage and sensor calibration
 
+**Worked example 571.** A sensor with gain $0.998$ and offset $0.05\ \text{A}$ reads $100\ \text{A}$ as $0.998\cdot100 + 0.05 = 99.85\ \text{A}$. The correction inverts the model, $x = (y - 0.05)/0.998$, so the corrected value returns to $100.00\ \text{A}$. Store the fitted constants with the unit's serial number.
+
 A sensor is calibrated by fitting its output to the true value, $y = ax + b$. Two points determine the gain and offset.
 
 **Worked example 68.** A current sensor reads $0.02\ \text{A}$ at true $0\ \text{A}$ and $10.05\ \text{A}$ at true $10\ \text{A}$. The offset is $b = 0.02\ \text{A}$. The gain correction is $a = 10/(10.05 - 0.02) = 0.997$. Applying $x = (y - b)/a$ corrects subsequent readings.
@@ -102,6 +104,8 @@ A power stage is trimmed so that its output meets its target.
 **Worked example 483.** A $3.30\ \text{V}$ rail measured at $3.27\ \text{V}$ is $0.9\%$ low. The trim adds $+0.03\ \text{V}$, and a second measurement confirms the result.
 
 ## Current-sensor calibration
+
+**Worked example 572.** A sensor reads $0.04\ \text{A}$ at zero current and $20.08\ \text{A}$ at a $20\ \text{A}$ reference. The offset is $0.04\ \text{A}$, and the gain is $20/(20.08 - 0.04) = 0.998$. Repeat the calibration at the operating temperatures, because the offset drifts with temperature.
 
 Apply the two-point method from the calibration section above, and store the resulting gain and offset in non-volatile memory so the values survive a reset.
 
