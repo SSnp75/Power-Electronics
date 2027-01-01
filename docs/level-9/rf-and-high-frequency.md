@@ -1,0 +1,88 @@
+# RF and high-frequency power
+
+Power electronics at radio frequencies uses resonant networks, impedance matching, and switching amplifiers whose devices turn on and off with near-zero voltage or current. This page covers the amplifier classes used for RF power, matching networks, RF power measurement, and the magnetic and converter design at MHz frequencies.
+
+## Switching amplifier classes
+
+An RF power amplifier is classified by how its device conducts:
+
+- **Class D:** two switches alternately drive a resonant load at the carrier frequency. Its efficiency is high because the switches see either zero voltage or zero current at the transitions, but the output must be filtered to remove harmonics.
+- **Class E:** a single switch with a shunt capacitance and a series network. At the optimum design, the switch turns on at zero voltage, and its efficiency can reach $100\%$ in the ideal case.
+- **Class F:** a tuned output network that shapes the drain voltage so that it is square-like, with odd harmonics shorted or opened. It gives high efficiency at high output power.
+
+These classes are ideal limits. Real devices add capacitance, inductance, and loss that reduce the efficiency.
+
+## Resonant RF converters
+
+A resonant converter operates near the resonance of its tank. Its switching is soft, which cuts loss at high frequency. The resonant frequency is $f = 1/(2\pi\sqrt{LC})$, as in [Isolated DC-DC converters](../level-3/isolated-dc-dc.md).
+
+## High-frequency impedance matching
+
+Matching a source to a load transfers the maximum power. An L-network matches a low load resistance to a higher source resistance, or the reverse. For an L-network that steps a resistance $R_{high}$ down to $R_{low}$:
+
+$$
+Q = \sqrt{\frac{R_{high}}{R_{low}} - 1}
+$$
+
+**Worked example 35.** To match $50\ \Omega$ down to $5\ \Omega$, the network's $Q$ is $\sqrt{50/5 - 1} = \sqrt{9} = 3$. The series and shunt reactances follow from $Q$ and the two resistances.
+
+## RF power measurement
+
+RF power is often given in dBm, which is the power relative to $1\ \text{mW}$:
+
+$$
+P_{dBm} = 10\log_{10}\frac{P}{1\ \text{mW}}
+$$
+
+**Worked example 36.** A $1\ \text{W}$ output is $10\log_{10}(1000) = 30\ \text{dBm}$. A $100\ \text{mW}$ output is $20\ \text{dBm}$.
+
+Measure the power at the load, with a matched power sensor, because the power at a mismatched point includes reflections.
+
+## High-frequency magnetic components
+
+At MHz frequencies, magnetic cores must have low loss at high frequency. Use ferrites designed for that range, air-core inductors, or planar windings. The skin depth is small, so use Litz wire or a thin foil.
+
+**Worked example 37.** At $1\ \text{MHz}$, the skin depth of copper is $\delta = \sqrt{1.72\times10^{-8}/(\pi\cdot10^{6}\cdot4\pi\times10^{-7})} = 66\ \mu\text{m}$. A strand diameter of about $130\ \mu\text{m}$ or less is a practical limit for a single-strand winding at this frequency.
+
+## Very-high-frequency DC-DC converters
+
+At tens of MHz, the converter's inductor and capacitor become small, but the switching loss and the layout parasitics dominate. Wide-bandgap devices and integrated magnetics make these converters practical. The loop inductance must be a fraction of a nanohenry.
+
+## MHz switching converters
+
+At MHz switching, the inductor size scales as $1/f$. Moving from $500\ \text{kHz}$ to $1\ \text{MHz}$ halves the required inductance, which is the reason for the trend in [Advanced technologies](../level-8/advanced-technologies.md).
+
+## RF plasma power supplies
+
+A plasma supply drives a load whose impedance changes with the plasma state. It needs an impedance-matching network that tracks the load and a fast-acting protection for arcs. Its output frequency is set by the process, often in the MHz range.
+
+## Inductive and capacitive power transfer
+
+Inductive power transfer couples energy through a magnetic field between two resonant coils, as described in [Advanced technologies](../level-8/advanced-technologies.md). Capacitive power transfer couples energy through an electric field between two plates, with the coupling capacitance $C_c = \varepsilon_0\varepsilon_r A/d$ forming a resonant pair with a series inductor.
+
+**Worked example 38.** A coupling capacitance of $100\ \text{pF}$ with a $10\ \mu\text{H}$ inductor resonates at $f = 1/(2\pi\sqrt{10^{-5}\cdot10^{-10}}) = 5.0\ \text{MHz}$.
+
+## Resonant coupling optimization
+
+Maximum efficiency of a resonant link depends on the coupling coefficient and the quality factors of its two resonators, as derived in [Advanced technologies](../level-8/advanced-technologies.md). Raising the quality factor helps only if the coupling is strong enough to use it.
+
+## Practice problems
+
+**Problem 1.** Match $75\ \Omega$ to $7.5\ \Omega$ with an L-network. Find $Q$.
+
+??? success "Solution"
+    $Q = \sqrt{75/7.5 - 1} = \sqrt{9} = 3$.
+
+**Problem 2.** Convert $250\ \text{mW}$ to dBm.
+
+??? success "Solution"
+    $10\log_{10}(250) = 24\ \text{dBm}$.
+
+**Problem 3.** A capacitive link has $C_c = 47\ \text{pF}$ and $L = 20\ \mu\text{H}$. Find its resonant frequency.
+
+??? success "Solution"
+    $f = 1/(2\pi\sqrt{20\times10^{-6}\cdot47\times10^{-12}}) = 1/(2\pi\cdot3.07\times10^{-8}) = 5.2\ \text{MHz}$.
+
+## Checkpoint
+
+Design an L-network for a stated match, convert RF power to dBm, and compute the skin depth and the resonant frequency of an RF magnetic or capacitive link.

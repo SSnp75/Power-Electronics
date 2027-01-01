@@ -35,6 +35,29 @@ The curriculum has 8 mastery levels and 30 knowledge domains. Every domain now h
 | 8 | 29. Advanced power electronics technologies | [Advanced technologies](level-8/advanced-technologies.md) |
 | 8 | 30. Power electronics system architecture | [Architecture trade-offs](level-8/architecture-tradeoffs.md) |
 
+## Domains 31–45 (Levels 9 and 10)
+
+The extended framework adds 15 domains, plus cross-disciplinary topics.
+
+| Level | Domain | Content |
+|---|---|---|
+| 9 | 31. Measurement and metrology | [Measurement and metrology](level-9/measurement-and-metrology.md) |
+| 9 | 32. Nonlinear dynamics and converter stability | [Nonlinear dynamics and stability](level-9/nonlinear-dynamics-stability.md) |
+| 9 | 33. Power quality and grid interaction | [Power quality and grid interaction](level-9/power-quality-grid-interaction.md) |
+| 9 | 34. High-voltage and high-power converter engineering | [High-voltage and high-power](level-9/high-voltage-high-power.md) |
+| 9 | 35. Semiconductor packaging and power modules | [Packaging and power modules](level-9/packaging-and-power-modules.md) |
+| 9 | 36. Capacitors and energy storage engineering | [Capacitors and energy storage](level-9/capacitors-and-energy-storage.md) |
+| 9 | 37. Pulsed-power electronics | [Pulsed-power electronics](level-9/pulsed-power.md) |
+| 9 | 38. RF and high-frequency power | [RF and high-frequency power](level-9/rf-and-high-frequency.md) |
+| 9 | 39. Multi-converter and distributed power systems | [Distributed power systems](level-9/distributed-power-systems.md) |
+| 10 | 40. Advanced converter optimization | [Converter optimization](level-10/converter-optimization.md) |
+| 10 | 41. Advanced simulation and multiphysics | [Simulation and multiphysics](level-10/simulation-multiphysics.md) |
+| 10 | 42. Protection, diagnostics, and prognostics | [Diagnostics and prognostics](level-10/diagnostics-prognostics.md) |
+| 10 | 43. Standards and certification | [Standards and certification](level-10/standards-certification.md) |
+| 10 | 44. Manufacturing and production test | [Manufacturing and production test](level-10/manufacturing-production-test.md) |
+| 10 | 45. Research and emerging technologies | [Research and emerging technologies](level-10/research-emerging.md) |
+| 10 | Cross-disciplinary | [Cross-disciplinary topics](level-10/cross-disciplinary.md) |
+
 ## Mastery checkpoints
 
 Each level ends with a checkpoint. You have reached mastery at that level when you can do the following without notes.

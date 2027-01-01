@@ -1,0 +1,79 @@
+# Standards and certification engineering
+
+A product reaches the market only after it meets the standards that apply to it. Those standards depend on the product, its environment, its voltage class, and the target market. This page explains how to identify the applicable standards, how the certification process runs, and how to plan the test strategy.
+
+**Important.** Standards are revised, and each has editions and amendments. The limits, test voltages, and test durations quoted in a standard are not reproduced here. Confirm them in the current edition the certification body uses.
+
+## Standard families
+
+| Area | Family (examples) | Covers |
+|---|---|---|
+| Product safety | IEC 62368-1, UL 62368-1 | Audio, video, and IT equipment safety |
+| Insulation coordination | IEC 60664 series | Creepage, clearance, and insulation levels |
+| Harmonic emissions | IEC 61000-3-2, IEC 61000-3-12 | Harmonic current limits |
+| Electromagnetic emissions | CISPR 32, CISPR 11, CISPR 25 | Conducted and radiated emissions |
+| Electromagnetic immunity | IEC 61000-4 series | Immunity tests |
+| Grid-connected inverters | IEC 62109, UL 1741, IEEE 1547 | PV and distributed energy interconnection |
+| Harmonics in the grid | IEEE 519 | Harmonic limits at the point of connection |
+| EV charging | IEC 61851 | Conductive charging of electric vehicles |
+| Automotive functional safety | ISO 26262 | Safety integrity levels for vehicle electronics |
+| Avionics environment | RTCA DO-160 | Environmental conditions for airborne equipment |
+| Functional safety, general | IEC 61508 | Safety integrity for electrical systems |
+
+Older safety standards such as IEC 60950 were replaced by IEC 62368-1 for many products. Check which one applies to the product and the market.
+
+## Creepage and clearance evaluation
+
+Creepage is the distance along a surface. Clearance is the distance through air. Both depend on the working voltage, the pollution degree, the material group, and the insulation type. Use the table in the applicable insulation standard, with the correct working voltage, which includes peak and transient values.
+
+## Dielectric withstand and leakage-current testing
+
+A dielectric withstand (hipot) test applies a high test voltage between isolated circuits for a set time, and checks that no breakdown occurs. Leakage-current testing measures the current that flows through insulation or through the filter capacitors to earth. Both tests have a specified voltage, duration, and limit in the standard. Run them at the conditions the standard specifies, and record the results.
+
+## Ground-bond testing
+
+A ground-bond test checks that the protective earth connection between the chassis and the earth terminal has low enough resistance to carry a fault current safely. It applies a test current and measures the voltage drop.
+
+## Regulatory compliance documentation
+
+A compliance file records the applicable standards and editions, the test reports, the design and risk analysis, the labels and manuals, and the evidence for each requirement. An auditor needs to trace every claim to the evidence.
+
+## Product qualification planning
+
+Plan qualification as a set of tests with pass criteria, sample sizes, and order. Environmental and EMC tests take time, so schedule them early, and repeat the tests that a design change affects.
+
+## Certification test strategy
+
+A typical strategy:
+
+1. Pre-compliance testing during development, as in [EMI measurement and design](../level-6/emi-measurement-and-design.md).
+2. Design-verification testing on a representative unit.
+3. Accredited testing at a certification laboratory.
+4. Production monitoring, to keep the product within the certified configuration.
+
+**Worked example 53.** A product with a $6\ \text{dB}$ EMI margin at pre-compliance has a reasonable chance of passing the accredited test. A margin of $1\ \text{dB}$ carries a high risk, because the setup and production spread at the accredited lab can consume it.
+
+## Aerospace and automotive power quality and functional safety
+
+Aerospace power quality follows the aircraft power specifications and DO-160 environmental tests. Automotive functional safety follows ISO 26262, with its hazard analysis and integrity levels set by the vehicle function. Both require traceability from requirement to test to evidence.
+
+## Practice problems
+
+**Problem 1.** Name the family of standards that governs safety of IT and audio-video equipment, and the one for EV conductive charging.
+
+??? success "Solution"
+    IEC 62368-1 (and its UL counterpart) for IT and audio-video equipment safety. IEC 61851 for conductive EV charging.
+
+**Problem 2.** A product has an EMI margin of $3\ \text{dB}$ at pre-compliance. Should the team proceed to accredited testing?
+
+??? success "Solution"
+    A $3\ \text{dB}$ margin is below the $6\ \text{dB}$ target used here, so the risk is elevated. Improve the margin first, or accept the risk with a documented plan.
+
+**Problem 3.** Name the standard that sets the safety integrity levels for automotive electronics.
+
+??? success "Solution"
+    ISO 26262, which uses automotive safety integrity levels from ASIL A to ASIL D.
+
+## Checkpoint
+
+List the standard families that apply to a given product, build a certification test plan, and state the evidence that supports each requirement.

@@ -1,0 +1,104 @@
+# Cross-disciplinary topics
+
+A power product touches electrical, thermal, software, mechanical, and business concerns at once. The topics on this page sit across those areas. Each one affects whether a converter meets its requirements in the field.
+
+## Power integrity
+
+Power integrity keeps the voltage at every load within its tolerance during a transient. The impedance target from [System architecture and process](../level-8/system-architecture-process.md) sets the limit, and the decoupling capacitors, planes, and vias must keep the network below it over the frequency range of the load.
+
+**Worked example 57.** A processor rail must hold $1\ \text{V}$ within $\pm50\ \text{mV}$ for a $5\ \text{A}$ load step. The target impedance is $0.05/5 = 10\ \text{m}\Omega$ across the load's frequency band.
+
+Decoupling capacitors have an equivalent series inductance, so each one is effective only up to its self-resonant frequency, as in [Capacitors and energy storage](../level-9/capacitors-and-energy-storage.md). A mix of bulk, mid-range, and small ceramic capacitors covers the full band.
+
+## High-current processor power delivery
+
+A high-current processor draws large, fast current steps. Multiphase regulators, short and wide paths, and many decoupling capacitors are the usual solution. The load-line (adaptive voltage positioning) intentionally lowers the output voltage with load, which reduces the peak power and the voltage excursion.
+
+## Power electronics cybersecurity
+
+A network-connected converter can be attacked through its communication, its firmware update, or its configuration. Protect it with:
+
+- **Authenticated firmware updates:** each image is signed, and the device verifies the signature with a stored public key before it installs the image.
+- **Rollback protection:** the device refuses to install an older, vulnerable image, using a monotonic counter.
+- **Secure communication:** encrypted and authenticated links for remote control and telemetry.
+- **Least privilege:** remote commands are limited to what operations need.
+- **Threat modeling:** list the assets, the attackers, and the entry points, then test each one.
+
+Cybersecurity failures can damage equipment as much as a hardware fault, so treat the security requirements as safety requirements where the converter can cause harm.
+
+## Real-time communication
+
+Converters communicate over several buses, each with its own trade-offs:
+
+- **CAN and CAN FD:** robust differential buses common in automotive and industrial systems. CAN FD carries larger payloads at higher data rates. The maximum bus length falls as the bit rate rises.
+- **Modbus:** a simple master-slave protocol, over serial (RTU) or Ethernet (TCP).
+- **EtherCAT and industrial Ethernet:** deterministic, high-speed protocols for motion and synchronized control.
+- **PMBus:** a power-management protocol built on the SMBus physical layer, used for telemetry and configuration of point-of-load regulators. Its common clock is 100 kHz.
+
+Check the bus specification for the limits that apply to your design. Bus length and bit rate depend on the cable and the transceiver.
+
+## Requirements engineering
+
+A requirement is a testable statement of what the product must do. Each requirement needs an owner, a verification method, and a link to the design element that meets it. Change control records any change to a requirement and the effect on the others. Coverage is the share of requirements with a planned and executed verification.
+
+## Environmental engineering
+
+Environmental conditions change the converter's behavior:
+
+- **Altitude:** air density falls with altitude, so fan cooling provides less heat removal. The standard atmosphere gives a density ratio of about $0.74$ at $3000\ \text{m}$, so a fan moves about $74\%$ of its sea-level mass flow at the same speed.
+- **Humidity and condensation:** moisture can cause leakage and corrosion. Conformal coating and sealing help.
+- **Contamination:** dust and salt change creepage performance and block airflow.
+- **Vibration and shock:** connectors, solder joints, and heavy parts need mechanical support.
+- **Corrosion and cooling-system degradation:** coolant and filters degrade over time, which raises the operating temperature.
+
+**Worked example 58.** A cabinet designed for $300\ \text{W}$ at sea level with a fan that moves $74\%$ of its rated air at $3000\ \text{m}$ needs the airflow recalculated, because the temperature rise scales inversely with the mass flow. Without a larger fan or a lower heat load, the rise increases by about $1/0.74 = 1.35$.
+
+## Sustainability and lifecycle assessment
+
+Lifecycle assessment (LCA) accounts for the energy and materials used over a product's life: manufacturing, operation, and end of life. For a converter, operation often dominates. Its losses set the energy use:
+
+**Worked example 59.** An average loss of $300\ \text{W}$ over a year is $300\cdot8760 = 2628\ \text{kWh}$. Halving the loss saves $1314\ \text{kWh}$ per year. Material selection and recyclability matter at end of life, and repairability extends the product's useful life.
+
+## Design verification: worst-case, tolerance, corner, and fault injection
+
+Design verification checks that the design meets its requirements under all conditions that it will see:
+
+- **Worst-case circuit analysis:** combine tolerances at their limits that produce the worst output.
+- **Tolerance analysis:** combine tolerances statistically, as in [Converter optimization](converter-optimization.md).
+- **Corner testing:** test at the extremes of input voltage, temperature, and load.
+- **Fault injection:** introduce a fault on purpose (an open sensor, a shorted gate, a lost communication frame) and check the response against the requirement.
+
+**Worked example 60.** Three tolerances of $\pm5\%$, $\pm3\%$, and $\pm2\%$ stack to $10\%$ in the worst case and $6.2\%$ statistically. A worst-case requirement uses $10\%$.
+
+## Power electronics economics
+
+Lifecycle cost adds the purchase price to the discounted operating cost. For a constant annual energy cost $E_c$, the present value over $N$ years at discount rate $r$ is
+
+$$
+PV = E_c \cdot \frac{1 - (1+r)^{-N}}{r}
+$$
+
+**Worked example 61.** The $2628\ \text{kWh}$ per year from worked example 59 at $0.15$ per kWh costs $394$ per year. Over $10$ years at $5\%$, the annuity factor is $(1 - 1.05^{-10})/0.05 = 7.72$, so the present value is $394.2\cdot7.72 \approx 3044$. The energy cost can exceed the purchase price of a converter, which is why losses matter in the design.
+
+Serviceability and technology trade studies also belong here. A converter that a technician can repair in the field may cost more to build but less over its life.
+
+## Practice problems
+
+**Problem 1.** A rail must hold $\pm30\ \text{mV}$ for an $8\ \text{A}$ step. Find the target impedance.
+
+??? success "Solution"
+    $0.03/8 = 3.75\ \text{m}\Omega$.
+
+**Problem 2.** An average loss of $150\ \text{W}$ runs for a year. Find the energy in kWh.
+
+??? success "Solution"
+    $150\cdot8760/1000 = 1314\ \text{kWh}$.
+
+**Problem 3.** An annual energy cost of $1000$ over $5$ years at $4\%$. Find the present value.
+
+??? success "Solution"
+    Annuity factor: $(1 - 1.04^{-5})/0.04 = (1 - 0.8219)/0.04 = 4.452$. Present value: $4452$.
+
+## Checkpoint
+
+Compute a power-integrity target impedance, the annual energy of a loss, and the present value of an operating cost. Name the verification method that covers each requirement.

@@ -1,0 +1,88 @@
+# Nonlinear dynamics and converter stability
+
+A converter is nonlinear. Its small-signal model predicts stability near one operating point, but a large disturbance, a constant-power load, or a change of mode can make a stable design oscillate or fail. This page covers the tools used to analyze that behavior: bifurcations, period-doubling, Floquet analysis, Lyapunov stability, limit cycles, and impedance criteria for interacting converters.
+
+## Nonlinear converter dynamics
+
+A converter's switching creates an implicit nonlinear map. Sampling the state once per switching period gives a discrete map $x_{n+1} = F(x_n)$. Its fixed point is the steady state, and its stability is set by the eigenvalues of the Jacobian of $F$ at that point.
+
+## Limit cycles and subharmonic oscillations
+
+A limit cycle is a periodic steady state that the system returns to after small disturbances. A subharmonic oscillation is a limit cycle whose period is a multiple of the switching period, which is the usual failure of peak current mode above $50\%$ duty. Slope compensation, covered in [Feedback control methods](../level-5/feedback-control-methods.md), removes it by moving the eigenvalue back inside the unit circle.
+
+## Floquet analysis
+
+For a periodic system with period $T$, the monodromy matrix $M$ maps the state over one period. Its eigenvalues, the Floquet multipliers $\lambda$, decide stability:
+
+- $|\lambda| < 1$ for all multipliers: stable.
+- A multiplier crossing $\lambda = +1$: a saddle-node or transcritical bifurcation.
+- A multiplier crossing $\lambda = -1$: a period-doubling (flip) bifurcation, the usual first step to subharmonic and chaotic behavior.
+
+**Worked example 10.** A measured multiplier of $-1.05$ lies outside the unit circle, so the period-one orbit is unstable and the converter will period-double. A multiplier of $-0.90$ is stable, with margin $0.10$ from the boundary.
+
+## Period-doubling and bifurcation
+
+As a parameter such as the gain or the duty cycle increases, the fixed point can lose stability through a bifurcation. Period-doubling produces a period-2 orbit, then period-4, and so on, which ends in chaos. Bifurcation diagrams plot the steady-state values against the parameter, and they show where the converter leaves the safe operating range.
+
+## Chaotic converter behavior
+
+A chaotic converter has a bounded, aperiodic response that is sensitive to initial conditions. Chaos in a converter shows as irregular subharmonic content in the output and the inductor current. It is not an acceptable operating mode, and the design should keep the parameter range well inside the stable region.
+
+## Lyapunov stability
+
+A Lyapunov function $V(x) > 0$ decreases along the system's trajectory. For a scalar example with $\dot x = -ax$ and $V = x^2$:
+
+$$
+\dot V = 2x\dot x = -2a x^2 < 0 \quad \text{for } a > 0
+$$
+
+so the origin is stable. For converters, Lyapunov functions built from energy, such as $V = \tfrac{1}{2}Li^2 + \tfrac{1}{2}Cv^2$, give a stability argument for the large-signal behavior that small-signal models cannot provide.
+
+## Sampled-data stability
+
+A digital loop is stable when its discrete poles lie inside the unit circle, $|z| < 1$. The sampled-data stability limit is set by the sampling delay, as in [Digital power control](../level-5/digital-power-control.md).
+
+## Large-signal stability
+
+Large-signal stability concerns disturbances that take the system far from its operating point, such as a load step that saturates the current limit. Check it by simulation over the full range, because small-signal margins do not guarantee it.
+
+## Constant-power-load instability
+
+A constant-power load draws more current when its voltage falls. Its incremental input impedance is negative:
+
+$$
+Z_{in} = -\frac{V^2}{P}
+$$
+
+A source with output impedance $Z_o$ is stable with this load only when $|Z_o| < |Z_{in}|$ at every frequency.
+
+**Worked example 11.** A $48\ \text{V}$ bus feeds a $100\ \text{W}$ constant-power load, so $|Z_{in}| = 48^2/100 = 23\ \Omega$. A source output impedance of $2\ \Omega$ gives a ratio of $11.5$, so the pair is stable with margin.
+
+## Converter interaction stability and Middlebrook criteria
+
+Middlebrook's criterion, covered in [Converter modeling and stability](../level-5/modeling-and-stability.md), applies to two interconnected converters. For a cascade, the source output impedance must be smaller than the load input impedance at all frequencies. The same check applies at each interface in a multi-converter system.
+
+## Cascaded and multi-converter system stability
+
+In a chain of converters, each interface must pass the impedance test. A converter stable alone can destabilize a chain when it sits on a bus shared with another converter. Build a model of the whole bus, not one converter at a time.
+
+## Practice problems
+
+**Problem 1.** A Floquet multiplier is $-0.97$. Is the period-one orbit stable? What bifurcation is approaching?
+
+??? success "Solution"
+    $|\lambda| = 0.97 < 1$, so it is stable, but it is close to the boundary at $\lambda = -1$. A small parameter change can cross it, causing period doubling.
+
+**Problem 2.** A $250\ \text{W}$ constant-power load runs from a $24\ \text{V}$ bus. Find its input impedance. If the source output impedance is $0.5\ \Omega$, is the interface stable?
+
+??? success "Solution"
+    $Z_{in} = -24^2/250 = -2.3\ \Omega$, so $|Z_{in}| = 2.3\ \Omega$. The ratio is $2.3/0.5 = 4.6$. Stable, with margin above 1.
+
+**Problem 3.** A scalar system $\dot x = -3x + u$ is stabilized by feedback $u = -1\cdot x$. Find the closed-loop decay rate.
+
+??? success "Solution"
+    $\dot x = -4x$, so the state decays as $e^{-4t}$. The time constant is $0.25\ \text{s}$.
+
+## Checkpoint
+
+Compute the Floquet multipliers of a sampled model, identify the bifurcation that a crossing indicates, and check a constant-power interface with the impedance criterion.

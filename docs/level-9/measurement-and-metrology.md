@@ -1,0 +1,134 @@
+# Measurement and metrology
+
+A converter's specifications are only as good as the measurement that verifies them. This page covers how to measure current, voltage, switching energy, gate charge, reverse recovery, and loss accurately, and how to state the uncertainty of the result.
+
+## Voltage measurement
+
+A differential or isolated probe measures a voltage that floats above ground, such as a high-side switch node. A single-ended probe measuring a floating node picks up the common-mode voltage and gives a wrong reading.
+
+**Probe loading.** The probe's input capacitance $C_p$ forms a low-pass filter with the source resistance $R_s$ of the circuit under test:
+
+$$
+f_{3dB} = \frac{1}{2\pi R_s C_p}
+$$
+
+**Worked example 1.** A node with $R_s = 1\ \text{k}\Omega$ measured with a probe of $C_p = 15\ \text{pF}$ has $f_{3dB} = 1/(2\pi\cdot10^3\cdot15\times10^{-12}) = 10.6\ \text{MHz}$. A fast edge with content above this frequency will be rounded by the probe itself. Use a low-capacitance probe or a lower-impedance point when the edge matters.
+
+## Current measurement
+
+**Shunt.** A precision shunt gives $V = IR$. Its error comes from its tolerance, its temperature coefficient, and its inductance at high frequency.
+
+**Worked example 2.** A $10\ \text{m}\Omega$ shunt carries $10\ \text{A}$, giving $100\ \text{mV}$. A $0.1\%$ tolerance on $R$ gives $\pm0.1\%$ on the current, and a $50\ \text{ppm/°C}$ tempco adds $0.05\%$ per $10\ \text{°C}$. The inductance of a shunt, in the tens of nanohenries, adds a reading error at the switching frequency.
+
+**Rogowski coil.** A Rogowski coil is an air-core coil that outputs a voltage proportional to the rate of change of current:
+
+$$
+v_{out} = M\frac{di}{dt}
+$$
+
+Its output needs an integrator to recover the current. **Worked example 3.** With $M = 50\ \text{nH}$ and $di/dt = 1\ \text{A/ns}$, the output is $50\times10^{-9}\cdot10^{9} = 50\ \text{V}$.
+
+**Hall-effect and fluxgate sensors.** A Hall sensor measures field strength and works at DC, with limited bandwidth and accuracy. A fluxgate sensor measures DC and low-frequency current with high accuracy. Each has an offset that must be calibrated.
+
+## Switching-energy measurement (double-pulse test)
+
+The double-pulse test switches a device twice: a first pulse charges the inductor to the test current, and the second pulse measures the switching event. The switching energy is the integral of the product of voltage and current over the transition:
+
+$$
+E_{on} = \int v_{DS}(t)\, i_D(t)\, dt
+$$
+
+**Worked example 4.** A turn-on with $V_{DS}$ falling linearly from $400\ \text{V}$ to zero over $20\ \text{ns}$, while $i_D$ rises linearly to $10\ \text{A}$, gives $E \approx \tfrac{1}{2}\cdot400\cdot10\cdot20\times10^{-9} = 40\ \mu\text{J}$. The real waveforms overlap differently, so integrate the measured waveform, not the ideal ramp.
+
+## Dynamic RDS(on)
+
+A GaN or SiC device's $R_{DS(on)}$ can rise after it has been held in the off state at high voltage, because traps in the device fill and empty. The dynamic value can exceed the static datasheet value. Measure it after a defined off-state stress, and compare the ratio to the static value.
+
+**Worked example 5.** A device rated at $50\ \text{m}\Omega$ measures $65\ \text{m}\Omega$ after a $400\ \text{V}$ off-state stress. The dynamic factor is $65/50 = 1.3$. Size the conduction loss with the dynamic value in the design.
+
+## Gate-charge characterization
+
+Gate charge is the integral of the gate current over the drive interval:
+
+$$
+Q_g = \int i_g(t)\, dt
+$$
+
+**Worked example 6.** A constant gate current of $0.5\ \text{A}$ that lasts $60\ \text{ns}$ delivers $Q_g = 0.5\cdot60\times10^{-9} = 30\ \text{nC}$. Measure it at the gate voltage used in the application, because $Q_g$ depends on drain voltage and current.
+
+## Reverse-recovery characterization
+
+The reverse-recovery charge $Q_{rr}$ is the area under the reverse current. For a triangular recovery waveform with peak $I_{rr}$ and duration $t_{rr}$:
+
+$$
+Q_{rr} \approx \tfrac{1}{2}I_{rr}\, t_{rr}
+$$
+
+**Worked example 7.** With $I_{rr} = 5\ \text{A}$ and $t_{rr} = 100\ \text{ns}$, $Q_{rr} = 0.5\cdot5\cdot100\times10^{-9} = 250\ \text{nC}$.
+
+## Wide-bandgap device characterization
+
+WBG devices switch at high $dv/dt$ and $di/dt$, so the measurement system adds error. Keep the probe loop small, use a current probe with enough bandwidth, and deskew the channels. Compare measurements at the same gate resistor, bus voltage, and temperature, because each changes the result.
+
+## Oscilloscope deskew and uncertainty
+
+A two-channel measurement of power needs the voltage and current aligned in time. A timing skew $\Delta t$ between channels gives a power error at each edge. Deskew the channels with a fixture of known timing before a measurement.
+
+Combine independent uncertainties as a root-sum-square:
+
+$$
+u_{total} = \sqrt{\sum u_i^2}
+$$
+
+**Worked example 8.** A voltage reading with $0.5\%$ uncertainty and a current reading with $1\%$ uncertainty give a power uncertainty of about $\sqrt{0.5^2+1^2}$ before the correlation term, about $1.1\%$ for the product.
+
+## Power analyzer accuracy
+
+A power analyzer's accuracy is typically stated as a percentage of reading plus a percentage of range. Check which of these applies at the operating point, because a small reading on a large range has a large relative error.
+
+## Calorimetric loss measurement
+
+A calorimeter measures the heat a converter produces. For a liquid loop, the heat is $P = \dot m c_p \Delta T$.
+
+**Worked example 9.** Water at $0.1\ \text{kg/s}$ with an outlet-inlet rise of $0.5\ \text{K}$ carries $P = 0.1\cdot4186\cdot0.5 = 209\ \text{W}$ of heat. A calorimeter measures total loss directly, without the error of summing individual loss terms.
+
+## Frequency-response analyzers
+
+A frequency-response analyzer injects a small sinusoid into the loop and measures the response at each frequency, giving the loop gain $T(j\omega)$ directly. Inject at a point where the loop is closed, keep the amplitude small enough to stay linear, and choose the injection point so that the measured loop is the true loop.
+
+## Control-loop injection measurements
+
+Inject a perturbation at the control input, measure the output, and compute $T = -v_{meas}/v_{inj}$ for a voltage-mode loop. Check the measured phase margin against a model before you trust either one.
+
+## Automated converter characterization
+
+An automated test bench sweeps input voltage, load, and temperature, logs each operating point, and compares the result with the model. Automation removes operator error, but each run must record its setup, because a sweep with a changed probe or fixture is not comparable with one without it.
+
+## Probe loading and measurement artifacts
+
+Three common artifacts:
+
+- **Ground-lead inductance:** a long probe ground lead adds an inductance that rings with the probe capacitance. Use a short ground spring.
+- **Probe loading:** the probe changes the circuit it measures, as in worked example 1.
+- **Sampling and bandwidth:** a scope with a low bandwidth or slow sampling rate distorts fast edges.
+
+## Practice problems
+
+**Problem 1.** A probe of $12\ \text{pF}$ measures a node with $2\ \text{k}\Omega$ source resistance. Find the $3\ \text{dB}$ frequency.
+
+??? success "Solution"
+    $f = 1/(2\pi\cdot2000\cdot12\times10^{-12}) = 6.6\ \text{MHz}$.
+
+**Problem 2.** A Rogowski coil has $M = 20\ \text{nH}$ and sees $di/dt = 2\ \text{A/ns}$. Find the output voltage.
+
+??? success "Solution"
+    $v = 20\times10^{-9}\cdot2\times10^{9} = 40\ \text{V}$.
+
+**Problem 3.** Energy is measured with a double-pulse test: $V_{DS}$ falls linearly from $600\ \text{V}$ to zero over $25\ \text{ns}$ while $i_D$ rises to $8\ \text{A}$. Estimate $E_{on}$.
+
+??? success "Solution"
+    $E \approx \tfrac{1}{2}\cdot600\cdot8\cdot25\times10^{-9} = 60\ \mu\text{J}$.
+
+## Checkpoint
+
+Choose a current sensor for a stated bandwidth and accuracy, compute the probe-loading corner for a measurement point, and combine the uncertainties of a power measurement.

@@ -107,5 +107,25 @@ nav:
       - Architecture trade-offs: level-8/architecture-tradeoffs.md
       - System architecture and process: level-8/system-architecture-process.md
       - Advanced technologies: level-8/advanced-technologies.md
+  - Level 9 - Advanced specialist engineering:
+      - level-9/index.md
+      - Measurement and metrology: level-9/measurement-and-metrology.md
+      - Nonlinear dynamics and stability: level-9/nonlinear-dynamics-stability.md
+      - Power quality and grid interaction: level-9/power-quality-grid-interaction.md
+      - High-voltage and high-power: level-9/high-voltage-high-power.md
+      - Packaging and power modules: level-9/packaging-and-power-modules.md
+      - Capacitors and energy storage: level-9/capacitors-and-energy-storage.md
+      - Pulsed-power electronics: level-9/pulsed-power.md
+      - RF and high-frequency power: level-9/rf-and-high-frequency.md
+      - Distributed power systems: level-9/distributed-power-systems.md
+  - Level 10 - Principal, architect, and research:
+      - level-10/index.md
+      - Converter optimization: level-10/converter-optimization.md
+      - Simulation and multiphysics: level-10/simulation-multiphysics.md
+      - Diagnostics and prognostics: level-10/diagnostics-prognostics.md
+      - Standards and certification: level-10/standards-certification.md
+      - Manufacturing and production test: level-10/manufacturing-production-test.md
+      - Research and emerging technologies: level-10/research-emerging.md
+      - Cross-disciplinary topics: level-10/cross-disciplinary.md
   - Projects: projects/index.md
   - Resources: resources.md

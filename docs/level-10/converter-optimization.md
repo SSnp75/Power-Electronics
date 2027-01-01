@@ -1,0 +1,97 @@
+# Converter optimization
+
+Every converter design trades efficiency, density, cost, thermal margin, EMI, and reliability against one another. Optimization makes those trades explicit and reproducible. This page covers multiobjective optimization, Pareto fronts, design of experiments, sensitivity and Monte Carlo analysis, robust design, and surrogate models.
+
+## Multiobjective optimization
+
+A weighted sum combines several objectives into one:
+
+$$
+J = w_1 f_1 + w_2 f_2 + \dots, \qquad \sum w_i = 1
+$$
+
+The weights express the priority, and the result depends on them. A weighted sum cannot find designs on a concave part of the trade-off curve, which is why Pareto methods are also used.
+
+## Pareto-front analysis
+
+A design dominates another when it is at least as good in every objective and strictly better in one. The Pareto front is the set of designs that no other design dominates.
+
+**Worked example 41.** Design A has $95\%$ efficiency and cost $10$. Design B has $93\%$ efficiency and cost $8$. Neither dominates the other: A is more efficient, and B is cheaper. Both belong on the front, and the choice depends on how the customer values the trade.
+
+## Design of experiments
+
+A factorial design runs every combination of factor levels. Three factors at two levels each need $2^3 = 8$ runs. The main effect of a factor is the mean response at its high level minus the mean at its low level.
+
+**Worked example 42.** Efficiency averages $92\%$ at the high switching frequency level and $88\%$ at the low level. The main effect of frequency on efficiency is $+4\%$ in this experiment, over the tested range only.
+
+## Sensitivity analysis
+
+The normalized sensitivity of an output $y$ to an input $x$ is
+
+$$
+S = \frac{\partial y}{\partial x}\cdot\frac{x}{y}
+$$
+
+A sensitivity of $-0.5$ means a $1\%$ increase in $x$ produces a $0.5\%$ decrease in $y$.
+
+**Worked example 43.** The conduction loss is proportional to $R_{DS(on)}$, so its sensitivity to $R_{DS(on)}$ is $1$. A $10\%$ increase in $R_{DS(on)}$ raises the conduction loss by $10\%$.
+
+## Monte Carlo analysis
+
+Monte Carlo analysis samples the component tolerances at random and records the output distribution. The standard error of the estimated mean falls as $1/\sqrt{N}$:
+
+$$
+SE = \frac{\sigma}{\sqrt{N}}
+$$
+
+**Worked example 44.** A Monte Carlo run with $N = 1000$ samples and output standard deviation $\sigma = 1\%$ has a standard error of $1/\sqrt{1000} = 0.032\%$ in the estimated mean. The sample count sets how precisely the mean is known.
+
+## Robust optimization and worst-case analysis
+
+Robust design chooses the design that performs acceptably under the worst combination of tolerances, not only on average. Worst-case analysis adds the tolerances linearly, and Monte Carlo combines them statistically. Use worst-case for safety-critical outputs.
+
+**Worked example 45.** Three tolerances of $\pm5\%$, $\pm3\%$, and $\pm2\%$ give a worst-case stack of $10\%$ and a root-sum-square stack of $\sqrt{25+9+4} = 6.2\%$. A specification that must hold at worst case needs the $10\%$ value.
+
+## Surrogate modeling
+
+A surrogate model approximates an expensive simulation with a cheap fit, such as a polynomial or a neural network. It is valid only inside the range of its training data, so check its error at new points before using it for a decision.
+
+## Efficiency, power-density, thermal, and EMI optimization
+
+Each objective has its own model:
+
+- **Efficiency:** the loss budget in [Magnetics and loss budgets](../level-4/magnetics-and-losses.md).
+- **Power density:** output power over volume, with the thermal limit.
+- **Thermal:** the thermal chain in [Thermal, EMI, and reliability](../level-6/thermal-emi-reliability.md).
+- **EMI:** the filter and layout rules in [EMI measurement and design](../level-6/emi-measurement-and-design.md).
+
+Optimization over all of these needs one model that links them, such as an electrothermal simulation, rather than four separate ones.
+
+## Magnetic component, semiconductor, reliability, and cost optimization
+
+Magnetic optimization chooses the core, turns, and wire to minimize loss at the operating flux. Semiconductor selection compares devices by their figure of merit at the operating point, not by datasheet values alone. Reliability-constrained optimization adds a minimum lifetime as a constraint. Cost optimization adds the bill of materials and the assembly cost, as in [Cross-disciplinary topics](cross-disciplinary.md).
+
+## Automated design-space exploration
+
+A script sweeps the design variables, evaluates each candidate with the models, filters by the constraints, and reports the Pareto front. Log each run with its inputs, so that a result can be traced back to its assumptions.
+
+## Practice problems
+
+**Problem 1.** Design C has $96\%$ efficiency at cost $12$. Design D has $94\%$ efficiency at cost $9$. Is C dominated by D?
+
+??? success "Solution"
+    No. D is cheaper but less efficient, so neither dominates the other. Both can sit on the Pareto front.
+
+**Problem 2.** A $2^4$ factorial experiment has how many runs, and how many main effects does it estimate?
+
+??? success "Solution"
+    $2^4 = 16$ runs, and four main effects, each estimated from the high-minus-low means.
+
+**Problem 3.** A Monte Carlo run with $N = 400$ samples and $\sigma = 2\%$. Find the standard error of the mean.
+
+??? success "Solution"
+    $SE = 2/\sqrt{400} = 0.1\%$.
+
+## Checkpoint
+
+Find the Pareto front of two conflicting objectives, compute a worst-case and a statistical tolerance stack, and estimate the sample size needed for a stated error.

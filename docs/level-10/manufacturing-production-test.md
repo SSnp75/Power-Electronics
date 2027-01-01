@@ -1,0 +1,91 @@
+# Manufacturing and production test
+
+A design that works in the lab must also be built the same way, every time, by a production line. This page covers design for manufacturing and assembly, production test strategies, calibration of sensors, yield and process capability, and traceability.
+
+## Design for manufacturing and assembly
+
+Design for manufacturing (DFM) and design for assembly (DFA) reduce defects by making the board easy to build: adequate spacing for solder and inspection, footprints that match the assembly process, panel layout that suits the reflow and wave profiles, and few part types.
+
+## Design for test
+
+Design for test (DFT) adds access for the test: test points on critical nets, boundary-scan access, and a test mode that exercises the protection and the gate drivers without the full power.
+
+## Automated production testing
+
+A production test runs a fixed sequence on each unit and records the result. Stages include:
+
+- **In-circuit test (ICT):** checks shorts, opens, and component values.
+- **Boundary scan:** uses IEEE 1149.1 test access to check connections and logic on digital parts, without probes on every pin.
+- **End-of-line functional test:** powers the unit and checks its outputs, efficiency, protection, and telemetry.
+- **Burn-in:** runs the unit at stress to remove early failures, as in [Reliability testing](../level-6/reliability-testing.md).
+
+## Power-stage and sensor calibration
+
+A sensor is calibrated by fitting its output to the true value, $y = ax + b$. Two points determine the gain and offset.
+
+**Worked example 54.** A current sensor reads $0.02\ \text{A}$ at true $0\ \text{A}$ and $10.05\ \text{A}$ at true $10\ \text{A}$. The offset is $b = 0.02\ \text{A}$. The gain correction is $a = 10/(10.05 - 0.02) = 0.997$. Applying $x = (y - b)/a$ corrects subsequent readings.
+
+## Current-sensor and voltage-sensor calibration
+
+Repeat the two-point calibration at each production test, with a reference standard traceable to the national standard. Record the calibration date and the reference used.
+
+## Gate-driver verification
+
+A production test verifies the gate driver's output: the gate voltage levels, the rise and fall times within a window, and the dead time. It checks that each driver is within its specification, not only that it turns on.
+
+## Thermal interface inspection
+
+Inspect the thermal interface material (TIM) layer for coverage and thickness, using X-ray or a thermal image of the assembly under a test load. Gaps in the TIM raise the thermal resistance, as in [Heat-sink selection](../level-6/thermal-emi-reliability.md).
+
+## Burn-in testing
+
+Burn-in runs the product at elevated temperature and load for a set time, to remove infant mortality. The burn-in time and temperature come from the early-life failure data of the product, not from a fixed rule.
+
+## Production yield analysis
+
+The rolled throughput yield (RTY) is the product of the yields of each step:
+
+$$
+RTY = Y_1 \cdot Y_2 \cdots Y_n
+$$
+
+**Worked example 55.** Three test steps with yields of $99\%$, $98\%$, and $97\%$ give $RTY = 0.99\cdot0.98\cdot0.97 = 94.1\%$. Improving the weakest step to $99\%$ gives $0.99\cdot0.98\cdot0.99 = 96.0\%$, so the weakest step gives the biggest gain.
+
+## Statistical process control and process capability
+
+A control chart tracks a measured parameter against limits at $\mu \pm 3\sigma$. Process capability compares the spread of the process with the specification:
+
+$$
+C_{pk} = \frac{\min(USL - \mu,\ \mu - LSL)}{3\sigma}
+$$
+
+**Worked example 56.** A parameter with specification limits $95$ and $105$, mean $100$, and standard deviation $1$ has $C_{pk} = \min(5, 5)/3 = 1.67$. A value of $1.33$ or more is a common target for a stable process, but the required value depends on the customer and the risk.
+
+## Manufacturing traceability
+
+Traceability links each unit to its serial number, its component lots, its process steps, and its test results. When a field failure is reported, traceability finds every unit built from the same lot or process step.
+
+## Failure analysis and corrective actions
+
+A failure analysis finds the root cause of a production defect, and a corrective action removes it from the process. Close the loop by checking that the defect rate falls after the change.
+
+## Practice problems
+
+**Problem 1.** Four steps with yields of $98\%$, $99\%$, $99\%$, and $96\%$. Find the RTY.
+
+??? success "Solution"
+    $0.98\cdot0.99\cdot0.99\cdot0.96 = 0.9221$, so $92.2\%$.
+
+**Problem 2.** A process has $USL = 12$, $LSL = 8$, $\mu = 10.2$, and $\sigma = 0.5$. Find $C_{pk}$.
+
+??? success "Solution"
+    $\min(12 - 10.2,\ 10.2 - 8) = \min(1.8, 2.2) = 1.8$. $C_{pk} = 1.8/1.5 = 1.2$.
+
+**Problem 3.** A sensor reads $0.05$ at $0$ and $20.10$ at $20\ \text{A}$. Find the gain and offset.
+
+??? success "Solution"
+    Offset $b = 0.05$. Gain $a = 20/(20.10 - 0.05) = 0.998$.
+
+## Checkpoint
+
+Compute the RTY of a production line, the $C_{pk}$ of a critical parameter, and the gain and offset of a sensor from a two-point calibration.

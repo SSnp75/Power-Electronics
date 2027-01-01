@@ -1,0 +1,100 @@
+# Advanced protection, diagnostics, and prognostics
+
+Protection stops a fault from causing damage. Diagnostics identify which part has failed and why. Prognostics predict when a part will fail. This page covers fault detection and isolation, diagnosis of switch and gate-driver faults, detection of degradation in capacitors, inductors, and transformers, thermal runaway prevention, remaining useful life, and fault-tolerant control.
+
+## Fault detection and isolation
+
+Fault detection decides that something is wrong. Fault isolation decides which component is at fault. Detection compares a measured signal with a model or a threshold. Isolation uses the pattern of residuals across several signals to find the source.
+
+## Semiconductor short-circuit detection
+
+Short-circuit detection is the desaturation or current-limit protection covered in [Protection and functional safety](../level-6/protection-and-safety.md). A diagnostic layer adds an event log, so the cause of each trip can be reviewed.
+
+## Open-switch fault diagnosis
+
+An open switch stops conducting in one direction. It shows as a distortion in the output current and an offset in the average current. Compare the measured average current of each leg against its expected value, and flag a sustained deviation.
+
+## Gate-driver fault monitoring
+
+A gate driver fault shows as a slower or missing turn-on edge, or an unexpected gate voltage. Monitor the gate voltage at its plateau and at the off state. A driver whose off-state voltage rises is at risk of false turn-on.
+
+## Capacitor degradation detection
+
+Track the ESR from the ripple voltage and current: $ESR \approx \Delta V_{ESR}/\Delta I$. A rising ESR shows the aging covered in [Passive components](../level-2/passive-components.md).
+
+## Inductor saturation detection
+
+A saturating inductor's inductance falls, so the current rises faster for the same voltage. From $L = V\,\Delta t/\Delta I$:
+
+**Worked example 49.** If the inductance falls by half, the current rate $di/dt = V/L$ doubles at the same voltage. Monitoring $di/dt$ against its expected value detects saturation before the current becomes dangerous.
+
+## Transformer fault detection
+
+A shorted turn changes the magnetizing inductance and the leakage. Monitor the magnetizing current and the turns-ratio consistency between windings. A change in either beyond its normal band flags the fault.
+
+## Insulation fault detection
+
+Covered in [Protection and functional safety](../level-6/protection-and-safety.md), using the insulation resistance measurement.
+
+## Thermal runaway prevention
+
+Thermal runaway occurs when losses rise with temperature faster than the cooling can remove heat. The condition is $dP/dT > 1/R_{th}$. Monitor the temperature, and reduce the power limit when the temperature rises faster than expected.
+
+**Worked example 50.** A device whose loss rises by $0.05\ \text{W/K}$ with a thermal resistance of $25\ \text{K/W}$ is at risk when $dP/dT = 0.05 > 1/25 = 0.04$. Its temperature keeps rising until the limit is reached. The margin is negative, so the design must reduce the loss or improve the cooling.
+
+## Remaining useful life estimation
+
+A linear degradation model predicts the time to a limit from a measured trend:
+
+$$
+t_{rem} = \frac{X_{limit} - X_{now}}{\text{rate}}
+$$
+
+**Worked example 51.** A capacitor's ESR rises from $20\ \text{m}\Omega$ to $60\ \text{m}\Omega$ at a limit, and its current value is $20\ \text{m}\Omega$ with a measured rate of $0.5\ \text{m}\Omega$ per month. The time remaining is $(60 - 20)/0.5 = 80$ months. Report the estimate with its uncertainty, which grows as the extrapolation lengthens.
+
+## Condition-based and predictive maintenance
+
+Condition-based maintenance acts when a measured condition reaches a threshold. Predictive maintenance acts on the predicted time to failure. Both need the sensors and the trend data, as described in [Advanced technologies](../level-8/advanced-technologies.md).
+
+## Sensor redundancy and voting
+
+Two-out-of-three (2oo3) voting takes the majority of three independent sensors. If each has reliability $R$, the voting system is reliable when at least two of three work:
+
+$$
+R_{2oo3} = 3R^2 - 2R^3
+$$
+
+**Worked example 52.** With $R = 0.9$, $R_{2oo3} = 3\cdot0.81 - 2\cdot0.729 = 0.972$. The voted result is more reliable than one sensor at $0.9$, and it tolerates one failed sensor without losing the measurement.
+
+## Fault-tolerant converter control
+
+A fault-tolerant controller keeps operating after a component fails, often with reduced capability. Examples include operating a three-phase inverter with one leg open and reconfiguring a parallel converter after one unit fails.
+
+## Graceful degradation
+
+Graceful degradation reduces the output capability in steps as faults appear, instead of shutting down. The system announces the reduced state, so the operator can plan a repair.
+
+## Self-diagnostic power systems
+
+A self-diagnostic system runs built-in tests at startup and during operation. It checks sensors, drivers, and memory, and it logs the result. Its tests must not disturb the power path.
+
+## Practice problems
+
+**Problem 1.** An inductor's inductance falls from $100\ \mu\text{H}$ to $60\ \mu\text{H}$. By what factor does $di/dt$ change at the same voltage?
+
+??? success "Solution"
+    $di/dt = V/L$, so the factor is $100/60 = 1.67$.
+
+**Problem 2.** A capacitor's ESR is $25\ \text{m}\Omega$ now, has a limit of $75\ \text{m}\Omega$, and rises at $1\ \text{m}\Omega$ per month. Find the remaining life.
+
+??? success "Solution"
+    $(75 - 25)/1 = 50$ months.
+
+**Problem 3.** Each of three sensors has reliability $0.95$. Find the 2oo3 reliability.
+
+??? success "Solution"
+    $3\cdot0.9025 - 2\cdot0.857375 = 2.7075 - 1.71475 = 0.9928$.
+
+## Checkpoint
+
+Estimate a remaining useful life from a trend with a stated uncertainty, check a thermal runaway margin, and compute the reliability of a voted sensor set.

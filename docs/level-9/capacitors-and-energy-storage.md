@@ -1,0 +1,122 @@
+# Capacitors and energy storage engineering
+
+Capacitors and batteries store the energy that buffers a converter, and their aging sets much of a system's lifetime. This page covers capacitor physics and impedance, the heating and aging of capacitor banks, and the battery and supercapacitor models used to estimate state of charge and state of health.
+
+## Capacitor dielectric physics and dielectric absorption
+
+A capacitor's dielectric is polarized by the applied field. Some dielectrics do not depolarize instantly when discharged, so a capacitor that has been charged for a long time recovers a small voltage after being shorted and left open. This is dielectric absorption. Its magnitude depends on the dielectric, and it matters for sample-and-hold and precision circuits and for the residual voltage a capacitor presents after discharge. Check the manufacturer's dielectric absorption figure when residual voltage is a safety or accuracy concern.
+
+## DC-bias capacitance reduction
+
+A class II ceramic loses capacitance as its DC bias rises, as in [Passive components](../level-2/passive-components.md). The effective capacitance at the working voltage, not the nominal value, sets the ripple and the filtering.
+
+## Capacitor impedance spectroscopy
+
+A capacitor's impedance versus frequency shows its ESR, ESL, and capacitance. At low frequency it is capacitive, at its self-resonant frequency the reactances cancel and the impedance equals the ESR, and above it the inductance dominates.
+
+The self-resonant frequency is
+
+$$
+f_{SRF} = \frac{1}{2\pi\sqrt{ESL \cdot C}}
+$$
+
+**Worked example 23.** A $10\ \mu\text{F}$ ceramic with $ESL = 1\ \text{nH}$ resonates at $f_{SRF} = 1/(2\pi\sqrt{10^{-9}\cdot10^{-5}}) = 1.6\ \text{MHz}$. Above $1.6\ \text{MHz}$ this capacitor behaves as an inductor, so it is no longer a decoupling element there. Use a smaller, lower-inductance capacitor in parallel for higher frequencies.
+
+## Ripple-current heating
+
+A capacitor's ESR turns ripple current into heat, and the temperature rise follows:
+
+$$
+\Delta T = P\cdot R_{th}, \qquad P = I_{rms}^2\, ESR
+$$
+
+**Worked example 24.** A capacitor carrying $2\ \text{A}$ RMS with $30\ \text{m}\Omega$ ESR dissipates $P = 4\cdot0.030 = 0.12\ \text{W}$. With a thermal resistance of $50\ \text{K/W}$, the temperature rise is $6\ \text{K}$. For an electrolytic, the life rule in [Passive components](../level-2/passive-components.md) gives a life factor of $2^{-6/10} = 0.66$ for a $6\ \text{K}$ rise.
+
+## Film capacitor self-healing
+
+A metallized film capacitor clears a local short by vaporizing the thin metal around it, which isolates the defect. Each clearing event lowers the capacitance slightly. Film capacitors therefore age by gradual capacitance loss, and their failure mode is usually open or drifting, not short.
+
+## Electrolytic capacitor aging
+
+Electrolytic capacitors lose electrolyte and gain ESR over time. Use the life rule from [Reliability testing](../level-6/reliability-testing.md) and track ESR as an indicator of remaining life.
+
+## DC-link capacitor optimization
+
+A DC-link capacitor is sized for its RMS ripple current and its voltage rating, and for the energy needed to ride through a brief loss of input. Optimize by distributing the capacitance across several parts, each with a ripple share that fits its rating, and by placing them close to the switches as in [PCB design](../level-6/pcb-design.md).
+
+## Capacitor bank balancing
+
+Capacitors in series share voltage only if their leakage currents match. Balancing resistors set the voltage share. In a supercapacitor or a series film bank, resistors of equal value across each cell give a predictable division.
+
+**Worked example 25.** Two capacitors in series with leakage resistances of $1\ \text{M}\Omega$ and $2\ \text{M}\Omega$ across $100\ \text{V}$ carry a leakage current of $100/3\ \text{M}\Omega = 33\ \mu\text{A}$. Their voltages are $33\ \text{V}$ and $67\ \text{V}$, which is a large imbalance. Adding equal $1\ \text{M}\Omega$ balancing resistors across each capacitor forces the split toward $50/50$.
+
+For the leakage divider, the voltage across each capacitor is proportional to its leakage resistance, so the $2\ \text{M}\Omega$ capacitor holds $200/3 = 67\ \text{V}$ and the $1\ \text{M}\Omega$ holds $33\ \text{V}$. Balancing resistors of equal value override the leakage and set the split.
+
+## Supercapacitor equivalent-circuit models
+
+A supercapacitor's simplest model is a capacitance in series with a resistance. A more accurate model adds parallel branches (a ladder) to capture the slow and fast charge-redistribution time constants.
+
+The RC time constant of the simple model is $\tau = RC$.
+
+**Worked example 26.** A $100\ \text{F}$ supercapacitor with $10\ \text{m}\Omega$ ESR has $\tau = 0.01\cdot100 = 1\ \text{s}$. Its terminal voltage responds to a current step with this time constant, plus a slower term that the ladder model captures.
+
+## Battery impedance modeling
+
+A battery's internal resistance gives a voltage drop under load, $R_{int} = \Delta V/\Delta I$.
+
+**Worked example 27.** A battery's voltage drops $50\ \text{mV}$ when its current steps by $5\ \text{A}$, so $R_{int} = 0.05/5 = 10\ \text{m}\Omega$. The internal resistance rises with aging and falls with temperature, so measure it at the operating temperature.
+
+## Battery state-of-charge estimation
+
+Coulomb counting tracks the charge that flows in and out:
+
+$$
+SOC(t) = SOC_0 - \frac{1}{Q}\int_0^t i\,dt
+$$
+
+where $Q$ is the capacity. Its drift comes from current-sensor offset and from the uncertain capacity, so it is corrected by an open-circuit-voltage measurement at rest.
+
+**Worked example 28.** A $50\ \text{Ah}$ battery at $80\%$ that delivers $10\ \text{A}$ for one hour drops by $10/50 = 20\%$, to $60\%$.
+
+## Battery state-of-health estimation
+
+State of health (SOH) compares the present capacity, or the present internal resistance, with the new value:
+
+$$
+SOH = \frac{C_{aged}}{C_{new}}
+$$
+
+**Worked example 29.** A battery that now holds $40\ \text{Ah}$ of its original $50\ \text{Ah}$ has $SOH = 80\%$.
+
+## Hybrid battery-supercapacitor systems
+
+A hybrid store gives a battery the steady energy and a supercapacitor the fast transients. The converter splits the load by frequency, so the battery sees the low-frequency part and the supercapacitor the peaks. This reduces the battery's current stress and extends its life.
+
+## Pulsed-power energy storage
+
+A pulsed-power store holds energy for short, high-power discharges. Its energy is $\tfrac{1}{2}CV^2$, covered in [Pulsed-power electronics](pulsed-power.md).
+
+## Energy-storage converter coordination
+
+The energy-storage converter, the battery management system, and the supercapacitor controller must share the limits of the store: current, voltage, temperature, and SOC. A clear limit hierarchy, with hardware limits below the software limits, keeps the store safe.
+
+## Practice problems
+
+**Problem 1.** A $4.7\ \mu\text{F}$ ceramic with $ESL = 2\ \text{nH}$. Find its self-resonant frequency.
+
+??? success "Solution"
+    $f = 1/(2\pi\sqrt{2\times10^{-9}\cdot4.7\times10^{-6}}) = 1/(2\pi\cdot9.7\times10^{-8}) = 1.64\ \text{MHz}$.
+
+**Problem 2.** A $200\ \text{F}$ supercapacitor with $8\ \text{m}\Omega$ ESR. Find its RC time constant.
+
+??? success "Solution"
+    $\tau = 0.008\cdot200 = 1.6\ \text{s}$.
+
+**Problem 3.** A battery of $75\ \text{Ah}$ is at $90\%$. It delivers $15\ \text{A}$ for $2\ \text{h}$. Find the final SOC.
+
+??? success "Solution"
+    Charge removed: $15\cdot2 = 30\ \text{Ah}$, which is $30/75 = 40\%$ of capacity. Final SOC: $90 - 40 = 50\%$.
+
+## Checkpoint
+
+Compute the self-resonant frequency of a capacitor, the temperature rise from its ripple current, and the SOC and SOH of a battery from its charge and capacity.
