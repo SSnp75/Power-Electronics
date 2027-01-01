@@ -12,9 +12,13 @@ Decoupling capacitors have an equivalent series inductance, so each one is effec
 
 ## High-current processor power delivery
 
+**Worked example 250.** A load-line (adaptive voltage positioning) with $R_{LL} = 0.5\ \text{m}\Omega$ lowers the output from a $1.00\ \text{V}$ setpoint to $1.00 - 0.0005\cdot100 = 0.95\ \text{V}$ at $100\ \text{A}$. The deliberate $50\ \text{mV}$ drop reduces the voltage swing the processor sees during a load step, so the output capacitance can be smaller.
+
 A high-current processor draws large, fast current steps. Multiphase regulators, short and wide paths, and many decoupling capacitors are the usual solution. The load-line (adaptive voltage positioning) intentionally lowers the output voltage with load, which reduces the peak power and the voltage excursion.
 
 ## Power electronics cybersecurity
+
+**Worked example 251.** A device stores a rollback counter in one-time-programmable memory. Each release raises the counter. A device at counter $8$ refuses an image with counter $7$, so an attacker cannot reinstall an older, vulnerable firmware image even if its signature is valid.
 
 A network-connected converter can be attacked through its communication, its firmware update, or its configuration. Protect it with:
 
@@ -27,6 +31,8 @@ A network-connected converter can be attacked through its communication, its fir
 Cybersecurity failures can damage equipment as much as a hardware fault, so treat the security requirements as safety requirements where the converter can cause harm.
 
 ## Real-time communication
+
+**Worked example 252.** On a $1\ \text{Mbit/s}$ bus, a $128$-bit frame takes $128\ \mu\text{s}$. Ten such frames per millisecond need $1.28\ \text{ms}$ of bus time, more than the millisecond available. The bus is overloaded, and the schedule must drop frames, lengthen the cycle, or use a faster bus.
 
 Converters communicate over several buses, each with its own trade-offs:
 

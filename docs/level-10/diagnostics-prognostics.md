@@ -12,6 +12,8 @@ Fault detection decides that something is wrong. Fault isolation decides which c
 
 ## Semiconductor short-circuit detection
 
+**Worked example 253.** A device tolerates a short circuit for $5\ \mu\text{s}$. Desaturation detection with a $2.8\ \mu\text{s}$ blanking time and $0.5\ \mu\text{s}$ of turn-off response acts at $3.3\ \mu\text{s}$, which is inside the $5\ \mu\text{s}$ withstand time with $1.7\ \mu\text{s}$ to spare. The diagnostic log records the trip time so that the margin can be confirmed on each event.
+
 Short-circuit detection is the desaturation or current-limit protection covered in [Protection and functional safety](../level-6/protection-and-safety.md). A diagnostic layer adds an event log, so the cause of each trip can be reviewed.
 
 ## Open-switch fault diagnosis
@@ -21,6 +23,8 @@ Short-circuit detection is the desaturation or current-limit protection covered 
 An open switch stops conducting in one direction. It shows as a distortion in the output current and an offset in the average current. Compare the measured average current of each leg against its expected value, and flag a sustained deviation.
 
 ## Gate-driver fault monitoring
+
+**Worked example 254.** The gate plateau of a driver is expected at $6\ \text{V}$. A measured plateau of $4.5\ \text{V}$ is $25\%$ low. A $10\%$ window flags the driver, which may be supplying less drive current than designed or losing its supply.
 
 A gate driver fault shows as a slower or missing turn-on edge, or an unexpected gate voltage. Monitor the gate voltage at its plateau and at the off state. A driver whose off-state voltage rises is at risk of false turn-on.
 
@@ -42,6 +46,8 @@ A shorted turn changes the magnetizing inductance and the leakage. Monitor the m
 
 ## Insulation fault detection
 
+**Worked example 255.** An insulation resistance that falls from $500\ \text{k}\Omega$ to $50\ \text{k}\Omega$ over a day has dropped by a factor of ten. The trend shows a developing fault well before the $50\ \text{k}\Omega$ trip level would be reached by a sudden failure, so the monitor raises a warning on the trend, not only on the threshold.
+
 Covered in [Protection and functional safety](../level-6/protection-and-safety.md), using the insulation resistance measurement.
 
 ## Thermal runaway prevention
@@ -62,6 +68,8 @@ $$
 
 ## Condition-based and predictive maintenance
 
+**Worked example 256.** A capacitor's ESR limit is $75\ \text{m}\Omega$. Condition-based maintenance schedules a replacement when the ESR reaches $80\%$ of the limit, which is $0.8\cdot75 = 60\ \text{m}\Omega$. Predictive maintenance uses the ESR trend to place that replacement in the next planned outage.
+
 Condition-based maintenance acts when a measured condition reaches a threshold. Predictive maintenance acts on the predicted time to failure. Both need the sensors and the trend data, as described in [Advanced technologies](../level-8/advanced-technologies.md).
 
 ## Sensor redundancy and voting
@@ -76,13 +84,19 @@ $$
 
 ## Fault-tolerant converter control
 
+**Worked example 257.** Three $50\ \text{A}$ converters share a $120\ \text{A}$ load, so each carries $40\ \text{A}$. If one fails, the two survivors can carry at most $100\ \text{A}$. The controller sheds $20\ \text{A}$ of load, or the system accepts a lower output, so that neither survivor is overloaded.
+
 A fault-tolerant controller keeps operating after a component fails, often with reduced capability. Examples include operating a three-phase inverter with one leg open and reconfiguring a parallel converter after one unit fails.
 
 ## Graceful degradation
 
+**Worked example 258.** Four $25\ \text{A}$ converters give $100\ \text{A}$. After one fails the system offers $75\ \text{A}$, and after a second it offers $50\ \text{A}$. Each step announces the reduced capability, so the operator can plan the repair instead of meeting an unannounced shutdown.
+
 Graceful degradation reduces the output capability in steps as faults appear, instead of shutting down. The system announces the reduced state, so the operator can plan a repair.
 
 ## Self-diagnostic power systems
+
+**Worked example 259.** A start-up self-test takes $20\ \text{ms}$ within a $1\ \text{s}$ boot budget, which is $2\%$ of the budget. The test must not disturb the power path, so it runs before the outputs are enabled, and its duration is checked against the budget in every release.
 
 A self-diagnostic system runs built-in tests at startup and during operation. It checks sensors, drivers, and memory, and it logs the result. Its tests must not disturb the power path.
 

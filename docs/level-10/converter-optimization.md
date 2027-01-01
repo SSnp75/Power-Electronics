@@ -60,6 +60,8 @@ A surrogate model approximates an expensive simulation with a cheap fit, such as
 
 ## Efficiency, power-density, thermal, and EMI optimization
 
+**Worked example 248.** Two designs are compared with weights $0.7$ on efficiency and $0.3$ on density, each normalized to the best value. Design A has $96\%$ efficiency and $4\ \text{W/cm}^3$; design B has $95\%$ and $5\ \text{W/cm}^3$. Normalized, A scores $0.7\cdot1 + 0.3\cdot0.8 = 0.94$ and B scores $0.7\cdot0.99 + 0.3\cdot1 = 0.99$. B wins, but only because density carries weight. A different weighting can reverse the result.
+
 Each objective has its own model:
 
 - **Efficiency:** the loss budget in [Magnetics and loss budgets](../level-4/magnetics-and-losses.md).
@@ -70,6 +72,8 @@ Each objective has its own model:
 Optimization over all of these needs one model that links them, such as an electrothermal simulation, rather than four separate ones.
 
 ## Magnetic component, semiconductor, reliability, and cost optimization
+
+**Worked example 249.** A design costs $12.50$ in parts and $3.20$ in assembly, so $15.70$ per unit. A second design at $14.00$ total fails the ten-year lifetime constraint at its operating junction temperature. The cheaper design is excluded regardless of its cost, because the constraint is applied before the cost is compared.
 
 Magnetic optimization chooses the core, turns, and wire to minimize loss at the operating flux. Semiconductor selection compares devices by their figure of merit at the operating point, not by datasheet values alone. Reliability-constrained optimization adds a minimum lifetime as a constraint. Cost optimization adds the bill of materials and the assembly cost, as in [Cross-disciplinary topics](cross-disciplinary.md).
 
