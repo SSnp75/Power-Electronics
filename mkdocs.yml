@@ -1,0 +1,82 @@
+site_name: Power Electronics Mastery
+site_description: From RLC transients to power-system architecture, with worked problems and solutions
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: deep orange
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: deep orange
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+nav:
+  - Home: index.md
+  - Roadmap: roadmap.md
+  - Level 1 - Fundamentals:
+      - level-1/index.md
+      - Circuit transients: level-1/circuit-transients.md
+      - Three-phase power and losses: level-1/three-phase-and-losses.md
+  - Level 2 - Power devices:
+      - level-2/index.md
+      - Devices, losses, and gate drive: level-2/devices-and-gate-drive.md
+  - Level 3 - Converter topologies:
+      - level-3/index.md
+      - Buck, boost, and buck-boost: level-3/buck-boost-families.md
+  - Level 4 - Advanced design:
+      - level-4/index.md
+      - Magnetics and loss budgets: level-4/magnetics-and-losses.md
+  - Level 5 - Modeling and control:
+      - level-5/index.md
+      - Small-signal models and compensation: level-5/small-signal-and-compensation.md
+  - Level 6 - Hardware, EMI, and reliability:
+      - level-6/index.md
+      - Thermal, EMI, and reliability: level-6/thermal-emi-reliability.md
+  - Level 7 - Applications:
+      - level-7/index.md
+      - Solar, grid, and motor drives: level-7/solar-grid-motor.md
+  - Level 8 - Architecture:
+      - level-8/index.md
+      - Architecture trade-offs: level-8/architecture-tradeoffs.md
+  - Projects: projects/index.md
+  - Resources: resources.md
