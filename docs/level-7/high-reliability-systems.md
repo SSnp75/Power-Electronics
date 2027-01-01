@@ -89,7 +89,7 @@ A satellite's power comes from solar arrays during sunlight and from batteries d
 
 ## Uninterruptible power supplies
 
-A double-conversion UPS runs the load continuously through an AC-DC-AC path, so the output is isolated from the mains. Its runtime is the battery energy divided by the load, reduced by the inverter efficiency.
+A double-conversion UPS runs the load continuously through an AC-DC-AC path, so the output is isolated from the mains. **Worked example 602.** A $20\ \text{kWh}$ battery at $90\%$ usable efficiency supplying a $4\ \text{kW}$ load gives a runtime of $20\cdot0.9/4 = 4.5\ \text{h}$. Its runtime is the battery energy divided by the load, reduced by the inverter efficiency.
 
 **Worked example 304.** A $10\ \text{kWh}$ battery supplies a $5\ \text{kW}$ load through an inverter at $90\%$ efficiency. The runtime is $10\cdot0.9/5 = 1.8\ \text{h}$.
 

@@ -90,6 +90,8 @@ A fault in a high-energy system releases the energy stored in its inductors and 
 
 ## Medium-voltage converter design
 
+**Worked example 603.** Stacking $1.7\ \text{kV}$ devices to hold a $9.3\ \text{kV}$ peak needs $9.3/1.7 = 5.5$, so $6$ devices at the bare rating. With a $20\%$ derating, each device holds $1.36\ \text{kV}$, and the stack needs $9.3/1.36 = 6.9$, or $7$ devices. The derating sets the count, not the voltage rating alone.
+
 Medium-voltage converters serve distribution voltages from a few kilovolts up to tens of kilovolts. Insulation and semiconductor selection use the peak voltage, not the RMS value.
 
 **Worked example 473.** A $6.6\ \text{kV}$ line-to-line grid has a peak of $6.6\sqrt{2} = 9.3\ \text{kV}$. A design for that grid must withstand at least $9.3\ \text{kV}$ of peak, with margin for transients.

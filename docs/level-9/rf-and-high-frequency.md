@@ -88,6 +88,8 @@ RF power conversion uses resonant switching at MHz frequencies to deliver power 
 
 ## Class D amplifier
 
+**Worked example 604.** The fundamental of the $100\ \text{V}$ square wave from the example above has amplitude $127\ \text{V}$. Into a $50\ \Omega$ load the fundamental delivers $V_p^2/(2R) = 127^2/100 = 161\ \text{W}$. The harmonics in the square wave do not reach the load usefully, so the output network must filter them to keep the amplifier's emissions and efficiency in spec.
+
 A class D amplifier drives a resonant load with a square-wave voltage from switches that are either fully on or fully off.
 
 **Worked example 475.** A full-bridge class D amplifier on a $100\ \text{V}$ bus switches a $\pm100\ \text{V}$ square wave. Its fundamental amplitude is $4\cdot100/\pi = 127\ \text{V}$.
@@ -99,6 +101,8 @@ A class D amplifier drives a resonant load with a square-wave voltage from switc
 A class E amplifier uses one switch, a shunt capacitance, and a tuned network so that the switch turns on at zero voltage. In the ideal design its efficiency is $100\%$, and real designs lose efficiency to component parasitics.
 
 ## Class F amplifier
+
+**Worked example 605.** A square-wave drain voltage of amplitude $V$ has its third harmonic at one third of its fundamental, $4V/(3\pi)$ against $4V/\pi$. Terminating that harmonic as an open circuit removes it from the voltage, which reshapes the waveform and reduces its overlap with the current.
 
 A class F amplifier shapes the drain voltage with harmonic terminations. In the ideal case the even harmonics are shorted and the odd harmonics opened, so the voltage becomes nearly square with little overlap between voltage and current.
 

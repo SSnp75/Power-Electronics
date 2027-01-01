@@ -78,6 +78,8 @@ EV converters must meet automotive EMC standards, such as CISPR 25 for conducted
 
 ## Motor-drive inverter, regenerative braking, auxiliary power supplies, and power distribution units
 
+**Worked example 601.** A $150\ \text{kW}$ drive at $95\%$ efficiency draws $158\ \text{kW}$ from a $400\ \text{V}$ bus, which is a bus current of $158\,000/400 = 395\ \text{A}$. The bus conductors, fuses, and contactors are sized for that current, not for the $150\ \text{kW}$ shaft output.
+
 **Worked example 295.** A $150\ \text{kW}$ motor at $95\%$ inverter efficiency draws $150/0.95 = 158\ \text{kW}$ from the bus when motoring. When regenerating $80\ \text{kW}$ of mechanical power, the bus receives $80\cdot0.95 = 76\ \text{kW}$. Regenerative energy is therefore smaller than the energy drawn for the same motion.
 
 The traction inverter is a motor-drive inverter, the same class of converter covered in [Motor drives](motor-drives.md).
