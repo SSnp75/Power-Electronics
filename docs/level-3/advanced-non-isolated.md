@@ -62,6 +62,8 @@ At $D = 0.5$ the ripple cancels, and at $D$ near $0$ or $1$ it approaches the si
 
 ## Multiphase converters
 
+**Worked example 505.** A $30\ \text{A}$ load shared by three phases gives $10\ \text{A}$ per phase. Each phase device with $R_{DS(on)} = 10\ \text{m}\Omega$ dissipates $10^2\cdot0.010 = 1\ \text{W}$, so the three-phase total is $3\ \text{W}$. The same load on one phase gives $30^2\cdot0.010 = 9\ \text{W}$, so splitting the current cuts conduction loss to one third.
+
 A multiphase converter has $N > 2$ phases. Each phase carries $I_{out}/N$ in steady state, which reduces conduction loss per inductor and spreads the heat. Current sharing requires matched phase timing and a current-sense signal per phase. Mismatch causes one phase to carry more current, so current balancing is a control requirement, not just a layout issue.
 
 ## Coupled-inductor converters

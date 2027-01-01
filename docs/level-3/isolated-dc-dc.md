@@ -40,6 +40,8 @@ with $D$ the duty cycle of each switch, at most 0.5.
 
 ## Half-bridge
 
+**Worked example 498.** A half-bridge on $400\ \text{V}$ with turns ratio $n = 0.3$ and switch duty $D = 0.4$ gives $V_{out} = n\,V_{in}\,D = 0.3\cdot400\cdot0.4 = 48\ \text{V}$. Each switch blocks only the capacitor-divided half bus, $200\ \text{V}$, which is the half-bridge's advantage over the single-switch forward.
+
 Two switches and two capacitors form a half-bridge. The primary sees $\pm V_{in}/2$:
 
 $$

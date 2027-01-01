@@ -63,6 +63,8 @@ Reverse breakdown in a power device happens by avalanche multiplication: a carri
 
 ## Conduction losses
 
+**Worked example 497.** At $10\ \text{A}$, a MOSFET with $R_{DS(on)} = 20\ \text{m}\Omega$ dissipates $10^2\cdot0.020 = 2\ \text{W}$. A diode with a $0.7\ \text{V}$ forward drop at the same current dissipates $0.7\cdot10 = 7\ \text{W}$. The resistive device loses less at this current, and the comparison reverses at low current, where the diode's fixed drop is smaller than $I^2R$.
+
 A conducting device has a resistance set by its doping, thickness, and mobility. Conduction loss is $I^2 R_{on}$ for a MOSFET, or $V_F I$ for a diode with a forward drop. Low-voltage devices are dominated by the channel resistance. High-voltage unipolar devices are dominated by the drift region.
 
 ## Switching transitions and charge storage

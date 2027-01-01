@@ -82,6 +82,8 @@ An encoder gives the rotor position with a resolution set by its pulses per revo
 
 ## Speed and torque regulation
 
+The speed loop is a PI controller on speed error, and its output is the torque reference. **Worked example 504.** With a proportional gain of $0.5\ \text{A per rpm}$ and a speed error of $50\ \text{rpm}$, the proportional part gives a current reference of $25\ \text{A}$. The integral term then removes the remaining steady error, and the torque limit caps the output if the error stays large.
+
 Speed regulation runs a PI controller on speed error, and its output sets the torque (or $i_q$) reference. The torque limit protects the drive, and the speed loop bandwidth should be well below the current loop bandwidth, so the two loops do not interact.
 
 ## Regenerative drives

@@ -23,6 +23,8 @@ An inductor stores energy $E = \tfrac{1}{2}LI^2$. Its key specifications are:
 
 ## Transformers
 
+**Worked example 499.** The magnetizing inductance of a gapless-equivalent winding is $L_m = \mu_0\mu_r N^2 A_e/l_e$. With $N = 100$, $A_e = 10^{-4}\ \text{m}^2$, $l_e = 0.1\ \text{m}$, and $\mu_r = 2000$, $L_m = 1.2566\times10^{-6}\cdot2000\cdot10^4\cdot10^{-4}/0.1 = 25\ \text{mH}$. The magnetizing current from this inductance is what must be reset or clamped, and the leakage sets the spike energy.
+
 A transformer's key parameters are turns ratio, magnetizing inductance, leakage inductance, and winding capacitance.
 
 - **Leakage inductance** $L_{lk}$ stores energy that does not couple to the secondary. In a flyback it must be clamped (see [Snubbers and clamps](../level-4/snubbers-and-clamps.md)).

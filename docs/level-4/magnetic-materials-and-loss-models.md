@@ -92,6 +92,8 @@ $$
 
 ## Efficiency mapping
 
+An efficiency map records $\eta$ on a grid of load and input voltage. **Worked example 502.** A $3\times3$ grid with loads of $25\%$, $50\%$, and $100\%$ and input voltages of $36$, $48$, and $60\ \text{V}$ gives nine measured points. Plotting them shows the load and voltage where the efficiency peak sits, and the corners of the grid show where a design change would help most.
+
 An efficiency map plots $\eta$ against load and input voltage. Build it from measured or modeled losses at each point. Its purpose is to show where the converter spends its time and where a design change helps most.
 
 ## Power-density optimization

@@ -32,6 +32,8 @@ Circuit averaging replaces the switch and diode with an averaged model, such as 
 
 ## Small-signal linearization
 
+Take the product of duty and voltage, $d\cdot v$, with $d = D + \hat d$ and $v = V + \hat v$. Expanding gives $DV + D\hat v + V\hat d + \hat d\,\hat v$. The steady part is $DV$, the first-order small-signal part is $D\hat v + V\hat d$, and the product $\hat d\,\hat v$ is second order and is dropped. **Worked example 500.** With $D = 0.5$ and $V = 12\ \text{V}$, a $0.01$ duty perturbation changes the term by $V\hat d = 0.12\ \text{V}$, and the linear model keeps only that term.
+
 Write each variable as its steady-state value plus a small perturbation: $d = D + \hat d$, $v_o = V_o + \hat v_o$, $i_L = I_L + \hat i_L$. Keep the first-order terms and drop the products of perturbations. For the buck, the result is a set of linear equations in the perturbations, which give the transfer functions below.
 
 ## Duty-to-output, control-to-output, and line-to-output

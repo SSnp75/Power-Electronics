@@ -115,6 +115,8 @@ For a linear circuit, the transfer function from input to output is the ratio of
 
 ## Voltage, current, power, and energy
 
+**Worked example 494.** A $12\ \text{V}$ source delivering $2\ \text{A}$ for $5$ minutes supplies power $P = 24\ \text{W}$ and energy $E = Pt = 24\cdot300 = 7200\ \text{J}$. Energy is the integral of power over time, so a short high-power burst and a long low-power run can store the same energy.
+
 Voltage is energy per unit charge, $v = dw/dq$. Current is charge per unit time, $i = dq/dt$. Power is $p = vi$, and energy is the integral of power over time. In a converter, power balance means the input power minus the losses equals the output power, which is the basis of every efficiency calculation in this course.
 
 ## Complex impedance and admittance

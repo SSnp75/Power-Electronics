@@ -67,6 +67,8 @@ A system has $G(s) = 100/(1 + s/\omega_c)$ with $\omega_c = 2\pi\cdot1000$ rad/s
 
 ## Roots, poles, and stability
 
+**Worked example 495.** For the denominator $s^2 + 4s + 20$, the roots are $s = (-4 \pm \sqrt{16 - 80})/2 = -2 \pm j4$. Both have real part $-2 < 0$, so the system is stable, with a damped natural frequency of $4\ \text{rad/s}$ and a decay rate of $2\ \text{s}^{-1}$.
+
 The poles of a transfer function are the roots of its denominator. A continuous-time linear system is stable when all poles have negative real parts. Poles near the imaginary axis mean slow decay or sustained oscillation. The root-locus plot shows how the poles move as a gain $K$ varies, which is how you see when a loop becomes unstable.
 
 ## State-space models
@@ -97,9 +99,13 @@ Statistical tools appear in component tolerance stack-ups and reliability. A typ
 
 ## Calculus and ordinary differential equations
 
+**Worked example 496.** An RC circuit obeys $\dot v + v/\tau = V/\tau$ with $\tau = RC$. The integrating factor $e^{t/\tau}$ gives $\frac{d}{dt}\left(v\,e^{t/\tau}\right) = (V/\tau)\,e^{t/\tau}$, and integrating from $v(0) = 0$ yields $v(t) = V(1 - e^{-t/\tau})$. The method applies to any first-order linear equation with a constant coefficient.
+
 A first-order linear ODE $y' + ay = f(t)$ has the solution $y(t) = e^{-at}\!\int e^{at}f(t)\,dt$, which is how the RL and RC responses in [Circuit transients](circuit-transients.md) are derived. Calculus also gives the averages and RMS values used throughout: the RMS of a waveform is the square root of the mean of its square, $\sqrt{\frac{1}{T}\int_0^T x^2\,dt}$.
 
 ## Linear algebra
+
+**Worked example 503.** For $A = \begin{bmatrix}4 & 7\\2 & 6\end{bmatrix}$, $\det A = 24 - 14 = 10$ and $A^{-1} = \frac{1}{10}\begin{bmatrix}6 & -7\\-2 & 4\end{bmatrix}$. Check: $A A^{-1} = I$. A nonzero determinant means the system has a unique solution, which is the condition for the nodal equations to be solvable.
 
 Nodal analysis, state-space models, and the least-squares fit of a measured transfer function all reduce to solving $A\mathbf{x} = \mathbf{b}$.
 

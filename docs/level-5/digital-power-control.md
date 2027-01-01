@@ -45,6 +45,8 @@ A common digital-loop budget is one to one and a half switching periods of delay
 
 ## Fixed-point arithmetic
 
+**Worked example 501.** In Q1.15 format a 16-bit signed integer represents values from $-1$ to just below $+1$, with a step of $2^{-15} = 3.05\times10^{-5}$. A product of two Q1.15 numbers needs a 32-bit intermediate, which is shifted right by 15 to return to Q1.15. A loop gain that pushes a product past $+1$ saturates, so the scaling of each variable must keep every intermediate in range.
+
 Many microcontrollers and DSPs do not have fast floating-point units. Fixed-point arithmetic stores values as integers with an implied scale. In a Q1.15 format, a 16-bit signed integer represents values in $[-1, 1)$ with a step of $2^{-15} \approx 3.05\times10^{-5}$.
 
 Choose the format so that the largest intermediate value fits, and check for overflow in multiplications, which need a wider accumulator.
