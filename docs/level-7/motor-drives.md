@@ -66,6 +66,8 @@ Direct torque control (DTC) selects inverter switching states directly from hyst
 
 ## Current regulation
 
+**Worked example 533.** A $100\ \text{V}$ voltage across a $10\ \text{mH}$ winding ramps its current at $di/dt = V/L = 100/0.01 = 10\,000\ \text{A/s}$, or $10\ \text{A}$ per millisecond. The current loop must act well within a millisecond to hold the reference, which sets its minimum bandwidth.
+
 Current regulation is the inner loop of every motor drive. It holds the phase or $d$-$q$ currents at their reference, with a bandwidth well above the speed loop. A fast current loop gives the torque response, and its limit protects the inverter and the motor.
 
 ## Sensorless control
@@ -75,6 +77,8 @@ Current regulation is the inner loop of every motor drive. It holds the phase or
 A sensorless drive estimates the rotor angle from the motor's electrical signals, using back-EMF or a model-based observer. Back-EMF is proportional to speed, so it vanishes at standstill. Sensorless drives therefore need a different method at low speed, such as high-frequency injection, and they usually use an encoder or Hall sensors for starting.
 
 ## Encoder feedback
+
+**Worked example 532.** A $4096$-count encoder at $1500\ \text{rpm}$ produces $4096\cdot(1500/60) = 102\,400$ counts per second. Velocity is estimated by counting over a fixed window: counting over $1\ \text{ms}$ gives about $102$ counts, and the count's quantization error limits the speed resolution at low speed.
 
 An encoder gives the rotor position with a resolution set by its pulses per revolution (PPR). A quadrature encoder counts each edge of two channels, which gives four counts per pulse.
 

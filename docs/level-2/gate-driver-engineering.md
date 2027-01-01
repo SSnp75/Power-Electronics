@@ -4,6 +4,8 @@ The gate driver sets when a power device turns on and off, how fast its edges ar
 
 ## Gate-drive voltage
 
+The off-state gate voltage must stay below the threshold by a margin that covers the spikes the loop produces. **Worked example 528.** A device with $V_{th} = 3\ \text{V}$ driven off at $0\ \text{V}$ has a $3\ \text{V}$ margin. A spike of $2\ \text{V}$ from the Miller current stays inside that margin, while a $4\ \text{V}$ spike would turn the device on.
+
 The drive voltage must exceed the threshold voltage with margin, and it must stay within the gate's absolute rating. For a MOSFET, the on state needs the gate driven to the level where $R_{DS(on)}$ is low. Its datasheet gives $R_{DS(on)}$ at a stated $V_{GS}$, so the drive voltage must reach that value.
 
 ## Gate charge and gate-drive power
@@ -119,6 +121,8 @@ Check the damping for this loop: $\sqrt{C/L} = \sqrt{10^{-9}/5\times10^{-9}} = 0
 The gate loop's inductance and the gate capacitance form a resonant circuit. A series gate resistor and a short return path damp the ringing. Ringing that exceeds the gate's absolute rating can damage the gate oxide, so check the peak gate voltage, not only the average.
 
 ## dv/dt immunity
+
+A fast drain edge drives a Miller current through $C_{gd}$ into the gate, $I_{M} = C_{gd}\,dv/dt$. That current flows through the off-state gate impedance and raises the gate voltage. **Worked example 527.** With $C_{gd} = 50\ \text{pF}$ and $dv/dt = 20\ \text{V/ns}$, $I_M = 1\ \text{A}$. Through a $2\ \Omega$ off-state impedance it raises the gate by $2\ \text{V}$. If the threshold margin is smaller than that, the device turns on falsely, so a lower off-state impedance or a negative bias is required.
 
 A device's immunity to dv/dt is set by its gate threshold and the impedance at the gate. A high $dv/dt$ with a high gate impedance can turn the device on falsely. Keep the off-state gate impedance low, and use negative bias or a Miller clamp where the $dv/dt$ is high.
 

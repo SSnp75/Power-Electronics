@@ -30,6 +30,8 @@ The reset requires $D < 0.5$. The two-switch forward applies the input across th
 
 ## Push-pull
 
+**Worked example 530.** A push-pull stage on a $200\ \text{V}$ input with turns ratio $n = 0.1$ and duty $D = 0.4$ per switch gives $V_{out} = 2nV_{in}D = 2\cdot0.1\cdot200\cdot0.4 = 16\ \text{V}$. Each switch sees $2V_{in} = 400\ \text{V}$ when off, which is the cost of the center-tapped primary.
+
 Push-pull drives a center-tapped primary with two switches alternately. Each switch sees $2V_{in}$ when off. Volt-second balance needs matched switches, or flux walks toward saturation.
 
 $$

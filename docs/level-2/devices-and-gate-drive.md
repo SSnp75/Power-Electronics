@@ -53,6 +53,8 @@ The Miller charge $Q_{gd}$ sets the transition time. It appears as a plateau in 
 
 ## Thermal estimate
 
+**Worked example 529.** A device with $P = 3\ \text{W}$ and junction-to-ambient resistance $R_{\theta JA} = 20\ \text{K/W}$ in a $45\ \text{°C}$ ambient runs at $T_j = 45 + 3\cdot20 = 105\ \text{°C}$. If the rating is $125\ \text{°C}$, the margin is $20\ \text{K}$. The same estimate at $60\ \text{°C}$ ambient leaves only $5\ \text{K}$, so the ambient condition sets the design.
+
 Junction temperature is
 
 $$

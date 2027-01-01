@@ -51,6 +51,8 @@ Semiconductors degrade under bias and temperature. Standard qualification tests 
 
 ## Capacitor lifetime
 
+**Worked example 531.** A capacitor rated $2000\ \text{h}$ at $105\ \text{°C}$ that runs at $95\ \text{°C}$ ambient with $5\ \text{K}$ of self-heating sees $(105 - 100)/10 = 0.5$ halvings' worth of margin. Its life is $2000\cdot2^{0.5} = 2830\ \text{h}$ measured against its own maximum. Check the temperature the part actually reaches, not the ambient, since the life rule uses the internal temperature.
+
 The electrolytic lifetime rule in [Passive components](../level-2/passive-components.md) applies in the field: about a doubling of life for each $10\ \text{°C}$ reduction in operating temperature. Film and ceramic capacitors have different aging mechanisms, so check the manufacturer's life data.
 
 ## Magnetic component aging

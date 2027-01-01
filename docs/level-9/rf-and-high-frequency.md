@@ -62,6 +62,8 @@ A plasma supply drives a load whose impedance changes with the plasma state. It 
 
 ## Inductive and capacitive power transfer
 
+**Worked example 534.** A coupling capacitance of $100\ \text{pF}$ at $5\ \text{MHz}$ has reactance $X_C = 1/(2\pi\cdot5\times10^{6}\cdot10^{-10}) = 318\ \Omega$. A link with that reactance needs a matching inductor, or a series resonance, to deliver useful power across the gap at that frequency.
+
 Inductive power transfer couples energy through a magnetic field between two resonant coils, as described in [Advanced technologies](../level-8/advanced-technologies.md). Capacitive power transfer couples energy through an electric field between two plates, with the coupling capacitance $C_c = \varepsilon_0\varepsilon_r A/d$ forming a resonant pair with a series inductor.
 
 **Worked example 462.** A coupling capacitance of $100\ \text{pF}$ with a $10\ \mu\text{H}$ inductor resonates at $f = 1/(2\pi\sqrt{10^{-5}\cdot10^{-10}}) = 5.0\ \text{MHz}$.
