@@ -60,6 +60,8 @@ HVDC links use line-commutated converters (thyristors) or voltage-source convert
 
 ## High-power busbar engineering
 
+**Worked example 564.** A $2000\ \text{A}$ busbar of $100\ \text{mm}\times10\ \text{mm}$ has a current density of $2000/1000 = 2\ \text{A/mm}^2$. A density of this size is common for copper with forced cooling, but the real check is the temperature rise at the operating current, which the density alone does not show.
+
 A busbar carries current with a current density $J = I/A$. Keep $J$ low enough that the temperature rise is acceptable, and keep the loop inductance low.
 
 **Worked example 403.** A busbar of $50\ \text{mm} \times 5\ \text{mm}$ carries $1000\ \text{A}$. Its area is $250\ \text{mm}^2$, so $J = 1000/250 = 4\ \text{A/mm}^2$. Check the temperature rise at this density against the busbar's rating and the cooling available.

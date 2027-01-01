@@ -86,6 +86,8 @@ A bidirectional converter (an active front end) works as a rectifier when power 
 
 ## Single-phase and three-phase diode rectifiers
 
+**Worked example 563.** A three-phase six-pulse bridge on $400\ \text{V}$ line-to-line gives $V_{dc} = 1.35\cdot400 = 540\ \text{V}$, with a ripple at six times the line frequency. A single-phase bridge on $230\ \text{V}$ into a large capacitor reaches about $325\ \text{V}$, the peak of the input.
+
 A single-phase diode rectifier feeds a capacitor. The output voltage follows the peak of the input, and the current flows in short pulses, as described above. A three-phase diode rectifier (six-pulse bridge) produces a DC voltage of $1.35\,V_{LL}$ with a ripple at six times the line frequency, which is lower than the single-phase ripple at the same power.
 
 ## Interleaved PFC

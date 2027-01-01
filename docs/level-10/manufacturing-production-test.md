@@ -57,6 +57,8 @@ Burn-in runs the product at elevated temperature and load for a set time, to rem
 
 ## Production yield analysis
 
+**Worked example 559.** For random defects with density $0.3\ \text{cm}^{-2}$ on a $2\ \text{cm}^2$ board, the Poisson yield is $Y = e^{-0.3\cdot2} = e^{-0.6} = 55\%$. Halving the board area raises the yield to $e^{-0.3} = 74\%$, so area is a direct lever on yield.
+
 The rolled throughput yield (RTY) is the product of the yields of each step:
 
 $$

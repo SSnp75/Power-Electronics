@@ -118,6 +118,8 @@ An automated test bench sweeps input voltage, load, and temperature, logs each o
 
 ## Probe loading and measurement artifacts
 
+**Worked example 565.** A $50\ \text{nH}$ probe ground lead with $10\ \text{pF}$ of probe capacitance rings at $f = 1/(2\pi\sqrt{50\times10^{-9}\cdot10\times10^{-12}}) = 225\ \text{MHz}$. A short ground spring moves the ring well above the frequencies of the edges being measured, which is why long ground leads distort fast measurements.
+
 Three common artifacts:
 
 - **Ground-lead inductance:** a long probe ground lead adds an inductance that rings with the probe capacitance. Use a short ground spring.

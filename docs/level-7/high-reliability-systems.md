@@ -103,6 +103,8 @@ A PUE of $1.0$ would mean every watt reaches the IT load, which is not reachable
 
 ## Telecom power systems
 
+**Worked example 568.** A $48\ \text{V}$ battery string of $24$ cells held at about $2.27\ \text{V}$ per cell in float holds $24\cdot2.27 = 54.5\ \text{V}$. The rectifiers regulate to that float voltage, not to the $48\ \text{V}$ nominal, so the float value is part of the rectifier specification.
+
 Telecom sites often run on a $-48\ \text{V}$ DC plant with batteries on float charge. The rectifiers supply the load and keep the battery charged, and the distribution feeds the equipment racks through fused breakers. Its reliability comes from rectifier redundancy and battery backup.
 
 ## Aerospace power conversion, spacecraft power distribution, and redundant architectures

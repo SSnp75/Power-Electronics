@@ -54,6 +54,8 @@ where $D$ is the duty cycle of each switch, at most 0.5. The capacitor divider s
 
 ## Full-bridge
 
+**Worked example 561.** At $D = 0.45$ with $n = 0.1$ and $V_{in} = 400\ \text{V}$, the full bridge gives $V_{out} = 2nV_{in}D = 36\ \text{V}$. Every switch blocks $V_{in}$, so the device rating follows the bus voltage, not the output.
+
 Four switches apply $\pm V_{in}$ to the primary. It delivers twice the power of a half-bridge at the same switch voltage:
 
 $$
@@ -118,6 +120,8 @@ A transformer core that sees one-sided excitation needs a reset path. The option
 - **Bipolar excitation:** a full or half bridge drives both directions, so the core is reset by the drive itself.
 
 ## Synchronous rectification
+
+**Worked example 562.** At $20\ \text{A}$, a $0.5\ \text{V}$ diode drop dissipates $10\ \text{W}$. A $5\ \text{m}\Omega$ synchronous MOSFET dissipates $20^2\cdot0.005 = 2\ \text{W}$, an $80\%$ reduction in rectifier loss at this current. At low current the fixed diode drop matters less, so the saving shrinks.
 
 A MOSFET replaces the output diode. Its low $R_{DS(on)}$ cuts conduction loss, which matters most at low output voltages where a diode's $V_F$ is a large fraction of the output. The controller must turn the MOSFET on and off in step with the transformer voltage, and a body-diode conduction period during dead time adds loss if timing is poor.
 

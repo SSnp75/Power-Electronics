@@ -14,6 +14,8 @@ These classes are ideal limits. Real devices add capacitance, inductance, and lo
 
 ## Resonant RF converters
 
+**Worked example 567.** A tank with $L = 1\ \mu\text{H}$ and $C = 100\ \text{pF}$ resonates at $1/(2\pi\sqrt{10^{-16}}) = 15.9\ \text{MHz}$. The drive frequency must track that resonance, because off resonance the tank's impedance and the switching losses both change.
+
 A resonant converter operates near the resonance of its tank. Its switching is soft, which cuts loss at high frequency. The resonant frequency is $f = 1/(2\pi\sqrt{LC})$, as in [Isolated DC-DC converters](../level-3/isolated-dc-dc.md).
 
 ## High-frequency impedance matching

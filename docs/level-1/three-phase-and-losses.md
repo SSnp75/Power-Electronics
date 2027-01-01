@@ -28,6 +28,8 @@ Equivalently, $P = 3 V_{ph} I_L \cos\varphi$ with $V_{ph} = V_{LL}/\sqrt{3}$.
 
 ## Harmonics and THD
 
+**Worked example 558.** A fundamental of $10\ \text{A}$ with a fifth harmonic of $1\ \text{A}$ and a seventh of $0.5\ \text{A}$ gives $\text{THD} = \sqrt{1^2 + 0.5^2}/10 = 11.2\%$. The fifth dominates the sum, so it is the harmonic to filter first.
+
 For a distorted current with fundamental $I_1$ and harmonics $I_h$:
 
 $$

@@ -4,6 +4,8 @@ A converter is nonlinear. Its small-signal model predicts stability near one ope
 
 ## Nonlinear converter dynamics
 
+**Worked example 566.** A period-doubling at a $2\ \text{kHz}$ switching rate makes the orbit repeat every two switching periods. The output then shows a $1\ \text{kHz}$ subharmonic, which appears as ripple at half the switching frequency and is the usual signature of this instability on a spectrum analyzer.
+
 A converter's switching creates an implicit nonlinear map. Sampling the state once per switching period gives a discrete map $x_{n+1} = F(x_n)$. Its fixed point is the steady state, and its stability is set by the eigenvalues of the Jacobian of $F$ at that point.
 
 ## Limit cycles and subharmonic oscillations

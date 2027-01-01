@@ -44,6 +44,8 @@ Average input current equals the inductor average current, and the output curren
 
 ## Buck-boost converter (inverting)
 
+**Worked example 560.** With $V_{in} = 12\ \text{V}$ and $D = 0.3$, $V_{out} = -12\cdot0.3/0.7 = -5.1\ \text{V}$. The output is inverted, and its magnitude can be above or below the input depending on the duty cycle.
+
 The output polarity reverses:
 
 $$
