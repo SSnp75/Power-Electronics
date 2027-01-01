@@ -92,6 +92,8 @@ Protection works in layers, and the layers must act in the right order. The desi
 
 ## Design verification planning
 
+**Worked example 0n.** A verification plan covers $110$ of $120$ requirements with a planned test. Coverage is $110/120 = 92\%$. The $10$ untested requirements go on the risk register with an owner and a date, so each one has a known status.
+
 A verification plan lists each requirement, the test that checks it, the conditions, the pass criterion, and the evidence produced. Test coverage is the fraction of requirements with a planned test. A requirement without a test has an unknown status, so treat it as a risk.
 
 ## Manufacturing test architecture

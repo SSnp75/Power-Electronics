@@ -14,6 +14,8 @@ Highly accelerated stress screening (HASS) is a production screen. It applies st
 
 ## Accelerated life testing
 
+**Worked example 0g.** Using the acceleration factor of about $26$ from [Thermal, EMI, and reliability](thermal-emi-reliability.md), a $1000$ hour test at $85\ \text{°C}$ represents about $26\,000$ hours at $40\ \text{°C}$. A $10$-year life at $40\ \text{°C}$ is $87\,600$ hours, so the test needs $87\,600/26 \approx 3370$ hours at $85\ \text{°C}$.
+
 Accelerated life testing (ALT) raises one or more stresses to shorten the test and extrapolate to use conditions. The model used depends on the failure mechanism. For a thermally driven mechanism, the Arrhenius model in [Thermal, EMI, and reliability](thermal-emi-reliability.md) gives the acceleration factor.
 
 ## Thermal and power cycling

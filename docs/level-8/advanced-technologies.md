@@ -20,6 +20,8 @@ so doubling frequency doubles loss per transition unless soft switching or lower
 
 ## Power density
 
+**Worked example 0j.** A converter delivering $60\ \text{W}$ in a $20\ \text{cm}^3$ enclosure has a power density of $60/20 = 3\ \text{W/cm}^3$. At $92\%$ efficiency it loses $60(1/0.92 - 1) = 5.2\ \text{W}$ in that volume, which is $0.26\ \text{W/cm}^3$ of heat that the enclosure must remove.
+
 Power density is output power per unit volume, in W/in³ or kW/L. Higher density comes from higher frequency, better magnetics, wide-bandgap switches, and better thermal paths. Density and efficiency trade against each other, covered in [Architecture trade-offs](architecture-tradeoffs.md).
 
 ## Integrated magnetics

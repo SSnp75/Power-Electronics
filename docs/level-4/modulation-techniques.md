@@ -80,6 +80,8 @@ Interleaving runs $N$ converter phases at equal phase offsets of $360^\circ/N$. 
 
 ## Zero-voltage and zero-current switching
 
+**Worked example 0l.** Turning on with the drain voltage already at zero avoids the $\tfrac{1}{2}C_{oss}V^2$ loss. With $C_{oss} = 100\ \text{pF}$ at $400\ \text{V}$, that loss is $8\ \mu\text{J}$ per hard turn-on. At $200\ \text{kHz}$ it is $8\times10^{-6}\cdot2\times10^{5} = 1.6\ \text{W}$, which ZVS removes.
+
 ZVS turns a switch on when its voltage is zero, so the output capacitance is not dumped into the channel. ZCS turns a switch off when its current is zero. Both methods are achieved through resonant or phase-shifted action, covered in [Level 2](../level-2/devices-and-gate-drive.md) and [Level 3](../level-3/isolated-dc-dc.md). Soft switching lowers switching loss at high frequency, which the Coss loss formula from [Level 1](../level-1/three-phase-and-losses.md) shows directly.
 
 ## Selective harmonic elimination

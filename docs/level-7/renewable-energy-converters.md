@@ -43,6 +43,8 @@ Two converter types are common:
 
 ## DC microgrids
 
+**Worked example 0i.** A $400\ \text{V}$ bus with a converter droop resistance of $0.1\ \Omega$ carrying $20\ \text{A}$ settles at $V = 400 - 0.1\cdot20 = 398\ \text{V}$. Converters with matched droop resistances share the load without communication, but each one's bus voltage moves with its current.
+
 A DC microgrid has a common DC bus with sources, storage, and loads on converters. Bus voltage is the control signal. Converters regulate the bus, and each converter's droop sets how its share of the load changes with bus voltage.
 
 ## Microgrids and droop control

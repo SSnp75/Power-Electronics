@@ -54,6 +54,8 @@ A bidirectional onboard or off-board charger can send battery energy back to the
 
 ## Automotive DC-DC converter
 
+**Worked example 0h.** A $2\ \text{kW}$ DC-DC converter from a $400\ \text{V}$ battery to a $12\ \text{V}$ rail at $90\%$ efficiency draws about $2000/(0.9\cdot400) = 5.6\ \text{A}$ from the battery. Its $12\ \text{V}$ output carries $2000/12 = 167\ \text{A}$, so the low-voltage busbars and connectors must be rated for that current.
+
 The DC-DC converter steps the traction battery down to the 12 V or 48 V low-voltage system. It is an isolated converter, usually a phase-shifted full bridge or an LLC, and it must keep the low-voltage rail stable during large load steps and battery voltage changes.
 
 ## High-voltage interlocks

@@ -78,6 +78,8 @@ A transient voltage suppressor (TVS) diode clamps a surge at a set voltage. It i
 
 ## Snubber thermal analysis
 
+**Worked example 0m.** The RC snubber in the $220\ \text{pF}$ problem above dissipates $2.3\ \text{W}$. With a derating to $50\%$ of rating, the resistor must be rated at least $4.6\ \text{W}$, so a $5\ \text{W}$ part is the minimum choice.
+
 The snubber resistor dissipates its energy as heat, so its power rating and derating follow the same rules as any power component. A common practice derates a resistor to half its rating. Check the snubber's power at the worst-case voltage, frequency, and current, and confirm the resistor's surface temperature at the worst-case ambient.
 
 ## Leakage-energy management and damping-network design
