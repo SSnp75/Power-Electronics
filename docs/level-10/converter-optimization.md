@@ -95,6 +95,8 @@ The junction temperature rise is $\Delta T = P\,R_{\theta}$, so the thermal resi
 
 ## EMI-aware optimization
 
+**Worked example 578.** A slower edge that adds $0.3\ \text{W}$ of switching loss on a $60\ \text{W}$ output costs $0.3/60 = 0.5\%$ of efficiency. If it brings a $1\ \text{dB}$ EMI margin up to the target, the trade is usually worth it, but the efficiency cost is confirmed against the loss budget before the change is made.
+
 Slowing an edge reduces the common-mode current $C_{par}\,dv/dt$ and adds switching loss, so the optimum is found with both in the objective.
 
 **Worked example 478.** Slowing an edge from $5\ \text{ns}$ to $10\ \text{ns}$ on a $400\ \text{V}$ bus halves $dv/dt$ from $80$ to $40\ \text{V/ns}$. With $C_{par} = 10\ \text{pF}$, the common-mode current falls from $0.8\ \text{A}$ to $0.4\ \text{A}$.

@@ -98,6 +98,8 @@ A harmonic current $I_h$ flowing through the grid impedance at that harmonic pro
 
 ## Grid impedance modeling
 
+**Worked example 591.** A grid impedance of $0.5\ \text{pu}$ resistance and $1\ \text{pu}$ reactance has magnitude $\sqrt{0.25 + 1} = 1.12\ \text{pu}$ and angle $\arctan(2) = 63.4^\circ$. A stiffer grid has a smaller magnitude, and the angle sets how much of a converter's current becomes reactive at the point of connection.
+
 The grid is modeled as a series impedance $Z = R + j\omega L$ at the point of connection.
 
 **Worked example 472.** A grid inductance of $1\ \text{mH}$ at $50\ \text{Hz}$ has reactance $X = 2\pi\cdot50\cdot10^{-3} = 0.314\ \Omega$.

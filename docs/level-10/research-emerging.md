@@ -4,6 +4,8 @@ This page covers the frontier of power electronics research: ultra-wide-bandgap 
 
 ## Ultra-wide-bandgap power devices
 
+**Worked example 581.** A drift layer for $1700\ \text{V}$ in a material with a critical field of $8\ \text{MV/cm}$ needs $W \approx 2V_B/E_c = 3400/(8\times10^{6}) = 4.25\times10^{-4}\ \text{cm} = 4.25\ \mu\text{m}$. The number is illustrative of the scaling, not a measured device.
+
 An ultra-wide-bandgap (UWBG) material has a bandgap larger than GaN and SiC. Approximate bandgaps are $4.8\ \text{eV}$ for gallium oxide and about $5.5\ \text{eV}$ for diamond, against $3.3$ to $3.4\ \text{eV}$ for SiC and GaN. A wider bandgap raises the critical field, so a drift layer for a given voltage can be thinner, as shown in [Semiconductor physics](../level-1/semiconductor-physics.md).
 
 ## Diamond and gallium oxide devices
@@ -86,9 +88,13 @@ Density goals drive the integration of devices, magnetics, and packaging. Each g
 
 ## 3D power packaging
 
+**Worked example 582.** If inductance scales with interconnect length, a $0.5\ \text{mm}$ vertical connection has about one tenth the inductance of a $5\ \text{mm}$ lateral one with the same cross-section. That ratio is a first-order estimate, and the extracted inductance of the real structure replaces it.
+
 Stacking dies shortens the vertical interconnect, and its inductance scales roughly with its length, $L \propto \ell$. Shorter interconnects reduce overshoot and loss, which is the main motivation for 3D integration.
 
 ## Energy internet
+
+**Worked example 583.** Ten participants offer $20\ \text{kW}$ each, but a feeder limit of $150\ \text{kW}$ allows only $150\ \text{kW}$ of that. Sharing the accepted power equally gives $150/10 = 15\ \text{kW}$ each. The allocation rule is agreed in advance, because an equal split is only one of several fair options.
 
 An energy internet connects many sources, stores, and loads through converters and communication. Each export must satisfy the limit of its feeder, $P_{export} \le P_{limit}$, and the coordinator allocates the accepted power among the participants.
 

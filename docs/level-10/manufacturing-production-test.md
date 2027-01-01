@@ -93,11 +93,15 @@ A failure analysis finds the root cause of a production defect, and a corrective
 
 ## In-circuit testing
 
+**Worked example 579.** A $10\ \text{k}\Omega\ \pm1\%$ resistor measured at $12\ \text{k}\Omega$ is $20\%$ high, far outside its window. A shorted capacitor reads near zero ohms in the same test. The test identifies both the wrong part and the wrong value, which a visual check cannot separate.
+
 In-circuit testing (ICT) measures components while they are on the board.
 
 **Worked example 482.** A $10\ \text{k}\Omega\ \pm1\%$ resistor passes between $9.9$ and $10.1\ \text{k}\Omega$. A reading of $10.3\ \text{k}\Omega$ fails and points to a wrong part or an open joint.
 
 ## Power-stage calibration
+
+**Worked example 580.** A $5.00\ \text{V}$ rail that measures $4.95\ \text{V}$ is $1\%$ low. The trim adds $+0.05\ \text{V}$ to the setpoint, and the corrected output is measured again to confirm it lands inside its tolerance.
 
 A power stage is trimmed so that its output meets its target.
 

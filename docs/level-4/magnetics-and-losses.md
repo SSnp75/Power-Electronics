@@ -74,6 +74,8 @@ Symmetric excitation gives $B_{pk} = 0.03\ \text{T}$. Check this against the sat
 
 ## Loss budget
 
+**Worked example 584.** A $200\ \text{W}$ converter at $94\%$ efficiency loses $200(1/0.94 - 1) = 12.8\ \text{W}$. Allocating $40\%$ of that to switches gives $5.1\ \text{W}$ for the switches, $25\%$ (3.2 W) to magnetics, and $35\%$ (4.5 W) to everything else, which is the split the design must then meet term by term.
+
 A loss budget adds the loss terms for each component and compares the sum against the efficiency target. For a converter delivering $P_{out}$ at efficiency $\eta$:
 
 $$

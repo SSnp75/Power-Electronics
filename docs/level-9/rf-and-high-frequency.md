@@ -94,6 +94,8 @@ A class D amplifier drives a resonant load with a square-wave voltage from switc
 
 ## Class E amplifier
 
+**Worked example 592.** At $13.56\ \text{MHz}$, a common industrial frequency, the period is $1/13.56\times10^{6} = 73.8\ \text{ns}$. A class E switch turns on at zero voltage once per period, so the design timing is set in fractions of that period.
+
 A class E amplifier uses one switch, a shunt capacitance, and a tuned network so that the switch turns on at zero voltage. In the ideal design its efficiency is $100\%$, and real designs lose efficiency to component parasitics.
 
 ## Class F amplifier

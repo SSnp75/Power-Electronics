@@ -98,6 +98,8 @@ In a cascade, one converter's output feeds the next. The overall efficiency is t
 
 ## Parallel converter operation
 
+**Worked example 589.** Two $100\ \text{A}$ converters sharing $150\ \text{A}$ that carry $80\ \text{A}$ and $70\ \text{A}$ run at $80\%$ and $70\%$ of rating. The unbalance of $10\ \text{A}$ is the sharing error, and the unit at $80\%$ must be checked against its derating.
+
 Parallel converters share one load. Each must carry its share within its rating.
 
 **Worked example 476.** Three $50\ \text{A}$ converters sharing $120\ \text{A}$ each carry $40\ \text{A}$, which is $80\%$ of their rating. The remaining headroom is the margin against one unit failing.

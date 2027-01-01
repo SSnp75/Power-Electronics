@@ -94,6 +94,8 @@ Failure rates add for components in series. A failure rate in FIT (failures per 
 
 ## Heat-sink selection
 
+**Worked example 586.** A $6\ \text{W}$ device with an allowed rise of $50\ \text{K}$ and $2\ \text{K/W}$ from junction to case needs a sink-to-ambient resistance of at most $50/6 - 2 = 6.3\ \text{K/W}$. A sink rated above that value fails at full load, whatever its cost.
+
 Choose a heat sink that keeps the junction below its limit at the worst-case ambient. Solve the thermal chain for the sink-to-ambient resistance:
 
 $$

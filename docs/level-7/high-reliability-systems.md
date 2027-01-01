@@ -81,6 +81,8 @@ Aircraft power often uses a $28\ \text{V}$ DC bus, with AC and high-voltage buse
 
 ## Satellite power systems
 
+**Worked example 587.** A $400\ \text{W}$ load through a $35$-minute eclipse needs $400\cdot35/60 = 233\ \text{Wh}$ from the battery. At $85\%$ discharge efficiency the battery must store $233/0.85 = 274\ \text{Wh}$. The arrays must recharge that energy in the sunlit part of the orbit.
+
 A satellite's power comes from solar arrays during sunlight and from batteries during eclipse. The battery must carry the load through the eclipse, with its discharge efficiency.
 
 **Worked example 303.** A $500\ \text{W}$ load during a $36$ minute eclipse needs $500\cdot0.6 = 300\ \text{Wh}$ from the battery. At $90\%$ discharge efficiency, the battery must store $300/0.9 = 333\ \text{Wh}$.

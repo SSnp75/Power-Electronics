@@ -48,6 +48,8 @@ A GaN or SiC device's $R_{DS(on)}$ can rise after it has been held in the off st
 
 ## Gate-charge characterization
 
+**Worked example 590.** A constant gate current of $1\ \text{A}$ maintained for $40\ \text{ns}$ delivers $Q_g = 40\ \text{nC}$. The measurement is taken at the drain voltage and current the application uses, because the gate charge changes with both.
+
 Gate charge is the integral of the gate current over the drive interval:
 
 $$
