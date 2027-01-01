@@ -32,6 +32,8 @@ A superconductor carries current with no DC resistance below its critical temper
 
 ## High-temperature power electronics
 
+At high temperature, leakage current and threshold drift grow, so a device rated for $175\ \text{°C}$ is outside its rating at $250\ \text{°C}$ unless it is designed for that temperature. The whole stack must share the rating: the die, the die attach, the substrate, the dielectrics, and the seals. The weakest of these sets the real temperature limit, and qualification must test the assembly, not only the die.
+
 Devices at $250\ \text{°C}$ and above need packaging, attach, and dielectrics rated for that temperature. Wide-bandgap semiconductors enable these designs, and the packaging becomes the limit, as in [Packaging and power modules](../level-9/packaging-and-power-modules.md).
 
 ## Monolithic power integration and advanced 3D packaging
@@ -47,6 +49,8 @@ Monolithic integration places power devices, drivers, and control on one chip. 3
 AI methods learn control policies or models from data. They can handle nonlinear behavior that a linear model misses. Their risks are the lack of guaranteed stability and the need for a safe fallback controller, so an AI controller is usually wrapped by a verified safety layer.
 
 ## Physics-informed machine learning
+
+**Worked example 526.** A loss model is trained on data with a data term of $0.04$ and a physics residual of $0.02$. With a weight $\lambda = 5$, the training loss is $0.04 + 5\cdot0.02 = 0.14$. A weight that is too small lets the model fit the data while breaking the physics, and one that is too large makes it ignore the data, so $\lambda$ is tuned on held-out measurements.
 
 Physics-informed models add the governing equations to the training loss. A model that must satisfy $\dot x = f(x)$ is penalized when its predictions violate it:
 

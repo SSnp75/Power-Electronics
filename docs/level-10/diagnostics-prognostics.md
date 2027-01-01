@@ -36,6 +36,8 @@ Track the ESR from the ripple voltage and current: $ESR \approx \Delta V_{ESR}/\
 
 ## Inductor saturation detection
 
+**Worked example 525.** When the inductance drops from $100\ \mu\text{H}$ to $60\ \mu\text{H}$ at the same voltage, $di/dt$ rises by $100/60 = 1.67$. The detector compares the measured $di/dt$ with its expected value and flags a ratio above $1.3$, so saturation is caught before the current reaches the device limit.
+
 A saturating inductor's inductance falls, so the current rises faster for the same voltage. From $L = V\,\Delta t/\Delta I$:
 
 **Worked example 55.** If the inductance falls by half, the current rate $di/dt = V/L$ doubles at the same voltage. Monitoring $di/dt$ against its expected value detects saturation before the current becomes dangerous.

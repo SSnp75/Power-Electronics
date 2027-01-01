@@ -92,11 +92,15 @@ Serviceability and technology trade studies also belong here. A converter that a
 
 ## PDN impedance
 
+The allowed voltage ripple and the current step together set the target. **Worked example 520.** A rail allowed $\pm30\ \text{mV}$ with a $6\ \text{A}$ step needs $Z \le 0.03/6 = 5\ \text{m}\Omega$ across the load's band. The target applies over a frequency band, so a single low-frequency value does not prove the network works.
+
 The power-distribution network must keep its impedance below the target $Z = \Delta V/\Delta I$ across the band of the load.
 
 **Worked example 484.** A $50\ \text{mV}$ limit for a $5\ \text{A}$ step needs $Z \le 10\ \text{m}\Omega$ over that band.
 
 ## Transient load response
+
+**Worked example 521.** A $2\ \text{A}$ step with a $2\ \mu\text{s}$ response and $200\ \mu\text{F}$ of capacitance droops by $2\cdot2\times10^{-6}/(2\times10^{-4}) = 0.02\ \text{V}$. Halving the response time or doubling the capacitance each halves the droop, and the two levers can be traded against cost and loop design.
 
 A load step draws charge from the output capacitor until the converter responds, so the droop is approximately $\Delta V \approx \Delta I\,\Delta t/C$.
 
@@ -104,13 +108,19 @@ A load step draws charge from the output capacitor until the converter responds,
 
 ## Verification matrix
 
+**Worked example 522.** A product has $30$ requirements, and each requires one verification method. The matrix therefore has $30$ required cells. If $27$ of them name evidence, coverage is $27/30 = 90\%$. The three empty cells are the open items that the plan must close before release.
+
 A verification matrix lists each requirement as a row and each verification method (test, analysis, inspection, demonstration) as a column. A cell is filled when it names the evidence for that requirement. Coverage is the share of filled cells among the requirements that need evidence.
 
 ## Qualification evidence
 
+**Worked example 523.** A requirement of $85\%$ efficiency at $50\%$ load is evidenced by a test report that lists the unit serial number, the operating point, and the measured value of $86.2\%$. The margin is $1.2$ points. The report is accepted only because it traces to the requirement and the configuration under test.
+
 Qualification evidence is the record that shows a requirement is met: a test report, an analysis with its inputs, or an inspection record. An evidence item is accepted only if it traces to a specific requirement and configuration.
 
 ## Advanced design verification
+
+**Worked example 524.** A linear output depends on three parameters, each with a $\pm5\%$ tolerance. The worst case adds them to $15\%$, while the statistical (root-sum-square) estimate is $\sqrt{3\cdot5^2} = 8.7\%$. A worst-case requirement uses $15\%$, and a yield estimate uses $8.7\%$, so the verification plan states which one it applies.
 
 Advanced verification combines worst-case circuit analysis, tolerance analysis, corner testing, and fault injection, as described above. Each method covers a different risk, so the plan names which risk each method closes.
 

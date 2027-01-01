@@ -85,6 +85,8 @@ A script sweeps the design variables, evaluates each candidate with the models, 
 
 ## Thermal optimization
 
+Parallel heat paths lower the total thermal resistance. **Worked example 519.** Two identical paths of $10\ \text{K/W}$ in parallel give $5\ \text{K/W}$, which halves the temperature rise for the same loss. A sink that is shared by several devices is optimized the same way, by adding heat paths before adding airflow.
+
 The junction temperature rise is $\Delta T = P\,R_{\theta}$, so the thermal resistance needed for a limit is $R_{\theta} \le \Delta T_{max}/P$.
 
 **Worked example 477.** A device dissipating $8\ \text{W}$ with $40\ \text{K}$ of allowed rise needs $R_{\theta} \le 40/8 = 5\ \text{K/W}$.
@@ -97,11 +99,15 @@ Slowing an edge reduces the common-mode current $C_{par}\,dv/dt$ and adds switch
 
 ## Magnetic component optimization
 
+**Worked example 517.** For a typical ferrite, core loss follows $P \propto B^{2.6} f^{1.4}$. Halving the flux density reduces the core loss by $2^{2.6} = 6.1$, a reduction of about $84\%$. A modest increase in core area that halves $B$ therefore cuts the core loss far more than its cost in size, as long as the copper loss stays acceptable.
+
 The flux swing in a winding falls with core area: $\Delta B \propto 1/(NA)$.
 
 **Worked example 479.** Doubling the core area at the same turns halves $\Delta B$, which lets the design meet its loss target at a lower flux density.
 
 ## Cost modeling
+
+Volume production lowers unit cost along a learning curve. **Worked example 518.** With a learning rate of $20\%$ per doubling, a unit that costs $\$100$ at first drops to $100\cdot0.8^4 = \$41$ after four doublings. A forecast must state the learning rate, because a wrong rate shifts the break-even volume by a large factor.
 
 Unit cost is the sum of its parts.
 
