@@ -70,6 +70,8 @@ A fault should stay in the smallest part of the system that can contain it. Faul
 
 ## Redundancy strategies
 
+**Worked example 100.** Two independent units with availability $0.99$ in parallel, where either can carry the load, have availability $1 - 0.01^2 = 0.9999$. Their combined downtime is $1/100$ of one unit's, which matches the high-reliability example above.
+
 Redundancy strategies are covered in [High-reliability systems](../level-7/high-reliability-systems.md). At the architecture level, pick the strategy that matches the availability target, and make sure the redundant paths do not share a common-cause failure, such as a common bus or a common controller.
 
 ## Hardware-firmware partitioning

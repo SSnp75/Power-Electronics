@@ -28,6 +28,8 @@ $$
 
 ## Average current-mode control
 
+**Worked example 97.** At $f_{sw} = 500\ \text{kHz}$, a current-loop crossover of $f_{sw}/10 = 50\ \text{kHz}$ is a common ceiling, which leaves room for sampling and the PWM delay. A crossover at $150\ \text{kHz}$ would sit at the edge of the switching band and lose phase margin.
+
 Average current-mode control measures the average inductor current with a sense amplifier and regulates it through an error amplifier. No peak-to-average error remains, and subharmonic oscillation does not arise in the same way. The loop bandwidth is set by the current loop and the outer voltage loop, and the design needs a well-designed current sense with bandwidth well above the loop crossover.
 
 ## Valley current-mode control

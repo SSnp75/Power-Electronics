@@ -84,6 +84,8 @@ An IGBT has a MOS gate that controls a bipolar transistor. It combines a MOSFET'
 
 ## IGBT power modules
 
+**Worked example 95.** A three-phase inverter module has six switches. If each carries $30\ \text{W}$ of conduction loss, the module dissipates $6\cdot30 = 180\ \text{W}$ from conduction alone, before switching loss. The base plate must remove all of it.
+
 A module packages several IGBTs and diodes on one substrate with low internal inductance and a thermal base plate. Module datasheets give the thermal resistance, isolation voltage, and switching energies at stated test conditions. Follow the module's layout and busbar requirements from [PCB design](../level-6/pcb-design.md).
 
 ## Wide-bandgap devices

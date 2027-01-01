@@ -88,6 +88,8 @@ $$
 
 ## Polymer capacitors
 
+**Worked example 93.** At a ripple current of $2\ \text{A}$, a polymer capacitor with $10\ \text{m}\Omega$ ESR dissipates $4\cdot0.010 = 0.04\ \text{W}$. An electrolytic with $60\ \text{m}\Omega$ dissipates $0.24\ \text{W}$ at the same current, six times more heat.
+
 A polymer aluminum capacitor replaces the liquid electrolyte with a conductive polymer. Its ESR is low and stable over temperature, and its ripple-current rating is high for its size. Its capacitance per volume is lower than a wet electrolytic, and it can fail short, so its voltage derating matters.
 
 ## Supercapacitors
@@ -97,6 +99,8 @@ A supercapacitor stores energy electrostatically in a double layer, with very hi
 **Worked example 60.** A $100\ \text{F}$ supercapacitor charged to $2.5\ \text{V}$ stores $0.5\cdot100\cdot6.25 = 312\ \text{J}$. If the converter needs $1.5\ \text{V}$ minimum, the usable energy is $0.5\cdot100\cdot(6.25 - 2.25) = 200\ \text{J}$.
 
 ## Capacitor aging
+
+**Worked example 94.** An electrolytic rated $2000\ \text{h}$ at $105\ \text{°C}$ that runs at $85\ \text{°C}$ with no self-heating is $(105-85)/10 = 2$ halvings below its rating in the life rule, so its life is $2000\cdot2^{2} = 8000\ \text{h}$.
 
 Electrolytic capacitors lose capacitance and gain ESR as the electrolyte dries out. The electrolytic lifetime rule earlier on this page describes the temperature effect. A design should check ESR and capacitance at end of life, not at the start.
 

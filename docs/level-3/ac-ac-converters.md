@@ -39,6 +39,8 @@ Its maximum voltage transfer ratio with space-vector modulation is $0.866$ of th
 
 ## Solid-state transformers
 
+**Worked example 96.** For the same flux swing, a transformer's core area scales roughly as $1/f$. Replacing a $50\ \text{Hz}$ core with a $10\ \text{kHz}$ link gives a core area about $50/10\,000 = 1/200$ as large, before the converter's own volume is added.
+
 A solid-state transformer (SST) replaces a 50 or 60 Hz iron-core transformer with a power-electronic converter running at high frequency. The typical structure is:
 
 1. An AC-DC stage at the medium-voltage input.

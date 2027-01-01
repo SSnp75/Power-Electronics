@@ -87,6 +87,8 @@ Design for manufacturability (DFM) reduces defects in assembly: component spacin
 
 ## Component derating and reliability prediction
 
+**Worked example 99.** A $100\ \text{V}$ capacitor used at $60\ \text{V}$ is derated to $60\%$ of its rating, inside a typical $80\%$ guideline. At $90\ \text{V}$ it would be $90\%$, outside that guideline, so the design would need a higher voltage rating.
+
 Component derating is the practice of operating each part well below its rating. Its purpose is to push the failure mechanism far from its limit. Derating guidelines are covered in [High-reliability systems](../level-7/high-reliability-systems.md).
 
 Reliability prediction estimates a system's failure rate from the failure rates of its parts. For parts in series, the system rate is the sum of the part rates, as in the series reliability section of [Thermal, EMI, and reliability](thermal-emi-reliability.md). Handbook models scale each part's rate with its stress and temperature. Those models are estimates, so confirm them with test data.

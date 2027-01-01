@@ -36,6 +36,8 @@ This is a fast edge that will couple noise into the gate loop. Halving the drive
 
 ## Isolated gate drivers
 
+**Worked example 91.** In a half bridge, two isolated drivers with a propagation-delay mismatch of $\pm5\ \text{ns}$ can turn the two switches on $10\ \text{ns}$ apart in the worst case. The dead time must cover that mismatch on top of the turn-off delay, so a $10\ \text{ns}$ mismatch adds $10\ \text{ns}$ to the dead-time requirement.
+
 An isolated gate driver provides galvanic isolation between the controller and the power stage. Isolation barriers use magnetic, capacitive, or optical coupling. The key specification is the working isolation voltage and the isolation test rating, set by the standard for your product.
 
 A high-side driver in a half bridge must float above the switch node, which moves between the rails many times each cycle. Isolation or a bootstrap supply makes this possible.
@@ -59,6 +61,8 @@ $$
 A $1\ \mu\text{F}$ capacitor gives comfortable margin and also covers the driver's quiescent current.
 
 ## High-side and low-side drivers
+
+**Worked example 92.** A high-side driver floats on the switch node. With a $12\ \text{V}$ floating supply and the switch node at $400\ \text{V}$, the gate sits at $412\ \text{V}$ above ground when the device is on. Its source pin is the switch node, so the gate-source voltage is still $12\ \text{V}$.
 
 A low-side driver references the source to ground and is simpler. A high-side driver must handle the floating reference and the voltage slew at the switch node. The two sides also need matched propagation delays, because a mismatch in a half bridge shortens the dead time.
 

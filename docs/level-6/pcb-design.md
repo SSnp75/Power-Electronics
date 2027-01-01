@@ -30,6 +30,8 @@ A Kelvin source pin carries only gate current. Without a Kelvin pin, the power-s
 
 ## Current-sense routing
 
+**Worked example 98.** A shared return of $1\ \text{m}\Omega$ carries $10\ \text{A}$, so it adds $10\ \text{mV}$ to the sense path. On a $100\ \text{mV}$ shunt signal, that is a $10\%$ error. A Kelvin connection routes the sense lines away from the shared current so this drop stays out of the measurement.
+
 Route differential sense lines as a pair, close together, and away from the switch node. Keep them out of the switching loop. Put the filter capacitor at the sense input, not at the remote end of a long trace.
 
 ## Copper resistance and trace width
