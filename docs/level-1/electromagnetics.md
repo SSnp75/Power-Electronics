@@ -99,6 +99,8 @@ At 400 V and 100 kHz, 2 pF carries a displacement current of about $C\,dv/dt$ wi
 
 ## Electromagnetic energy storage
 
+**Worked example 493.** An inductor of $2\ \text{mH}$ carrying $5\ \text{A}$ stores $\tfrac{1}{2}\cdot2\times10^{-3}\cdot25 = 25\ \text{mJ}$. In field terms the energy density is $B^2/(2\mu)$. The stored energy depends on the inductance and the peak current, not on the winding voltage.
+
 Magnetic energy in an inductor is $E = \tfrac{1}{2}LI^2$. The energy density in a material is $B^2/(2\mu)$. Electric energy in a capacitor is $E = \tfrac{1}{2}CV^2$.
 
 ## High-frequency electromagnetic effects

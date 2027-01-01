@@ -4,6 +4,8 @@ The transient and AC methods in [Circuit transients](circuit-transients.md) and 
 
 ## Ohm's law and power
 
+**Worked example 492.** A $6\ \Omega$ resistor across $12\ \text{V}$ carries $I = 2\ \text{A}$ and dissipates $P = 24\ \text{W}$. The same power follows from $I^2R = 4\cdot6 = 24\ \text{W}$ and from $V^2/R = 144/6 = 24\ \text{W}$, so the three forms agree.
+
 For a resistor, $V = IR$. The power it dissipates is
 
 $$
@@ -116,6 +118,8 @@ For a linear circuit, the transfer function from input to output is the ratio of
 Voltage is energy per unit charge, $v = dw/dq$. Current is charge per unit time, $i = dq/dt$. Power is $p = vi$, and energy is the integral of power over time. In a converter, power balance means the input power minus the losses equals the output power, which is the basis of every efficiency calculation in this course.
 
 ## Complex impedance and admittance
+
+Admittance is $Y = 1/Z$. **Worked example 491.** For $Z = 3 + j4\ \Omega$, $Y = (3 - j4)/25 = 0.12 - j0.16\ \text{S}$. Series branches add their impedances, and parallel branches add their admittances.
 
 An impedance $Z = R + jX$ combines resistance and reactance. Its admittance $Y = 1/Z = G + jB$ is the natural form for parallel branches, where admittances add. Use admittance for parallel networks and impedance for series networks.
 

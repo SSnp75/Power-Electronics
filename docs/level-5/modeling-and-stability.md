@@ -82,6 +82,8 @@ A crossover near $40$ kHz would suffer large phase lag from the RHP zero. Design
 
 ## Continuous-time and discrete-time models
 
+A continuous pole $s$ corresponds to a discrete pole $z = e^{sT_s}$ for sampling period $T_s$. **Worked example 490.** A pole at $s = -1000\ \text{rad/s}$ with $T_s = 1\ \text{ms}$ gives $z = e^{-1} = 0.368$. The discrete model therefore keeps the same stability, but its frequency response bends near the Nyquist frequency $1/(2T_s)$.
+
 A continuous-time model uses $s$ as its variable, and a discrete-time model uses $z$ with a sample period $T_s$. A digital controller samples the output, so its loop is a discrete-time system even if the plant is continuous.
 
 ## Nonlinear and large-signal models

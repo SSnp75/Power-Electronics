@@ -44,6 +44,8 @@ so the origin is stable. For converters, Lyapunov functions built from energy, s
 
 ## Sampled-data stability
 
+A discrete pole $z$ is stable when $|z| < 1$. A continuous pole $s$ maps to $z = e^{sT_s}$ under sampling. **Worked example 489.** A stable continuous pole at $s = -1000\ \text{rad/s}$, sampled at $T_s = 1\ \text{ms}$, maps to $z = e^{-1} = 0.37$, which is inside the unit circle. Sampling keeps a stable pole stable, but the computation delay and the controller's own discrete poles can still push the loop outside the circle.
+
 A digital loop is stable when its discrete poles lie inside the unit circle, $|z| < 1$. The sampled-data stability limit is set by the sampling delay, as in [Digital power control](../level-5/digital-power-control.md).
 
 ## Large-signal stability
@@ -83,6 +85,8 @@ A bifurcation is a qualitative change in steady-state behavior as a parameter cr
 **Worked example 468.** At $r = 2.8$ the multiplier is $-0.8$, so the fixed point is stable. At $r = 3.2$ it is $-1.2$, outside the unit circle, and the orbit period-doubles. The bifurcation lies between those two values.
 
 ## Negative incremental impedance
+
+A constant-power load holds $P = VI$ constant. Differentiating gives $I\,dV + V\,dI = 0$, so the incremental conductance is $dI/dV = -I/V = -P/V^2$. The incremental impedance is $dV/dI = -V^2/P$, which is negative. When the input voltage drops, the load draws more current, which drops the input voltage further. That positive feedback is the root of constant-power-load instability.
 
 A constant-power load presents $Z_{in} = -V^2/P$ to its source.
 

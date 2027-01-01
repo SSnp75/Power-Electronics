@@ -106,6 +106,8 @@ A hybrid store gives a battery the steady energy and a supercapacitor the fast t
 
 ## Pulsed-power energy storage
 
+A pulsed-power bank stores $E = \tfrac{1}{2}CV^2$ and releases it in a short pulse, so the design starts from the energy per pulse. **Worked example 486.** For a $10\ \text{kJ}$ bank charged to $10\ \text{kV}$, $C = 2E/V^2 = 2\cdot10^4/10^8 = 200\ \mu\text{F}$. The peak current and the pulse width then set the capacitor type, and low-inductance film or ceramic parts are chosen for fast discharges.
+
 A pulsed-power store holds energy for short, high-power discharges. Its energy is $\tfrac{1}{2}CV^2$, covered in [Pulsed-power electronics](pulsed-power.md).
 
 ## Energy-storage converter coordination

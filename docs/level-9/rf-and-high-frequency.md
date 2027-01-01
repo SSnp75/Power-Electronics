@@ -74,6 +74,8 @@ Maximum efficiency of a resonant link depends on the coupling coefficient and th
 
 ## RF power conversion
 
+The power delivered by a sinusoid of peak amplitude $V_p$ into a resistive load $R$ is $P = V_p^2/(2R)$. The conversion efficiency is $\eta = P_{out}/P_{dc}$. **Worked example 488.** A $50\ \text{V}$ DC bus drawing $2\ \text{A}$ supplies $100\ \text{W}$. If $80\ \text{W}$ reaches a $50\ \Omega$ load, $\eta = 80\%$, and the output amplitude is $V_p = \sqrt{2RP} = \sqrt{2\cdot50\cdot80} = 89\ \text{V}$.
+
 RF power conversion uses resonant switching at MHz frequencies to deliver power to a load. The amplifier class sets the trade between efficiency and harmonic content.
 
 ## Class D amplifier

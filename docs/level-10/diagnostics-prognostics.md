@@ -30,6 +30,8 @@ A gate driver fault shows as a slower or missing turn-on edge, or an unexpected 
 
 ## Capacitor degradation detection
 
+ESR follows from the voltage step at a known current step, $ESR \approx \Delta V_{ESR}/\Delta I$. Capacitance follows from a controlled discharge at a known current, $C = I\,\Delta t/\Delta V$. **Worked example 487.** A $1\ \text{A}$ current drawn for $10\ \mu\text{s}$ drops the voltage by $0.5\ \text{V}$, so $C = 1\cdot10^{-5}/0.5 = 20\ \mu\text{F}$. Trend both values over the service life, because a slow drift in either one is the degradation signal.
+
 Track the ESR from the ripple voltage and current: $ESR \approx \Delta V_{ESR}/\Delta I$. A rising ESR shows the aging covered in [Passive components](../level-2/passive-components.md).
 
 ## Inductor saturation detection

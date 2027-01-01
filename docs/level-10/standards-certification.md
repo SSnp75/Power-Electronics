@@ -73,17 +73,25 @@ Aerospace power quality follows the aircraft power specifications and DO-160 env
 
 ## IEC electrical safety standards
 
+IEC electrical safety work covers shock and fire hazards, insulation coordination (creepage, clearance, and test voltages), and product-specific requirements. IEC 62368-1 classifies energy sources by their ability to cause injury, and it replaces older product standards for many equipment types. Which edition and national adoption apply depends on the product and the market.
+
 The IEC electrical safety series includes product standards such as IEC 62368-1 and the insulation coordination series IEC 60664. Which edition applies depends on the product, its voltage class, and the target market.
 
 ## UL product safety requirements
+
+UL product standards are the safety basis for listing in the North American market. Many of them are harmonized with the IEC series, but test setups and marking requirements can differ. A product needs the UL edition that its certifying laboratory applies, so confirm the standard and edition with that laboratory before testing.
 
 UL product standards, such as UL 62368-1, apply to products sold into North America. Many requirements align with the IEC series, but test details can differ, so confirm the edition the certification body uses.
 
 ## IEEE power conversion standards
 
+IEEE standards define both requirements and the test methods that prove them. For a grid-connected converter, IEEE 1547 sets the required responses to abnormal voltage and frequency, including trip times and ride-through behavior. IEEE 519 sets harmonic current and voltage limits at the point of connection. The compliance file records each measured value against its requirement, at the operating points the standard specifies.
+
 IEEE standards for converter-connected equipment include IEEE 1547 for interconnecting distributed energy resources and IEEE 519 for harmonic limits at the point of connection.
 
 ## CISPR emissions requirements
+
+CISPR publications fix the measurement method before they fix the limit. They specify the detector (quasi-peak or average), the resolution bandwidth (for example $9\ \text{kHz}$ for conducted emissions from $150\ \text{kHz}$ to $30\ \text{MHz}$), the line impedance network, and the antenna distance. The test setup also fixes the cable layout, the operating mode, and the load, because emissions change with each of them.
 
 CISPR publications define conducted and radiated emission limits and their test methods. CISPR 32 covers multimedia equipment. The limit class and the measurement setup depend on the product category.
 
