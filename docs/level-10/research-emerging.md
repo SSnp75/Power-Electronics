@@ -80,6 +80,14 @@ An energy-internet architecture connects distributed sources, storage, and loads
 
 Density goals drive the integration of devices, magnetics, and packaging. Each gain in frequency must be balanced against loss and thermal limits, as shown in [Power density](../level-8/advanced-technologies.md).
 
+## 3D power packaging
+
+Stacking dies shortens the vertical interconnect, and its inductance scales roughly with its length, $L \propto \ell$. Shorter interconnects reduce overshoot and loss, which is the main motivation for 3D integration.
+
+## Energy internet
+
+An energy internet connects many sources, stores, and loads through converters and communication. Each export must satisfy the limit of its feeder, $P_{export} \le P_{limit}$, and the coordinator allocates the accepted power among the participants.
+
 ## Practice problems
 
 **Problem 1.** A material has a bandgap of $4.8\ \text{eV}$ and a critical field $3$ times that of SiC. For the same voltage, how does the drift thickness compare with SiC, if the critical field scales linearly?

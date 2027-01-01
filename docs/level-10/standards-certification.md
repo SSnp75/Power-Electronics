@@ -71,6 +71,22 @@ A typical strategy:
 
 Aerospace power quality follows the aircraft power specifications and DO-160 environmental tests. Automotive functional safety follows ISO 26262, with its hazard analysis and integrity levels set by the vehicle function. Both require traceability from requirement to test to evidence.
 
+## IEC electrical safety standards
+
+The IEC electrical safety series includes product standards such as IEC 62368-1 and the insulation coordination series IEC 60664. Which edition applies depends on the product, its voltage class, and the target market.
+
+## UL product safety requirements
+
+UL product standards, such as UL 62368-1, apply to products sold into North America. Many requirements align with the IEC series, but test details can differ, so confirm the edition the certification body uses.
+
+## IEEE power conversion standards
+
+IEEE standards for converter-connected equipment include IEEE 1547 for interconnecting distributed energy resources and IEEE 519 for harmonic limits at the point of connection.
+
+## CISPR emissions requirements
+
+CISPR publications define conducted and radiated emission limits and their test methods. CISPR 32 covers multimedia equipment. The limit class and the measurement setup depend on the product category.
+
 ## Practice problems
 
 **Problem 1.** Name the family of standards that governs safety of IT and audio-video equipment, and the one for EV conductive charging.

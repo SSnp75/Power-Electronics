@@ -90,6 +90,18 @@ where $Q_c$ is the capacitor bank's reactive power. A resonance near a dominant 
 
 Grid codes set limits on harmonic current and voltage, on power factor, and on response to faults. Harmonic limits are commonly referenced to IEEE 519 in North America, and the applicable edition and the customer's agreement define the limit. Power-quality monitoring records the harmonic spectrum, flicker, and events, so compliance can be shown over time.
 
+## Harmonic power-flow analysis
+
+A harmonic current $I_h$ flowing through the grid impedance at that harmonic produces a harmonic voltage $V_h = Z_h I_h$. Power-flow analysis adds these harmonic voltages to the fundamental to find the voltage at each bus.
+
+**Worked example 471.** A $10\ \text{A}$ fifth-harmonic current through a $0.2\ \Omega$ grid impedance at that harmonic gives $V_5 = 2\ \text{V}$ at the point of connection.
+
+## Grid impedance modeling
+
+The grid is modeled as a series impedance $Z = R + j\omega L$ at the point of connection.
+
+**Worked example 472.** A grid inductance of $1\ \text{mH}$ at $50\ \text{Hz}$ has reactance $X = 2\pi\cdot50\cdot10^{-3} = 0.314\ \Omega$.
+
 ## Practice problems
 
 **Problem 1.** A $2\ \text{MW}$ converter is connected to a point with $S_{sc} = 30\ \text{MVA}$. Find the short-circuit ratio.

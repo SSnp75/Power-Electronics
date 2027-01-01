@@ -90,6 +90,16 @@ A modular architecture uses identical converter modules that can be added or rem
 
 **Worked example 394.** A system of $N = 4$ modules, each $25\ \text{kW}$, supplies $80\ \text{kW}$ with $N+1$ redundancy, so one module can fail and the remaining three supply $75\ \text{kW}$. That is below $80\ \text{kW}$, so the design needs a fifth module. With $N+1$ of five modules, the four survivors supply $100\ \text{kW}$.
 
+## Cascaded converter architecture
+
+In a cascade, one converter's output feeds the next. The overall efficiency is the product of the stage efficiencies, $\eta = \eta_1\eta_2\cdots\eta_n$, so each added stage must earn its loss.
+
+## Parallel converter operation
+
+Parallel converters share one load. Each must carry its share within its rating.
+
+**Worked example 476.** Three $50\ \text{A}$ converters sharing $120\ \text{A}$ each carry $40\ \text{A}$, which is $80\%$ of their rating. The remaining headroom is the margin against one unit failing.
+
 ## Practice problems
 
 **Problem 1.** Two converters rated $60\ \text{A}$ and $40\ \text{A}$ share $80\ \text{A}$ in proportion to their ratings. Find each share.

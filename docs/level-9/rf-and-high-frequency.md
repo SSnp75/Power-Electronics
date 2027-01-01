@@ -72,6 +72,24 @@ Inductive power transfer couples energy through a magnetic field between two res
 
 Maximum efficiency of a resonant link depends on the coupling coefficient and the quality factors of its two resonators, as derived in [Advanced technologies](../level-8/advanced-technologies.md). Raising the quality factor helps only if the coupling is strong enough to use it.
 
+## RF power conversion
+
+RF power conversion uses resonant switching at MHz frequencies to deliver power to a load. The amplifier class sets the trade between efficiency and harmonic content.
+
+## Class D amplifier
+
+A class D amplifier drives a resonant load with a square-wave voltage from switches that are either fully on or fully off.
+
+**Worked example 475.** A full-bridge class D amplifier on a $100\ \text{V}$ bus switches a $\pm100\ \text{V}$ square wave. Its fundamental amplitude is $4\cdot100/\pi = 127\ \text{V}$.
+
+## Class E amplifier
+
+A class E amplifier uses one switch, a shunt capacitance, and a tuned network so that the switch turns on at zero voltage. In the ideal design its efficiency is $100\%$, and real designs lose efficiency to component parasitics.
+
+## Class F amplifier
+
+A class F amplifier shapes the drain voltage with harmonic terminations. In the ideal case the even harmonics are shorted and the odd harmonics opened, so the voltage becomes nearly square with little overlap between voltage and current.
+
 ## Practice problems
 
 **Problem 1.** Match $75\ \Omega$ to $7.5\ \Omega$ with an L-network. Find $Q$.

@@ -90,6 +90,30 @@ $$
 
 Serviceability and technology trade studies also belong here. A converter that a technician can repair in the field may cost more to build but less over its life.
 
+## PDN impedance
+
+The power-distribution network must keep its impedance below the target $Z = \Delta V/\Delta I$ across the band of the load.
+
+**Worked example 484.** A $50\ \text{mV}$ limit for a $5\ \text{A}$ step needs $Z \le 10\ \text{m}\Omega$ over that band.
+
+## Transient load response
+
+A load step draws charge from the output capacitor until the converter responds, so the droop is approximately $\Delta V \approx \Delta I\,\Delta t/C$.
+
+**Worked example 485.** A $5\ \text{A}$ step with $1\ \mu\text{s}$ of response time and $100\ \mu\text{F}$ of capacitance droops by $5\cdot10^{-6}/10^{-4} = 0.05\ \text{V}$.
+
+## Verification matrix
+
+A verification matrix lists each requirement as a row and each verification method (test, analysis, inspection, demonstration) as a column. A cell is filled when it names the evidence for that requirement. Coverage is the share of filled cells among the requirements that need evidence.
+
+## Qualification evidence
+
+Qualification evidence is the record that shows a requirement is met: a test report, an analysis with its inputs, or an inspection record. An evidence item is accepted only if it traces to a specific requirement and configuration.
+
+## Advanced design verification
+
+Advanced verification combines worst-case circuit analysis, tolerance analysis, corner testing, and fault injection, as described above. Each method covers a different risk, so the plan names which risk each method closes.
+
 ## Practice problems
 
 **Problem 1.** A rail must hold $\pm30\ \text{mV}$ for an $8\ \text{A}$ step. Find the target impedance.

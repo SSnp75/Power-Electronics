@@ -76,6 +76,12 @@ $$
 
 A digital twin runs the model alongside the hardware, using measured inputs, and compares the predicted and measured outputs. The comparison flags a fault or a drifting parameter. The model must be correlated first, or its flags are noise.
 
+## PCB power-integrity simulation
+
+A power-integrity simulation extracts the impedance of the plane and decoupling network and compares it with the target $Z = \Delta V/\Delta I$.
+
+**Worked example 481.** A $50\ \text{mV}$ limit with a $5\ \text{A}$ transient needs $Z \le 10\ \text{m}\Omega$. The simulated impedance must stay below that value across the load's frequency band.
+
 ## Practice problems
 
 **Problem 1.** A switching simulation uses a $20\ \text{ns}$ step. How many steps for $10\ \text{ms}$?

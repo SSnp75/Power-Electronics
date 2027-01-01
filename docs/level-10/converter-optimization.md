@@ -83,6 +83,30 @@ Magnetic optimization chooses the core, turns, and wire to minimize loss at the 
 
 A script sweeps the design variables, evaluates each candidate with the models, filters by the constraints, and reports the Pareto front. Log each run with its inputs, so that a result can be traced back to its assumptions.
 
+## Thermal optimization
+
+The junction temperature rise is $\Delta T = P\,R_{\theta}$, so the thermal resistance needed for a limit is $R_{\theta} \le \Delta T_{max}/P$.
+
+**Worked example 477.** A device dissipating $8\ \text{W}$ with $40\ \text{K}$ of allowed rise needs $R_{\theta} \le 40/8 = 5\ \text{K/W}$.
+
+## EMI-aware optimization
+
+Slowing an edge reduces the common-mode current $C_{par}\,dv/dt$ and adds switching loss, so the optimum is found with both in the objective.
+
+**Worked example 478.** Slowing an edge from $5\ \text{ns}$ to $10\ \text{ns}$ on a $400\ \text{V}$ bus halves $dv/dt$ from $80$ to $40\ \text{V/ns}$. With $C_{par} = 10\ \text{pF}$, the common-mode current falls from $0.8\ \text{A}$ to $0.4\ \text{A}$.
+
+## Magnetic component optimization
+
+The flux swing in a winding falls with core area: $\Delta B \propto 1/(NA)$.
+
+**Worked example 479.** Doubling the core area at the same turns halves $\Delta B$, which lets the design meet its loss target at a lower flux density.
+
+## Cost modeling
+
+Unit cost is the sum of its parts.
+
+**Worked example 480.** A unit with $\$12.50$ of parts, $\$3.20$ of assembly, and $\$1.10$ of test costs $\$16.80$ before overhead. The model adds overhead and volume effects on top of this sum.
+
 ## Practice problems
 
 **Problem 1.** Design C has $96\%$ efficiency at cost $12$. Design D has $94\%$ efficiency at cost $9$. Is C dominated by D?

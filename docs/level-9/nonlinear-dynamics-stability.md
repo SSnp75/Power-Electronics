@@ -76,6 +76,24 @@ Middlebrook's criterion, covered in [Converter modeling and stability](../level-
 
 In a chain of converters, each interface must pass the impedance test. A converter stable alone can destabilize a chain when it sits on a bus shared with another converter. Build a model of the whole bus, not one converter at a time.
 
+## Bifurcation theory
+
+A bifurcation is a qualitative change in steady-state behavior as a parameter crosses a critical value. For the map $x_{n+1} = r\,x_n(1-x_n)$, the fixed point $x^* = 1 - 1/r$ has multiplier $2 - r$. The multiplier reaches $-1$ at $r = 3$, where the fixed point gives way to a period-two orbit.
+
+**Worked example 468.** At $r = 2.8$ the multiplier is $-0.8$, so the fixed point is stable. At $r = 3.2$ it is $-1.2$, outside the unit circle, and the orbit period-doubles. The bifurcation lies between those two values.
+
+## Negative incremental impedance
+
+A constant-power load presents $Z_{in} = -V^2/P$ to its source.
+
+**Worked example 469.** A $48\ \text{V}$ input feeding a $100\ \text{W}$ constant-power load presents $-48^2/100 = -23\ \Omega$.
+
+## Cascaded converter stability
+
+In a chain of converters, every interface must satisfy the impedance criterion.
+
+**Worked example 470.** An interface with $|Z_o| = 0.5\ \Omega$ and $|Z_{in}| = 4\ \Omega$ has a ratio of $8$, so it passes. The other interfaces in the chain need the same check.
+
 ## Practice problems
 
 **Problem 1.** A Floquet multiplier is $-0.97$. Is the period-one orbit stable? What bifurcation is approaching?

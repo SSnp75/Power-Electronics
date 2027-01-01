@@ -95,6 +95,12 @@ Qualify a module with:
 
 Each test has a pass criterion, such as a limit on the on-resistance change, defined in the qualification plan.
 
+## Silver-sintering technology
+
+Silver sintering joins a die to its substrate with a porous silver layer. Its conductivity is far higher than solder's, and it resists fatigue better.
+
+**Worked example 474.** A $20\ \mu\text{m}$ sintered layer over $1\ \text{cm}^2$ with $k = 200\ \text{W/(m·K)}$ has $R = 20\times10^{-6}/(200\cdot10^{-4}) = 0.001\ \text{K/W}$, the value used in the sintered-attachment example above.
+
 ## Practice problems
 
 **Problem 1.** A $250\ \mu\text{m}$ diameter aluminum bond wire of $4\ \text{mm}$ length. Find its resistance.

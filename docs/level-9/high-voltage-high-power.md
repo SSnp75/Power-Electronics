@@ -84,6 +84,12 @@ A fault in a high-energy system releases the energy stored in its inductors and 
 
 **Worked example 406.** A $100\ \text{mH}$ inductor carrying $10\ \text{kA}$ stores $\tfrac{1}{2}\cdot0.1\cdot10^8 = 5\times10^{7}\ \text{J}$, or $50\ \text{MJ}$. That energy must go somewhere when the breaker opens, which is why surge arresters are sized to absorb it.
 
+## Medium-voltage converter design
+
+Medium-voltage converters serve distribution voltages from a few kilovolts up to tens of kilovolts. Insulation and semiconductor selection use the peak voltage, not the RMS value.
+
+**Worked example 473.** A $6.6\ \text{kV}$ line-to-line grid has a peak of $6.6\sqrt{2} = 9.3\ \text{kV}$. A design for that grid must withstand at least $9.3\ \text{kV}$ of peak, with margin for transients.
+
 ## Practice problems
 
 **Problem 1.** A $5\ \text{kV}$ potential is applied across a $2\ \text{mm}$ gap. Find the average field.

@@ -116,6 +116,34 @@ Three common artifacts:
 - **Probe loading:** the probe changes the circuit it measures, as in worked example 407.
 - **Sampling and bandwidth:** a scope with a low bandwidth or slow sampling rate distorts fast edges.
 
+## Differential and isolated voltage measurement
+
+A differential probe reads the difference between two nodes. Its common-mode rejection ratio (CMRR) sets how much of the shared voltage leaks into the reading.
+
+**Worked example 464.** A probe with a CMRR of $60\ \text{dB}$ (a ratio of $1000$) on a floating node with a $400\ \text{V}$ common-mode voltage shows an error of $400/1000 = 0.4\ \text{V}$. An isolated probe removes the common-mode path altogether.
+
+## High-bandwidth current probes
+
+A current probe's bandwidth sets the fastest edge it can resolve. The rule of thumb is $f_{BW} \approx 0.35/t_{rise}$.
+
+**Worked example 465.** A current probe must resolve a $5\ \text{ns}$ rise, so it needs about $0.35/5\ \text{ns} = 70\ \text{MHz}$ of bandwidth.
+
+## Rogowski coils
+
+A Rogowski coil outputs $v = M\,di/dt$, so the current is recovered by integration: $i(t) = \frac{1}{M}\int v\,dt$. Its open core makes it suitable for high currents, and its output needs an integrator with a stable reference.
+
+## Precision shunt measurement
+
+A shunt measures current as $V = IR$. Its accuracy depends on its tolerance, tempco, and inductance.
+
+**Worked example 466.** A $2\ \text{m}\Omega$ shunt at $50\ \text{A}$ reads $100\ \text{mV}$. A $0.05\%$ tolerance on the resistance adds $0.05\%\cdot100\ \text{mV} = 0.05\ \text{mV}$ of reading error, before the temperature effect.
+
+## Double-pulse testing
+
+Double-pulse testing applies two pulses. The first charges the inductor to the test current, and the second is the measured switching event.
+
+**Worked example 467.** With $L = 100\ \mu\text{H}$ and $V = 400\ \text{V}$, the first pulse must last $t = LI/V = 100\times10^{-6}\cdot10/400 = 2.5\ \mu\text{s}$ to reach $10\ \text{A}$.
+
 ## Practice problems
 
 **Problem 1.** A probe of $12\ \text{pF}$ measures a node with $2\ \text{k}\Omega$ source resistance. Find the $3\ \text{dB}$ frequency.

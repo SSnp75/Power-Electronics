@@ -87,6 +87,22 @@ Traceability links each unit to its serial number, its component lots, its proce
 
 A failure analysis finds the root cause of a production defect, and a corrective action removes it from the process. Close the loop by checking that the defect rate falls after the change.
 
+## In-circuit testing
+
+In-circuit testing (ICT) measures components while they are on the board.
+
+**Worked example 482.** A $10\ \text{k}\Omega\ \pm1\%$ resistor passes between $9.9$ and $10.1\ \text{k}\Omega$. A reading of $10.3\ \text{k}\Omega$ fails and points to a wrong part or an open joint.
+
+## Power-stage calibration
+
+A power stage is trimmed so that its output meets its target.
+
+**Worked example 483.** A $3.30\ \text{V}$ rail measured at $3.27\ \text{V}$ is $0.9\%$ low. The trim adds $+0.03\ \text{V}$, and a second measurement confirms the result.
+
+## Current-sensor calibration
+
+Apply the two-point method from the calibration section above, and store the resulting gain and offset in non-volatile memory so the values survive a reset.
+
 ## Practice problems
 
 **Problem 1.** Four steps with yields of $98\%$, $99\%$, $99\%$, and $96\%$. Find the RTY.
