@@ -96,6 +96,8 @@ An efficiency map plots $\eta$ against load and input voltage. Build it from mea
 
 ## Power-density optimization
 
+**Worked example 118.** Two designs deliver $500\ \text{W}$. Design A occupies $100\ \text{cm}^3$ (density $5\ \text{W/cm}^3$) and design B occupies $80\ \text{cm}^3$ (density $6.25\ \text{W/cm}^3$). B is $25\%$ denser. If B's losses rise by $2\ \text{W}$, its efficiency falls by $2/500 = 0.4$ percentage points, so the density gain must be weighed against that efficiency cost.
+
 Power density is output power per volume, in W/cm³ or W/in³. It rises with frequency, with lower-loss magnetics, and with better thermal paths. Each gain must be checked against efficiency, because higher density usually raises loss and temperature.
 
 ## Thermal modeling of magnetics

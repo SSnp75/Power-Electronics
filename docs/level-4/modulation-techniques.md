@@ -46,6 +46,8 @@ Hysteresis control responds quickly and needs no carrier, but its variable frequ
 
 ## Pulse-frequency modulation
 
+**Worked example 119.** Each pulse delivers a fixed energy of $10\ \mu\text{J}$. At $1\ \text{W}$ output the converter fires $P/E = 1/(10\times10^{-6}) = 100{,}000$ pulses per second. At $0.1\ \text{W}$ it fires $10{,}000$ pulses per second, so switching losses fall with the load.
+
 Pulse-frequency modulation (PFM) fixes the on time and varies the off time, or varies the frequency at a fixed duty cycle. It reduces switching loss at light load, where the converter skips cycles. Its output ripple grows at light load, and its EMI spectrum moves with the load.
 
 ## Constant-on-time and constant-off-time control
@@ -64,6 +66,8 @@ Constant-off-time control works the same way with the off time fixed.
 
 ## Variable-frequency switching
 
+**Worked example 120.** In a resonant converter, moving the frequency changes the operating point on the gain curve. In one design the gain falls from $1.00$ at $160\ \text{kHz}$ to $0.90$ at $170\ \text{kHz}$. A $6\%$ frequency increase therefore cuts the output by $10\%$ on that curve. The controller reads the output and adjusts the frequency to hold the target.
+
 Variable-frequency control changes the switching frequency to regulate the output. Resonant converters such as the LLC use this method (see [Level 3](../level-3/isolated-dc-dc.md)). Regulation comes from moving the operating point along the resonant gain curve.
 
 ## Spread-spectrum modulation
@@ -73,6 +77,8 @@ Variable-frequency control changes the switching frequency to regulate the outpu
 Spread-spectrum modulation varies the switching frequency slightly over time, usually by a few percent around a center value. It spreads the EMI energy across a wider band, so the peak in any narrow measurement band falls. It does not reduce the total emitted energy. The measured peak falls only when the spread is wide compared with the receiver's resolution bandwidth. Check the EMC standard before you rely on spread spectrum to pass a limit.
 
 ## Phase-shift modulation
+
+**Worked example 121.** For a dual active bridge, power scales with $\varphi(\pi - \varphi)$. At $\varphi = 30^\circ$ the factor is $(\pi/6)(5\pi/6) = 1.37$, and at $\varphi = 90^\circ$ it is $(\pi/2)^2 = 2.47$. The $30^\circ$ setting delivers $56\%$ of the full-shift power, so the phase command sets the power directly.
 
 Phase-shift modulation controls the phase between two legs or two bridges. It is the control variable in the phase-shifted full bridge and the dual active bridge, covered in [Level 3](../level-3/isolated-dc-dc.md).
 
@@ -94,9 +100,13 @@ SHE lowers the harmonic content at a low switching frequency, which cuts switchi
 
 ## Quasi-resonant switching
 
+**Worked example 122.** The drain voltage of a quasi-resonant flyback rings with the effective inductance and the switch capacitance. Its first valley occurs at half the resonant period, $T/2 = \pi\sqrt{LC}$. With $L = 200\ \mu\text{H}$ and $C = 100\ \text{pF}$, $\sqrt{LC} = 1.41\times10^{-7}\ \text{s}$, so the first valley is at $\pi\cdot1.41\times10^{-7} = 0.44\ \mu\text{s}$ after the switch turns off.
+
 Quasi-resonant switching turns a switch on at the valley of the resonant voltage across it, where the voltage is at or near its minimum. Turning on at the valley cuts the capacitive turn-on loss, as derived in [Three-phase power and losses](../level-1/three-phase-and-losses.md). The switching frequency varies with the line and load, because the valley occurs at a point set by the resonance.
 
 ## Transition-mode switching
+
+**Worked example 123.** A boost in transition mode reaches zero inductor current at the end of each cycle. The next turn-on then occurs at zero current, so the diode has no stored charge to recover. The on-time and off-time follow the boundary-mode relations in [Advanced non-isolated converters](../level-3/advanced-non-isolated.md), with $t_{on} = 4\ \mu\text{s}$ and $t_{off} = 2.86\ \mu\text{s}$ for the example values given there.
 
 Transition-mode (or boundary-mode) switching operates at the boundary between continuous and discontinuous conduction. The switch turns on when the inductor current reaches zero, so the diode reverse-recovery loss disappears. The frequency varies with the operating point, which is the same trade-off described for boundary conduction mode in [Advanced non-isolated converters](../level-3/advanced-non-isolated.md).
 

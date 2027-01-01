@@ -60,6 +60,8 @@ The switch peak is $V_{in} + V_c$. At $V_{in} = 400\ \text{V}$ that is $600\ \te
 
 ## Active clamp
 
+**Worked example 124.** An active clamp must absorb the leakage energy each cycle, $E = \tfrac{1}{2}L_{lk}I^2 = \tfrac{1}{2}\cdot10^{-6}\cdot25 = 12.5\ \mu\text{J}$. Its clamp capacitor holds $120\ \text{V}$, so the charge it receives per cycle is $\Delta Q = E/V = 0.10\ \mu\text{C}$. With $C_{clamp} = 1\ \mu\text{F}$, the voltage ripple is $\Delta V = \Delta Q/C = 0.10\ \text{V}$.
+
 An active clamp replaces the passive clamp's resistor with a second switch and a clamp capacitor. The clamp switch resets the transformer and returns the leakage energy to the input or output instead of dissipating it. Its key benefit is efficiency. It also lets the main switch turn on with zero voltage, which cuts switching loss, covered in [Level 3](../level-3/isolated-dc-dc.md).
 
 The cost is a second switch, its driver, and a timing relationship that must be managed carefully.
@@ -72,9 +74,13 @@ A resonant snubber uses a small inductor with the switch capacitance to shape th
 
 ## Energy-recovery snubber
 
+**Worked example 125.** A $10\ \text{nF}$ snubber capacitor charged to $300\ \text{V}$ stores $\tfrac{1}{2}\cdot10^{-8}\cdot300^2 = 0.45\ \text{mJ}$ per event. If a resistor dissipated that energy at $100\ \text{kHz}$, it would dissipate $45\ \text{W}$. A recovery circuit returns most of that energy to the supply instead.
+
 An energy-recovery snubber returns the stored snubber energy to the supply or load rather than to a resistor. It keeps the benefit of a snubber while cutting its loss. Its complexity and cost are higher than an RC snubber, and it suits medium and high power.
 
 ## TVS clamps
+
+**Worked example 126.** A $400\ \text{V}$ nominal bus with $10\%$ high-line tolerance reaches $440\ \text{V}$. The TVS standoff voltage must exceed that, so it does not conduct in normal operation. Its clamping voltage sits above the standoff, and the surge energy rating must cover the largest expected transient.
 
 A transient voltage suppressor (TVS) diode clamps a surge at a set voltage. It is a protection device for large, rare transients, such as lightning or load dumps, not for the repetitive switching overshoot. Its power rating must cover the surge energy, and it is sized for the rare event, not the steady state.
 
