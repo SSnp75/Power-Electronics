@@ -10,11 +10,15 @@ In a uniform field, $E = V/d$, where $d$ is the gap. At sharp edges and corners,
 
 ## High-voltage insulation and partial discharge
 
+**Worked example 226.** A partial-discharge test at $10\ \text{kV}$ measures an apparent charge of $50\ \text{pC}$. If the applicable limit is $100\ \text{pC}$, the insulation passes with a factor of two in charge. The limit is set by the insulation standard for the equipment, not by this example.
+
 Partial discharge (PD) is a localized electrical discharge in an insulation gap, such as a void in a solid or a gas bubble. PD erodes the insulation over time. PD inception happens when the local field exceeds the gas breakdown value, so the design must keep the field below that value at the working voltage, with margin.
 
 PD is measured as an apparent charge in picocoulombs. Measurement systems use a coupling capacitor and a detector. Acceptance limits come from the insulation standard for the equipment.
 
 ## Corona effects
+
+**Worked example 227.** For a coaxial geometry with inner radius $r = 1\ \text{mm}$ and outer radius $R = 10\ \text{mm}$, the peak field at the inner conductor is $E_{max} = V/(r\ln(R/r))$. At $V = 20\ \text{kV}$, $E_{max} = 20\,000/(0.001\cdot2.303) = 8.7\ \text{MV/m}$. Increasing $r$ lowers this peak, which is why corona is controlled by conductor radius.
 
 Corona is a discharge at a high-field point in air that ionizes the gas without a full breakdown. It causes audible noise, radio interference, and ozone, and it erodes conductors and insulators over time. Design against it with larger radii at conductors and fittings.
 
@@ -30,9 +34,13 @@ Devices in series share the voltage only if their off-state voltage and dynamic 
 
 ## Dynamic voltage balancing
 
+**Worked example 228.** Two series devices turn on $20\ \text{ns}$ apart, with the voltage across the string falling at $10\ \text{V/ns}$. The first device to switch sees $20\cdot10 = 200\ \text{V}$ of voltage that the second has not yet shared. A turn-on delay matched to within a few nanoseconds keeps this unshared voltage small.
+
 Dynamic balance makes the devices switch at the same instant. Timing mismatch between gate drives puts the first device to switch at a higher voltage. A common fix is a turn-on delay that the devices share, and an RC or RCD snubber across each device.
 
 ## High-power semiconductor modules
+
+**Worked example 229.** A $3.3\ \text{kV}$ module carrying $500\ \text{A}$ with a $1.8\ \text{V}$ on-state drop dissipates $500\cdot1.8 = 900\ \text{W}$ of conduction loss per device. That heat must leave through the base plate at the module's thermal resistance, which sets the current limit.
 
 A high-power module carries hundreds of amperes in a single package, with a base plate and insulated substrate. Its datasheet gives maximum current, voltage, junction temperature, and thermal resistance. The module's power is limited by its thermal path, covered in [Packaging and power modules](packaging-and-power-modules.md).
 
@@ -44,6 +52,8 @@ A voltage-source HVDC converter controls active and reactive power at a DC link.
 
 ## HVDC converter fundamentals
 
+**Worked example 230.** An HVDC pole at $500\ \text{kV}$ carrying $2\ \text{kA}$ transfers $P = V_{dc} I_{dc} = 500\,000\cdot2\,000 = 1\ \text{GW}$. The current rating and the insulation level both scale with this power, which is why HVDC converters are built from many series modules.
+
 HVDC links use line-commutated converters (thyristors) or voltage-source converters (IGBT or IGCT stacks). Line-commutated converters need a strong AC grid to commutate, and voltage-source converters do not. The choice follows the grid strength and the power-flow needs.
 
 ## High-power busbar engineering
@@ -53,6 +63,8 @@ A busbar carries current with a current density $J = I/A$. Keep $J$ low enough t
 **Worked example 20.** A busbar of $50\ \text{mm} \times 5\ \text{mm}$ carries $1000\ \text{A}$. Its area is $250\ \text{mm}^2$, so $J = 1000/250 = 4\ \text{A/mm}^2$. Check the temperature rise at this density against the busbar's rating and the cooling available.
 
 ## Medium-voltage solid-state transformers
+
+**Worked example 231.** A $10\ \text{kV}$ input divided across $5$ cells in each arm gives $2\ \text{kV}$ per cell if the sharing is even. Each cell must be rated above that share, with margin for imbalance, so the cell count follows from the input voltage and the device rating.
 
 A medium-voltage SST steps the voltage between distribution levels through a high-frequency isolation stage. Its design requires series-connected devices or a modular stack, as described above, and it needs protection at medium voltage, which is stricter than at low voltage.
 

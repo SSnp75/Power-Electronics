@@ -32,6 +32,8 @@ A Marx generator charges $N$ capacitors in parallel and discharges them in serie
 
 ## High-voltage pulse switching
 
+**Worked example 240.** A $10\ \text{kV}$ pulse with $2\ \text{kV}$ devices derated to $80\%$ gives $1.6\ \text{kV}$ each. The stack needs $10/1.6 = 6.25$ devices, so $7$ are required. The extra device is the margin against imbalance.
+
 Pulse switches must hold the full voltage off and then conduct a large current on demand. Options include spark gaps, thyratrons, and solid-state stacks (such as series-connected SiC devices, as covered in [High-voltage and high-power converter engineering](high-voltage-high-power.md)). Each has a trade-off in jitter, lifetime, and repetition rate.
 
 ## Pulsed capacitor discharge
@@ -45,6 +47,8 @@ A pulsed current of tens of kiloamperes can be measured with a Rogowski coil or 
 **Worked example 33.** A pulse with a $10\ \text{ns}$ rise time needs a bandwidth of about $0.35/10\ \text{ns} = 35\ \text{MHz}$.
 
 ## Pulsed semiconductor switches
+
+**Worked example 241.** A stack of $7$ devices blocks $10\ \text{kV}$, so each device holds $10/7 = 1.43\ \text{kV}$ if the sharing is even. Dynamic balancing, as in the high-voltage section, keeps each device within its share during the pulse edges.
 
 Solid-state pulsed switches use stacks of devices with balanced voltage and current, and they are limited by the device's dynamic ratings. Their advantage is long life and high repetition rate.
 
@@ -60,13 +64,19 @@ $$
 
 ## Pulsed-power thermal management
 
+**Worked example 242.** A switch that dissipates $10\ \text{J}$ per pulse at $10\ \text{Hz}$ has an average loss of $100\ \text{W}$. With a thermal resistance of $0.5\ \text{K/W}$ to the coolant, the average rise is $50\ \text{K}$, even though each pulse is short.
+
 Between pulses, the heat from the switch and the load must leave the system. Check the duty cycle and the thermal time constant. A switch that is safe for a single pulse may overheat at a high repetition rate.
 
 ## Pulse waveform characterization
 
+**Worked example 243.** A pulse with a $10\ \text{ns}$ rise and a $100\ \text{ns}$ flat top has its rise equal to $10\%$ of its width. Measurement and load tests must resolve the rise, because a load that sees only the flat top misses the fast edge that excites its reactances.
+
 Characterize the pulse by its peak, its rise and fall times, its flat-top width, and its ringing. Each matters for the load: a fast rise time excites the load's parasitic reactances, and a ringing tail adds stress.
 
 ## Industrial pulsed-power applications
+
+**Worked example 244.** A plasma process uses $5\ \text{kW}$ delivered as pulses at $50\ \text{kHz}$. The energy per pulse is $5000/50\,000 = 0.1\ \text{J}$. The process engineer sets the energy per pulse and the repetition rate to hit the process dose, and the supply must deliver both.
 
 Industrial uses include pulsed plasma processing, water treatment, and surface treatment. Their requirements depend on the process, and each one needs its own load model.
 
