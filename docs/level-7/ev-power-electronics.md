@@ -14,6 +14,8 @@ The traction inverter converts the battery's DC voltage into three-phase AC for 
 
 ## Battery C-rate
 
+**Worked example 555.** A $120\ \text{kW}$ discharge from a $60\ \text{kWh}$ pack is $120/60 = 2\ \text{C}$. A sustained 2 C discharge heats the cells, so the system checks the rate against the cell rating and the thermal limit before it allows the power.
+
 The C-rate expresses power relative to battery energy. A battery with $E = 60\ \text{kWh}$ discharged at 100 kW runs at
 
 $$
@@ -23,6 +25,8 @@ $$
 Higher C-rates heat the cells and reduce their usable life. The inverter and battery management system must limit current to the cells' rating.
 
 ## Range and energy use
+
+**Worked example 554.** A $60\ \text{kWh}$ pack with a $10\%$ reserve has $54\ \text{kWh}$ usable. At $0.18\ \text{kWh/km}$ the range is $54/0.18 = 300\ \text{km}$, before temperature and auxiliary loads reduce it.
 
 A rough range estimate divides battery energy by consumption per kilometer:
 

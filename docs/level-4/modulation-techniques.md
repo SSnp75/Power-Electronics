@@ -84,6 +84,8 @@ Phase-shift modulation controls the phase between two legs or two bridges. It is
 
 ## Interleaving
 
+**Worked example 547.** Two interleaved phases at $300\ \text{kHz}$ produce output ripple at $2\cdot300 = 600\ \text{kHz}$. With $8\ \text{A}$ total, each phase carries $4\ \text{A}$. The output capacitor sees a smaller ripple at a higher frequency, so it can be smaller than for a single phase.
+
 Interleaving runs $N$ converter phases at equal phase offsets of $360^\circ/N$. The ripple at the output falls, and the ripple frequency rises to $N f_{sw}$. For a two-phase interleaved buck at 50% duty, the output ripple cancels completely. Each phase carries half of the output current.
 
 ## Zero-voltage and zero-current switching

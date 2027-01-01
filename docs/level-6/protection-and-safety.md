@@ -108,6 +108,8 @@ A series diode blocks reverse input, but it costs a forward drop in normal opera
 
 ## Ground-fault detection
 
+**Worked example 553.** A residual-current device rated for $30\ \text{mA}$ trips on a $30\ \text{mA}$ imbalance and does not trip on $20\ \text{mA}$. The threshold and the trip time come from the protection standard for the installation, and the device is tested against both after installation.
+
 A ground-fault detector senses the imbalance between the outgoing and returning current. In many installations, a residual-current device trips at $30\ \text{mA}$ for personal protection. The exact threshold and its response time come from the applicable installation or product standard.
 
 ## Isolation monitoring

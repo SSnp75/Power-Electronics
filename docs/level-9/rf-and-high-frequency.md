@@ -28,6 +28,8 @@ $$
 
 ## RF power measurement
 
+**Worked example 556.** A reading of $30\ \text{dBm}$ corresponds to $1\ \text{W}$, and a $3\ \text{dB}$ increase doubles the power to $2\ \text{W}$. Logarithmic readings make gains and losses in decibels simply add, so a chain of components is checked by summing its dB values.
+
 RF power is often given in dBm, which is the power relative to $1\ \text{mW}$:
 
 $$
@@ -51,6 +53,8 @@ At MHz frequencies, magnetic cores must have low loss at high frequency. Use fer
 At tens of MHz, the converter's inductor and capacitor become small, but the switching loss and the layout parasitics dominate. Wide-bandgap devices and integrated magnetics make these converters practical. The loop inductance must be a fraction of a nanohenry.
 
 ## MHz switching converters
+
+**Worked example 557.** Inductance for a given ripple scales as $1/f$. At $5\ \text{MHz} = 10\times500\ \text{kHz}$, a $1\ \mu\text{H}$ inductor becomes $0.1\ \mu\text{H}$. The loop inductance of the layout must shrink in the same proportion, or the overshoot at the higher edge rate rises.
 
 At MHz switching, the inductor size scales as $1/f$. Moving from $500\ \text{kHz}$ to $1\ \text{MHz}$ halves the required inductance, which is the reason for the trend in [Advanced technologies](../level-8/advanced-technologies.md).
 

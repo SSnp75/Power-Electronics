@@ -35,6 +35,8 @@ Differential-mode noise flows in the supply loop. Common-mode noise flows throug
 
 ## Filter corner and attenuation
 
+**Worked example 552.** A second-order filter with a $50\ \text{kHz}$ corner falls at $40\ \text{dB/decade}$. At $500\ \text{kHz}$, one decade above the corner, the attenuation is about $40\ \text{dB}$. The slope applies only above the corner, so the corner must sit below the lowest frequency that must be attenuated.
+
 A second-order LC low-pass falls at $-40$ dB per decade above its corner:
 
 $$

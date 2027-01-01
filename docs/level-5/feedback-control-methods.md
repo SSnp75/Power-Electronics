@@ -70,6 +70,8 @@ These are the standard analog compensator forms for a voltage-mode loop.
 
 ## Load-transient optimization
 
+**Worked example 551.** The response time of a loop scales roughly as $1/(2\pi f_c)$. A crossover of $10\ \text{kHz}$ gives about $16\ \mu\text{s}$, and $20\ \text{kHz}$ gives about $8\ \mu\text{s}$. With the same step and capacitance, the droop is halved by doubling the crossover.
+
 Load transients come from the output capacitor's response and the loop's response time. The droop is approximately $\Delta V \approx \Delta I\,\Delta t / C$, as in [Advanced non-isolated converters](../level-3/advanced-non-isolated.md). Three levers reduce it:
 
 1. Raise the crossover, which shortens $\Delta t$.

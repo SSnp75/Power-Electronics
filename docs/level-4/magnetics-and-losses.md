@@ -20,6 +20,8 @@ For a symmetric excitation that swings between $+B_{pk}$ and $-B_{pk}$, the peak
 
 ## Inductance and air gap
 
+**Worked example 548.** With $N = 100$, the core reluctance is $3.98\times10^5$ A·turn/Wb, and a $0.5\ \text{mm}$ gap adds $3.98\times10^6$. Inductance falls from $25\ \text{mH}$ to $100^2/(4.38\times10^6) = 2.3\ \text{mH}$, about a tenth of its ungapped value, while the core stores more energy before it saturates.
+
 For a gapped core, the inductance is
 
 $$

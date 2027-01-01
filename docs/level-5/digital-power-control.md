@@ -35,6 +35,8 @@ A timer counts a clock $f_{clk}$ each switching period. The number of counts per
 
 ## Sampling delay and computation delay
 
+**Worked example 550.** A loop with $0.6\ \mu\text{s}$ of computation, $0.2\ \mu\text{s}$ of sampling, and a $1\ \mu\text{s}$ PWM update has a total delay of $1.8\ \mu\text{s}$. At $f_c = 40\ \text{kHz}$ the lag is $360\cdot40\times10^{3}\cdot1.8\times10^{-6} = 26^\circ$, which comes straight out of the phase margin.
+
 The loop delay sets the phase lag at crossover, as derived in [Small-signal models and compensation](small-signal-and-compensation.md):
 
 $$

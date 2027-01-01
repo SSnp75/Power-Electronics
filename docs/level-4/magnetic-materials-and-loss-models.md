@@ -86,6 +86,8 @@ $$
 
 ## Light-load efficiency, peak efficiency, and weighted efficiency
 
+**Worked example 549.** Half the time at $10\ \text{W}$ with $\eta = 85\%$ and half at $100\ \text{W}$ with $\eta = 94\%$ gives a weighted efficiency of $1/(0.5/0.85 + 0.5/0.94) = 89.3\%$. That is below the full-load figure, and the gap is the light-load penalty the weighting exposes.
+
 - **Peak efficiency** is the maximum of $\eta(P_{out})$, usually near $50\%$ to $80\%$ load.
 - **Light-load efficiency** is $\eta$ at $5\%$ to $20\%$ load, where fixed losses dominate.
 - **Weighted efficiency** averages $\eta$ over the load profile, as defined in [Architecture trade-offs](../level-8/architecture-tradeoffs.md).
