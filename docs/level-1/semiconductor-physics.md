@@ -69,6 +69,8 @@ A conducting device has a resistance set by its doping, thickness, and mobility.
 
 ## Switching transitions and charge storage
 
+**Worked example 539.** A current of $0.5\ \text{A}$ flowing for $60\ \text{ns}$ moves $Q = It = 30\ \text{nC}$ of charge. Charge storage sets how long a transition takes, because the device must move this charge before its state changes, and the energy scale of the transition is $QV$.
+
 Switching a bipolar device (a PN diode, or an IGBT's minority-carrier region) requires removing stored minority charge $Q_{rr}$ or the tail charge. Unipolar devices such as Schottky diodes and MOSFETs have little stored charge, which is why they switch faster. Charge storage is the physical origin of the reverse-recovery loss in [Level 1](three-phase-and-losses.md).
 
 ## Reverse recovery
@@ -78,6 +80,8 @@ Switching a bipolar device (a PN diode, or an IGBT's minority-carrier region) re
 When a PN diode switches from forward to reverse, its stored charge must be swept out before it can block. The reverse current peaks and then collapses, and that collapse causes the voltage overshoot and loss described in [Three-phase power and losses](three-phase-and-losses.md).
 
 ## Thermal effects
+
+**Worked example 540.** A common rule of thumb doubles the leakage current about every $10\ \text{°C}$. Leakage of $1\ \mu\text{A}$ at $25\ \text{°C}$ becomes $2^{(125-25)/10} = 2^{10} = 1024\ \mu\text{A}$, about $1\ \text{mA}$, at $125\ \text{°C}$. The rule is approximate, so use the datasheet curve for the real device.
 
 Heat changes several parameters.
 

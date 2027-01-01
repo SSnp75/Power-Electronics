@@ -78,6 +78,8 @@ A digital twin runs the model alongside the hardware, using measured inputs, and
 
 ## PCB power-integrity simulation
 
+**Worked example 546.** A simulated network impedance of $8\ \text{m}\Omega$ at $50\ \text{MHz}$ against a $10\ \text{m}\Omega$ target has a margin of $1 - 8/10 = 20\%$. The margin must hold across the whole band the load excites, not only at the frequency that was simulated.
+
 A power-integrity simulation extracts the impedance of the plane and decoupling network and compares it with the target $Z = \Delta V/\Delta I$.
 
 **Worked example 481.** A $50\ \text{mV}$ limit with a $5\ \text{A}$ transient needs $Z \le 10\ \text{m}\Omega$. The simulated impedance must stay below that value across the load's frequency band.

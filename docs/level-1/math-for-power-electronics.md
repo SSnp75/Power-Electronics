@@ -113,6 +113,8 @@ Nodal analysis, state-space models, and the least-squares fit of a measured tran
 
 ## Complex numbers
 
+**Worked example 538.** Euler's form gives $e^{j\pi/2} = j$, so multiplying by $j$ rotates a phasor by $90^\circ$. For $(3 + j4)(1 - j) = 3 - 3j + 4j + 4 = 7 + j$, the magnitudes multiply: $|7 + j| = \sqrt{50} = 5\sqrt{2}$, and $|3 + j4| = 5$ times $|1 - j| = \sqrt{2}$ gives the same value.
+
 A phasor is a complex number. For $z = a + jb$, the magnitude is $|z| = \sqrt{a^2 + b^2}$, and the angle is $\arctan(b/a)$. Euler's form $e^{j\theta} = \cos\theta + j\sin\theta$ turns multiplication into rotation.
 
 **Worked example 22.** For $z = 3 + j4$: $|z| = 5$ and the angle is $53.1^\circ$. Its impedance role is the same as in [Circuit analysis methods](circuit-theory-methods.md).

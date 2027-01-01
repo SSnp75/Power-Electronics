@@ -59,6 +59,8 @@ Hysteresis loss rises with flux swing and frequency, and it is a large part of c
 
 ## Eddy currents
 
+**Worked example 537.** Eddy loss scales as $f^2B^2t^2$. Going from $0.35\ \text{mm}$ to $0.1\ \text{mm}$ laminations at the same $f$ and $B$ gives $(0.1/0.35)^2 = 0.082$, or about $8\%$ of the original eddy loss. Thinner laminations are the standard fix for eddy loss in a laminated core.
+
 A changing flux induces circulating currents in the core material. For a thin lamination of thickness $t$, the classical eddy-current loss scales as
 
 $$

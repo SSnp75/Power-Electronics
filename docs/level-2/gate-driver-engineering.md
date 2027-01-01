@@ -10,6 +10,8 @@ The drive voltage must exceed the threshold voltage with margin, and it must sta
 
 ## Gate charge and gate-drive power
 
+**Worked example 543.** A device with $Q_g = 50\ \text{nC}$ at $12\ \text{V}$, switched at $250\ \text{kHz}$, needs $P_g = Q_g V_{drv} f_{sw} = 50\times10^{-9}\cdot12\cdot250\times10^{3} = 0.15\ \text{W}$ from the driver. The driver's output stage must also deliver the peak current for the edge, which is set by the gate resistor.
+
 Gate-drive power is $P_g = Q_g V_{drv} f_{sw}$, as covered in [Devices and gate drive](devices-and-gate-drive.md). The driver must also deliver the peak current to charge the gate quickly:
 
 $$
@@ -109,6 +111,8 @@ $$
 A fast turn-off produces a large $di/dt$ and a voltage overshoot at the device, $V = L\,di/dt$. Soft turn-off slows the final part of the turn-off, either by a second, higher gate resistor or by a controlled gate voltage, so the overshoot stays within the device rating. It costs turn-off loss, and it is the trade-off to weigh in each design.
 
 ## Active gate control
+
+**Worked example 544.** A controller targets $di/dt = 2\ \text{A/ns}$ with a nominal gate current of $1\ \text{A}$. If the measured slope is $3\ \text{A/ns}$, the controller scales the gate current to $1\cdot2/3 = 0.67\ \text{A}$ to bring the slope back to target. The loop must act within a few switching edges to be useful.
 
 Active gate control uses feedback to adjust the gate drive during switching. The driver senses $di/dt$ or $dv/dt$ and changes the gate current to hold a target. It gives a controlled edge across temperature and load, at the cost of a more complex driver and a need for a reliable sense signal.
 

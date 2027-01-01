@@ -16,6 +16,8 @@ The displacement factor is $\cos\varphi$. The power factor also includes the eff
 
 ## Three-phase systems
 
+**Worked example 541.** A balanced $400\ \text{V}$ line-to-line system has a phase voltage of $400/\sqrt{3} = 231\ \text{V}$. With a line current of $10\ \text{A}$ at unity power factor, the real power is $\sqrt{3}\cdot400\cdot10 = 6.9\ \text{kW}$, which equals three times the power of one phase: $3\cdot231\cdot10 = 6.9\ \text{kW}$.
+
 For a balanced three-phase system with line-to-line RMS voltage $V_{LL}$ and line current $I_L$:
 
 $$
@@ -35,6 +37,8 @@ $$
 Nonlinear loads, including diode rectifiers without PFC, draw current pulses that produce harmonics. Grid codes limit these harmonics, which is why Level 3 covers PFC.
 
 ## Per-unit values
+
+**Worked example 542.** With a base of $10\ \text{kVA}$ and $400\ \text{V}$ line-to-line, the base impedance is $16\ \Omega$ (worked earlier). An impedance of $2.4\ \Omega$ is $2.4/16 = 0.15\ \text{pu}$. The same per-unit value applies at any voltage level, so a transformer's per-unit impedance can be compared directly with another's.
 
 Choose a base power $S_{base}$ and a base voltage $V_{base}$. For a single-phase-equivalent system:
 

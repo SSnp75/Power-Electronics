@@ -4,6 +4,8 @@ Every converter design trades efficiency, density, cost, thermal margin, EMI, an
 
 ## Multiobjective optimization
 
+**Worked example 545.** Design A at $98.0\%$ efficiency and cost $15$ is better than design B at $97.5\%$ and cost $18$ in both objectives. A therefore dominates B, and B is removed from the Pareto front. Only non-dominated designs are compared further, which keeps the search focused on real trade-offs.
+
 A weighted sum combines several objectives into one:
 
 $$
