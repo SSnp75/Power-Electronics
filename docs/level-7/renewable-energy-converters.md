@@ -43,7 +43,7 @@ Two converter types are common:
 
 ## DC microgrids
 
-**Worked example 0i.** A $400\ \text{V}$ bus with a converter droop resistance of $0.1\ \Omega$ carrying $20\ \text{A}$ settles at $V = 400 - 0.1\cdot20 = 398\ \text{V}$. Converters with matched droop resistances share the load without communication, but each one's bus voltage moves with its current.
+**Worked example 324.** A $400\ \text{V}$ bus with a converter droop resistance of $0.1\ \Omega$ carrying $20\ \text{A}$ settles at $V = 400 - 0.1\cdot20 = 398\ \text{V}$. Converters with matched droop resistances share the load without communication, but each one's bus voltage moves with its current.
 
 A DC microgrid has a common DC bus with sources, storage, and loads on converters. Bus voltage is the control signal. Converters regulate the bus, and each converter's droop sets how its share of the load changes with bus voltage.
 
@@ -85,7 +85,7 @@ Islanding happens when an inverter keeps supplying a local load after the grid i
 
 ## Energy management
 
-**Worked example 0cc.** A $10\ \text{kWh}$ battery with a $20\%$ reserve has $8\ \text{kWh}$ of usable energy. A $2\ \text{kW}$ load for $3\ \text{h}$ uses $6\ \text{kWh}$, which leaves $2\ \text{kWh}$ above the reserve. The energy management system would shed or reschedule loads before the reserve is reached.
+**Worked example 325.** A $10\ \text{kWh}$ battery with a $20\%$ reserve has $8\ \text{kWh}$ of usable energy. A $2\ \text{kW}$ load for $3\ \text{h}$ uses $6\ \text{kWh}$, which leaves $2\ \text{kWh}$ above the reserve. The energy management system would shed or reschedule loads before the reserve is reached.
 
 An energy management system (EMS) schedules the sources, storage, and loads to meet a goal: self-consumption, cost reduction, or backup. The EMS sets each converter's power reference from forecasts and the state of charge. Its limits come from the battery's power and energy ratings and from the grid-export limit.
 

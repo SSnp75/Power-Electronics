@@ -22,7 +22,7 @@ The blanking time must be longer than the normal turn-on voltage fall. Too short
 
 ## Overvoltage and undervoltage
 
-**Worked example 0q.** On a $400\ \text{V}$ nominal bus, an overvoltage trip at $110\%$ sits at $440\ \text{V}$. Set the threshold above the maximum regulated bus voltage plus tolerance, and below the lowest device rating minus transient margin.
+**Worked example 312.** On a $400\ \text{V}$ nominal bus, an overvoltage trip at $110\%$ sits at $440\ \text{V}$. Set the threshold above the maximum regulated bus voltage plus tolerance, and below the lowest device rating minus transient margin.
 
 - **Overvoltage** on the DC bus or an output triggers shutdown or clamping. A bus clamp or a transient voltage suppressor (TVS) limits surge energy.
 - **Undervoltage lockout (UVLO)** on the gate-driver supply keeps switches off while the supply is too low to drive them fully. Without UVLO, a low gate voltage can leave a MOSFET in its linear region, where it dissipates large power.
@@ -31,7 +31,7 @@ The blanking time must be longer than the normal turn-on voltage fall. Too short
 
 A temperature sensor on the heatsink or inside the module reports to the controller.
 
-**Worked example 0d.** A controller uses warning, shutdown, and restart thresholds of $100\ \text{°C}$, $115\ \text{°C}$, and $95\ \text{°C}$. At $100\ \text{°C}$ it derates the power limit. At $115\ \text{°C}$ it shuts the converter down. It restarts only after the sensor falls back to $95\ \text{°C}$. The $20\ \text{°C}$ gap between shutdown and restart prevents the unit from cycling on and off around a single threshold. The controller reduces power at a warning threshold and shuts down at a fault threshold, with hysteresis so the unit does not oscillate. Use the sensor location that tracks the hottest device, not the nearest convenient point.
+**Worked example 313.** A controller uses warning, shutdown, and restart thresholds of $100\ \text{°C}$, $115\ \text{°C}$, and $95\ \text{°C}$. At $100\ \text{°C}$ it derates the power limit. At $115\ \text{°C}$ it shuts the converter down. It restarts only after the sensor falls back to $95\ \text{°C}$. The $20\ \text{°C}$ gap between shutdown and restart prevents the unit from cycling on and off around a single threshold. The controller reduces power at a warning threshold and shuts down at a fault threshold, with hysteresis so the unit does not oscillate. Use the sensor location that tracks the hottest device, not the nearest convenient point.
 
 ## Inrush and precharge
 
@@ -45,19 +45,19 @@ A discharged bus capacitor draws a large charging current when connected. Three 
 
 ## Shoot-through prevention
 
-**Worked example 0r.** If the longest turn-off delay is $120\ \text{ns}$ and the timing tolerance is $50\ \text{ns}$, the dead time must be at least $170\ \text{ns}$. A $200\ \text{ns}$ setting adds margin, at the cost of body-diode loss that the dead-time formula in [Magnetic materials and loss models](../level-4/magnetic-materials-and-loss-models.md) gives.
+**Worked example 314.** If the longest turn-off delay is $120\ \text{ns}$ and the timing tolerance is $50\ \text{ns}$, the dead time must be at least $170\ \text{ns}$. A $200\ \text{ns}$ setting adds margin, at the cost of body-diode loss that the dead-time formula in [Magnetic materials and loss models](../level-4/magnetic-materials-and-loss-models.md) gives.
 
 In a half bridge, both switches conducting at once short the DC bus. Prevention uses dead time: a short interval when both switches are off. Dead time must be longer than the longest turn-off delay of the device, and it must account for the worst-case variation in the driver.
 
 ## Ground-fault and isolation monitoring
 
-**Worked example 0s.** A $500\ \text{V}$ bus with a required insulation of $100\ \Omega$ per volt must keep its insulation resistance above $500\cdot100 = 50\ \text{k}\Omega$. The $100\ \Omega/\text{V}$ figure is an example value; confirm the required value in the applicable standard before use.
+**Worked example 315.** A $500\ \text{V}$ bus with a required insulation of $100\ \Omega$ per volt must keep its insulation resistance above $500\cdot100 = 50\ \text{k}\Omega$. The $100\ \Omega/\text{V}$ figure is an example value; confirm the required value in the applicable standard before use.
 
 Ungrounded high-voltage systems, such as EV traction batteries, measure the insulation resistance between the high-voltage bus and chassis. A fault drops the insulation resistance, and the system isolates the bus. Regulations set the minimum insulation resistance per volt of bus voltage, so check the applicable standard.
 
 ## Safe shutdown
 
-**Worked example 0t.** A $1\ \text{mF}$ bus capacitor discharges through a $10\ \text{k}\Omega$ bleed resistor. Its time constant is $10\ \text{s}$, and it falls from $400\ \text{V}$ to $50\ \text{V}$ in $t = 10\ln(400/50) = 20.8\ \text{s}$. If the standard requires a safe voltage sooner, add an active discharge circuit.
+**Worked example 316.** A $1\ \text{mF}$ bus capacitor discharges through a $10\ \text{k}\Omega$ bleed resistor. Its time constant is $10\ \text{s}$, and it falls from $400\ \text{V}$ to $50\ \text{V}$ in $t = 10\ln(400/50) = 20.8\ \text{s}$. If the standard requires a safe voltage sooner, add an active discharge circuit.
 
 A safe shutdown turns off the power path in a defined state, typically with all switches off and the output discharged. A passive discharge resistor, an active discharge circuit, or both bring the bus to a safe voltage within a stated time after shutdown.
 

@@ -80,7 +80,7 @@ The ideal conversion ratio is set by the topology. A 2:1 step-down with equal ca
 
 A hybrid converter combines a switched-capacitor stage with an inductor-based stage. The capacitor stage sets the large voltage ratio at high efficiency, and the inductor stage regulates the output. This split lets each stage work near its best operating point.
 
-**Worked example 43a.** A $48\ \text{V}$ input feeds an ideal 2:1 switched-capacitor stage, which gives $24\ \text{V}$ at no load. A buck stage then regulates $12\ \text{V}$ at duty cycle $D = 12/24 = 0.5$. The overall ratio is $0.25$, and the buck's switches see only $24\ \text{V}$, not $48\ \text{V}$, which is the reason for the split.
+**Worked example 301.** A $48\ \text{V}$ input feeds an ideal 2:1 switched-capacitor stage, which gives $24\ \text{V}$ at no load. A buck stage then regulates $12\ \text{V}$ at duty cycle $D = 12/24 = 0.5$. The overall ratio is $0.25$, and the buck's switches see only $24\ \text{V}$, not $48\ \text{V}$, which is the reason for the split.
 
 ## High-conversion-ratio converters
 

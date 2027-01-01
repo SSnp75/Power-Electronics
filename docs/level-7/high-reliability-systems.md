@@ -26,7 +26,7 @@ Derating runs each component below its rated stress. Common guidelines set volta
 
 ## Radiation effects
 
-**Worked example 0dd.** A mission with a total ionizing dose of $30\ \text{krad(Si)}$ that uses a part rated for $50\ \text{krad(Si)}$ has a dose margin of $50/30 = 1.67$. The dose depends on shielding and orbit, so the margin must be computed for the actual environment.
+**Worked example 320.** A mission with a total ionizing dose of $30\ \text{krad(Si)}$ that uses a part rated for $50\ \text{krad(Si)}$ has a dose margin of $50/30 = 1.67$. The dose depends on shielding and orbit, so the margin must be computed for the actual environment.
 
 Space electronics see radiation that terrestrial electronics do not. Two categories matter most:
 

@@ -72,7 +72,7 @@ Variable-frequency control changes the switching frequency to regulate the outpu
 
 ## Spread-spectrum modulation
 
-**Worked example 0ff.** Dithering the switching frequency by $\pm5\%$ around $500\ \text{kHz}$ spreads the energy across $475$ to $525\ \text{kHz}$. The peak in a narrow measurement bandwidth falls, but the total emitted energy does not change.
+**Worked example 302.** Dithering the switching frequency by $\pm5\%$ around $500\ \text{kHz}$ spreads the energy across $475$ to $525\ \text{kHz}$. The peak in a narrow measurement bandwidth falls, but the total emitted energy does not change.
 
 Spread-spectrum modulation varies the switching frequency slightly over time, usually by a few percent around a center value. It spreads the EMI energy across a wider band, so the peak in any narrow measurement band falls. It does not reduce the total emitted energy. The measured peak falls only when the spread is wide compared with the receiver's resolution bandwidth. Check the EMC standard before you rely on spread spectrum to pass a limit.
 
@@ -88,7 +88,7 @@ Interleaving runs $N$ converter phases at equal phase offsets of $360^\circ/N$. 
 
 ## Zero-voltage and zero-current switching
 
-**Worked example 0l.** Turning on with the drain voltage already at zero avoids the $\tfrac{1}{2}C_{oss}V^2$ loss. With $C_{oss} = 100\ \text{pF}$ at $400\ \text{V}$, that loss is $8\ \mu\text{J}$ per hard turn-on. At $200\ \text{kHz}$ it is $8\times10^{-6}\cdot2\times10^{5} = 1.6\ \text{W}$, which ZVS removes.
+**Worked example 303.** Turning on with the drain voltage already at zero avoids the $\tfrac{1}{2}C_{oss}V^2$ loss. With $C_{oss} = 100\ \text{pF}$ at $400\ \text{V}$, that loss is $8\ \mu\text{J}$ per hard turn-on. At $200\ \text{kHz}$ it is $8\times10^{-6}\cdot2\times10^{5} = 1.6\ \text{W}$, which ZVS removes.
 
 ZVS turns a switch on when its voltage is zero, so the output capacitance is not dumped into the channel. ZCS turns a switch off when its current is zero. Both methods are achieved through resonant or phase-shifted action, covered in [Level 2](../level-2/devices-and-gate-drive.md) and [Level 3](../level-3/isolated-dc-dc.md). Soft switching lowers switching loss at high frequency, which the Coss loss formula from [Level 1](../level-1/three-phase-and-losses.md) shows directly.
 

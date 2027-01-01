@@ -100,7 +100,7 @@ $$
 t_{blank} = \frac{C_{blank}\,\Delta V}{I_{charge}}
 $$
 
-**Worked example 0a.** With $C_{blank} = 100\ \text{pF}$, $\Delta V = 7\ \text{V}$, and $I_{charge} = 250\ \mu\text{A}$, the blanking time is $t_{blank} = 100\times10^{-12}\cdot7/(250\times10^{-6}) = 2.8\ \mu\text{s}$. Any fault detected after this time trips the device. Choose a blanking time longer than the slowest normal turn-on voltage fall, and shorter than the device's short-circuit withstand time.
+**Worked example 297.** With $C_{blank} = 100\ \text{pF}$, $\Delta V = 7\ \text{V}$, and $I_{charge} = 250\ \mu\text{A}$, the blanking time is $t_{blank} = 100\times10^{-12}\cdot7/(250\times10^{-6}) = 2.8\ \mu\text{s}$. Any fault detected after this time trips the device. Choose a blanking time longer than the slowest normal turn-on voltage fall, and shorter than the device's short-circuit withstand time.
 
 ## Soft turn-off
 

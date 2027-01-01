@@ -57,7 +57,7 @@ and the damping resistor is usually chosen near $Z_0$.
 
 ## Shielding and grounding
 
-**Worked example 0f.** At $300\ \text{MHz}$ the wavelength is $c/f = 3\times10^8/3\times10^8 = 1\ \text{m}$. A rule of thumb treats an aperture or seam shorter than about $\lambda/10 = 10\ \text{cm}$ as a small leak. A $5\ \text{cm}$ slot leaks little at this frequency, while a $30\ \text{cm}$ seam is a strong radiator.
+**Worked example 308.** At $300\ \text{MHz}$ the wavelength is $c/f = 3\times10^8/3\times10^8 = 1\ \text{m}$. A rule of thumb treats an aperture or seam shorter than about $\lambda/10 = 10\ \text{cm}$ as a small leak. A $5\ \text{cm}$ slot leaks little at this frequency, while a $30\ \text{cm}$ seam is a strong radiator.
 
 A shield reduces radiated emissions by providing a conductive enclosure. Its effectiveness depends on the material, the seams, and the openings. A seam or a cable penetration that is long compared with a tenth of the wavelength leaks noise. Ground connections should be low impedance at the noise frequency, which means short, wide, and bonded to the chassis in one place for the noise return path.
 

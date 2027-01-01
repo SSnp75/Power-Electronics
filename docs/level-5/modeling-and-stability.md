@@ -58,7 +58,7 @@ The output impedance $Z_o = \hat v_o/\hat i_o$ sets how far the output voltage m
 
 ## Pole-zero analysis
 
-**Worked example 0e.** The ESR of an output capacitor adds a zero at $f_{ESR} = 1/(2\pi R_{ESR}C)$. For $C = 100\ \mu\text{F}$ and $R_{ESR} = 20\ \text{m}\Omega$, $f_{ESR} = 1/(2\pi\cdot0.02\cdot10^{-4}) \approx 79.6\ \text{kHz}$. Above this frequency the ESR dominates the capacitor's impedance and adds phase lead, which is why a capacitor's ESR can help stability in voltage-mode loops.
+**Worked example 307.** The ESR of an output capacitor adds a zero at $f_{ESR} = 1/(2\pi R_{ESR}C)$. For $C = 100\ \mu\text{F}$ and $R_{ESR} = 20\ \text{m}\Omega$, $f_{ESR} = 1/(2\pi\cdot0.02\cdot10^{-4}) \approx 79.6\ \text{kHz}$. Above this frequency the ESR dominates the capacitor's impedance and adds phase lead, which is why a capacitor's ESR can help stability in voltage-mode loops.
 
 A transfer function's poles set its dynamics, and its zeros shape the gain and phase. A buck has a double pole at the LC resonance, and an ESR zero. A boost or flyback in continuous conduction has a right-half-plane zero.
 

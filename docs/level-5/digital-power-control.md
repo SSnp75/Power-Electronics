@@ -81,7 +81,7 @@ Adaptive control updates its parameters from measurement. It can track a changin
 
 ## Model predictive control
 
-**Worked example 0k.** The model predicts $4.6\ \text{V}$ for one switch state and $5.3\ \text{V}$ for the other, with a reference of $5.0\ \text{V}$. The tracking costs $(e)^2$ are $0.16$ and $0.09$, so the controller applies the second state. If a switching-count penalty were added to the cost, the choice could change when the two costs are close.
+**Worked example 306.** The model predicts $4.6\ \text{V}$ for one switch state and $5.3\ \text{V}$ for the other, with a reference of $5.0\ \text{V}$. The tracking costs $(e)^2$ are $0.16$ and $0.09$, so the controller applies the second state. If a switching-count penalty were added to the cost, the choice could change when the two costs are close.
 
 Model predictive control (MPC) predicts the converter's behavior over a short horizon for each possible switch state, and picks the state that minimizes a cost function. Its cost usually combines tracking error and switching count. MPC handles constraints directly, but it needs an accurate model and enough computation to run each prediction within one sample.
 

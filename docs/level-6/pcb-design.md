@@ -28,7 +28,7 @@ The gate loop carries the switching charge to and from the gate. If the gate dri
 
 A Kelvin source pin carries only gate current. Without a Kelvin pin, the power-source current flows through the package's common-source inductance, $L_s$, and the drop $L_s\,di/dt$ opposes the gate drive.
 
-**Worked example 0c.** With $L_s = 5\ \text{nH}$ and $di/dt = 2\ \text{A/ns}$, the common-source drop is $5\times10^{-9}\cdot2\times10^{9} = 10\ \text{V}$. The gate sees a voltage that is $10\ \text{V}$ lower than the driver output during the fast edge, which slows turn-on and can cause turn-off ringing. A Kelvin connection removes this drop from the gate loop. The power current flows through a separate pin. This removes the common-source inductance from the gate loop. Use Kelvin connections for current sensing as well: route the sense lines from the sense-resistor pads, not from the main current path.
+**Worked example 309.** With $L_s = 5\ \text{nH}$ and $di/dt = 2\ \text{A/ns}$, the common-source drop is $5\times10^{-9}\cdot2\times10^{9} = 10\ \text{V}$. The gate sees a voltage that is $10\ \text{V}$ lower than the driver output during the fast edge, which slows turn-on and can cause turn-off ringing. A Kelvin connection removes this drop from the gate loop. The power current flows through a separate pin. This removes the common-source inductance from the gate loop. Use Kelvin connections for current sensing as well: route the sense lines from the sense-resistor pads, not from the main current path.
 
 ## Current-sense routing
 
@@ -64,7 +64,7 @@ Vias also carry current. A via has a resistance and inductance, so a high-curren
 
 ## DC-link capacitor placement
 
-**Worked example 0o.** Suppose the connection between the DC-link capacitor and the switches adds $10\ \text{nH}$ of loop inductance. At $di/dt = 2\ \text{A/ns}$, the added overshoot is $10\times10^{-9}\cdot2\times10^{9} = 20\ \text{V}$. Moving the capacitor closer removes that term from the loop.
+**Worked example 310.** Suppose the connection between the DC-link capacitor and the switches adds $10\ \text{nH}$ of loop inductance. At $di/dt = 2\ \text{A/ns}$, the added overshoot is $10\times10^{-9}\cdot2\times10^{9} = 20\ \text{V}$. Moving the capacitor closer removes that term from the loop.
 
 The DC-link capacitor must sit closest to the switches it serves, with short, wide connections. A capacitor placed far away adds inductance and raises the voltage overshoot on the switches.
 
@@ -86,7 +86,7 @@ A typical four-layer power board places the power layers on the outside and a so
 
 ## Busbars and laminated structures
 
-**Worked example 0p.** A parallel-plate busbar has inductance per unit length of about $\mu_0 d/w$, where $d$ is the spacing and $w$ the width. For a $0.1\ \text{m}$ run with $d = 0.5\ \text{mm}$ and $w = 50\ \text{mm}$, $L \approx 1.2566\times10^{-6}\cdot0.1\cdot(0.5/50) = 1.26\ \text{nH}$. A wide, closely spaced laminated pair holds the loop inductance to a few nanohenries.
+**Worked example 311.** A parallel-plate busbar has inductance per unit length of about $\mu_0 d/w$, where $d$ is the spacing and $w$ the width. For a $0.1\ \text{m}$ run with $d = 0.5\ \text{mm}$ and $w = 50\ \text{mm}$, $L \approx 1.2566\times10^{-6}\cdot0.1\cdot(0.5/50) = 1.26\ \text{nH}$. A wide, closely spaced laminated pair holds the loop inductance to a few nanohenries.
 
 At high current, a laminated busbar replaces wires. Its two conductors are separated by a thin insulator and carry equal and opposite currents. This arrangement places the opposing fields close together, which cancels most of the loop inductance. Busbars are common in traction inverters and high-power modules.
 

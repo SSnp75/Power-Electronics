@@ -68,7 +68,7 @@ The cost is a second switch, its driver, and a timing relationship that must be 
 
 ## Resonant snubber
 
-**Worked example 0gg.** A snubber inductance of $1\ \mu\text{H}$ with a $100\ \text{pF}$ capacitance rings at $f = 1/(2\pi\sqrt{10^{-6}\cdot10^{-10}}) = 15.9\ \text{MHz}$. Check this frequency against the EMI limits, because the ring sits in the conducted and radiated bands.
+**Worked example 304.** A snubber inductance of $1\ \mu\text{H}$ with a $100\ \text{pF}$ capacitance rings at $f = 1/(2\pi\sqrt{10^{-6}\cdot10^{-10}}) = 15.9\ \text{MHz}$. Check this frequency against the EMI limits, because the ring sits in the conducted and radiated bands.
 
 A resonant snubber uses a small inductor with the switch capacitance to shape the voltage transition. The voltage rises and falls in a controlled resonant curve rather than a sharp edge. It reduces the switching loss and the overshoot together, but its resonance depends on the operating point, so it must be checked over the full range.
 
@@ -86,7 +86,7 @@ A transient voltage suppressor (TVS) diode clamps a surge at a set voltage. It i
 
 ## Snubber thermal analysis
 
-**Worked example 0m.** The RC snubber in the $220\ \text{pF}$ problem above dissipates $2.3\ \text{W}$. With a derating to $50\%$ of rating, the resistor must be rated at least $4.6\ \text{W}$, so a $5\ \text{W}$ part is the minimum choice.
+**Worked example 305.** The RC snubber in the $220\ \text{pF}$ problem above dissipates $2.3\ \text{W}$. With a derating to $50\%$ of rating, the resistor must be rated at least $4.6\ \text{W}$, so a $5\ \text{W}$ part is the minimum choice.
 
 The snubber resistor dissipates its energy as heat, so its power rating and derating follow the same rules as any power component. A common practice derates a resistor to half its rating. Check the snubber's power at the worst-case voltage, frequency, and current, and confirm the resistor's surface temperature at the worst-case ambient.
 

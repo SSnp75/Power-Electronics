@@ -70,7 +70,7 @@ Isolation separates circuits that must not share a potential, such as mains and 
 
 ## Fault containment
 
-**Worked example 0u.** A common rule sizes a branch fuse at about $125\%$ of its continuous load. An $8\ \text{A}$ load therefore uses a $10\ \text{A}$ fuse, so a short in that branch opens the fuse rather than disturbing the bus. Confirm the rule against the wiring and the applicable code.
+**Worked example 329.** A common rule sizes a branch fuse at about $125\%$ of its continuous load. An $8\ \text{A}$ load therefore uses a $10\ \text{A}$ fuse, so a short in that branch opens the fuse rather than disturbing the bus. Confirm the rule against the wiring and the applicable code.
 
 A fault should stay in the smallest part of the system that can contain it. Fault zones use fuses, isolation switches, and current-limited buses, so that a short in one load does not take down the whole supply. The containment plan is verified by fault injection, as in [Protection and functional safety](../level-6/protection-and-safety.md).
 
@@ -90,7 +90,7 @@ The partitioning rule is simple: a function that must act within the time a devi
 
 ## Digital telemetry architecture
 
-**Worked example 0v.** Four channels sampled at $100\ \text{Hz}$ with $16$-bit values generate $4\cdot16\cdot100 = 6400\ \text{bit/s}$, or $800\ \text{B/s}$. That fits comfortably on a $100\ \text{kbit/s}$ PMBus or CAN link, leaving room for status and fault messages.
+**Worked example 330.** Four channels sampled at $100\ \text{Hz}$ with $16$-bit values generate $4\cdot16\cdot100 = 6400\ \text{bit/s}$, or $800\ \text{B/s}$. That fits comfortably on a $100\ \text{kbit/s}$ PMBus or CAN link, leaving room for status and fault messages.
 
 Telemetry architecture defines what the system measures, how often, and over which bus. Power telemetry often uses PMBus, a standard for power-supply monitoring over I²C-based links, or CAN in automotive systems. Define the sample rates, the data fields, and the logging policy. Telemetry that is not used for a decision is cost without benefit.
 
@@ -106,7 +106,7 @@ Protection works in layers, and the layers must act in the right order. The desi
 
 ## Design verification planning
 
-**Worked example 0n.** A verification plan covers $110$ of $120$ requirements with a planned test. Coverage is $110/120 = 92\%$. The $10$ untested requirements go on the risk register with an owner and a date, so each one has a known status.
+**Worked example 331.** A verification plan covers $110$ of $120$ requirements with a planned test. Coverage is $110/120 = 92\%$. The $10$ untested requirements go on the risk register with an owner and a date, so each one has a known status.
 
 A verification plan lists each requirement, the test that checks it, the conditions, the pass criterion, and the evidence produced. Test coverage is the fraction of requirements with a planned test. A requirement without a test has an unknown status, so treat it as a risk.
 
@@ -159,7 +159,7 @@ A power architecture affects thermal, EMI, mechanical, firmware, and manufacturi
 
 ## Platform-level technology selection
 
-**Worked example 0ee.** A $500\,000$ platform development cost spread across $10$ products adds $50\,000$ per product. A single product that carried the full $500\,000$ alone would pay the whole cost. Reuse pays off once the number of products is large enough to cover the platform's extra design effort.
+**Worked example 332.** A $500\,000$ platform development cost spread across $10$ products adds $50\,000$ per product. A single product that carried the full $500\,000$ alone would pay the whole cost. Reuse pays off once the number of products is large enough to cover the platform's extra design effort.
 
 A platform is a reusable power stage, controller, and software base that serves several products. Selecting a platform means choosing device families, magnetics, control hardware, and firmware that many products share. A platform pays off when its reuse saves more in development and qualification than its tailoring costs each product.
 
