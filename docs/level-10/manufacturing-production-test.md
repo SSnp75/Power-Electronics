@@ -4,19 +4,19 @@ A design that works in the lab must also be built the same way, every time, by a
 
 ## Design for manufacturing and assembly
 
-**Worked example 260.** Reducing a board's part count from $120$ to $90$ removes $30$ placement operations, a reduction of $25\%$. Fewer placements also mean fewer solder joints to inspect, which lowers both the cost and the defect opportunities.
+**Worked example 65.** Reducing a board's part count from $120$ to $90$ removes $30$ placement operations, a reduction of $25\%$. Fewer placements also mean fewer solder joints to inspect, which lowers both the cost and the defect opportunities.
 
 Design for manufacturing (DFM) and design for assembly (DFA) reduce defects by making the board easy to build: adequate spacing for solder and inspection, footprints that match the assembly process, panel layout that suits the reflow and wave profiles, and few part types.
 
 ## Design for test
 
-**Worked example 261.** A board has $40$ nets, and $30$ of them have test points. Direct probing reaches $30/40 = 75\%$ of the nets, and boundary scan or a functional test must cover the remaining $25\%$. Adding test points on those nets raises the direct coverage.
+**Worked example 66.** A board has $40$ nets, and $30$ of them have test points. Direct probing reaches $30/40 = 75\%$ of the nets, and boundary scan or a functional test must cover the remaining $25\%$. Adding test points on those nets raises the direct coverage.
 
 Design for test (DFT) adds access for the test: test points on critical nets, boundary-scan access, and a test mode that exercises the protection and the gate drivers without the full power.
 
 ## Automated production testing
 
-**Worked example 262.** A functional test takes $2\ \text{minutes}$ per unit, so one tester passes $30$ units per hour. A line that builds $45$ units per hour needs a second tester, since the test, not the assembly, is the bottleneck.
+**Worked example 67.** A functional test takes $2\ \text{minutes}$ per unit, so one tester passes $30$ units per hour. A line that builds $45$ units per hour needs a second tester, since the test, not the assembly, is the bottleneck.
 
 A production test runs a fixed sequence on each unit and records the result. Stages include:
 
@@ -29,23 +29,23 @@ A production test runs a fixed sequence on each unit and records the result. Sta
 
 A sensor is calibrated by fitting its output to the true value, $y = ax + b$. Two points determine the gain and offset.
 
-**Worked example 54.** A current sensor reads $0.02\ \text{A}$ at true $0\ \text{A}$ and $10.05\ \text{A}$ at true $10\ \text{A}$. The offset is $b = 0.02\ \text{A}$. The gain correction is $a = 10/(10.05 - 0.02) = 0.997$. Applying $x = (y - b)/a$ corrects subsequent readings.
+**Worked example 68.** A current sensor reads $0.02\ \text{A}$ at true $0\ \text{A}$ and $10.05\ \text{A}$ at true $10\ \text{A}$. The offset is $b = 0.02\ \text{A}$. The gain correction is $a = 10/(10.05 - 0.02) = 0.997$. Applying $x = (y - b)/a$ corrects subsequent readings.
 
 ## Current-sensor and voltage-sensor calibration
 
-**Worked example 263.** A current sensor reads $100.3\ \text{A}$ against a traceable $100\ \text{A}$ reference, an error of $0.3\%$. With a $\pm0.5\%$ specification it passes. A unit reading $100.6\ \text{A}$ (an error of $0.6\%$) fails and is recalibrated or rejected.
+**Worked example 69.** A current sensor reads $100.3\ \text{A}$ against a traceable $100\ \text{A}$ reference, an error of $0.3\%$. With a $\pm0.5\%$ specification it passes. A unit reading $100.6\ \text{A}$ (an error of $0.6\%$) fails and is recalibrated or rejected.
 
 Repeat the two-point calibration at each production test, with a reference standard traceable to the national standard. Record the calibration date and the reference used.
 
 ## Gate-driver verification
 
-**Worked example 264.** A driver's specification limits its rise time to $15\ \text{ns}$. A unit measured at $18\ \text{ns}$ fails the limit, even though it turns on correctly. The test checks the edge, because a slow edge raises switching loss and can cause shoot-through in a half bridge.
+**Worked example 70.** A driver's specification limits its rise time to $15\ \text{ns}$. A unit measured at $18\ \text{ns}$ fails the limit, even though it turns on correctly. The test checks the edge, because a slow edge raises switching loss and can cause shoot-through in a half bridge.
 
 A production test verifies the gate driver's output: the gate voltage levels, the rise and fall times within a window, and the dead time. It checks that each driver is within its specification, not only that it turns on.
 
 ## Thermal interface inspection
 
-**Worked example 265.** A thermal interface with $10\%$ of its $1\ \text{cm}^2$ area uncovered has $0.9\ \text{cm}^2$ of effective contact. Its thermal resistance rises by about $1/0.9 = 1.11$, or $11\%$. Inspection by thermal image under load catches such voids before the unit ships.
+**Worked example 71.** A thermal interface with $10\%$ of its $1\ \text{cm}^2$ area uncovered has $0.9\ \text{cm}^2$ of effective contact. Its thermal resistance rises by about $1/0.9 = 1.11$, or $11\%$. Inspection by thermal image under load catches such voids before the unit ships.
 
 Inspect the thermal interface material (TIM) layer for coverage and thickness, using X-ray or a thermal image of the assembly under a test load. Gaps in the TIM raise the thermal resistance, as in [Heat-sink selection](../level-6/thermal-emi-reliability.md).
 
@@ -63,7 +63,7 @@ $$
 RTY = Y_1 \cdot Y_2 \cdots Y_n
 $$
 
-**Worked example 55.** Three test steps with yields of $99\%$, $98\%$, and $97\%$ give $RTY = 0.99\cdot0.98\cdot0.97 = 94.1\%$. Improving the weakest step to $99\%$ gives $0.99\cdot0.98\cdot0.99 = 96.0\%$, so the weakest step gives the biggest gain.
+**Worked example 73.** Three test steps with yields of $99\%$, $98\%$, and $97\%$ give $RTY = 0.99\cdot0.98\cdot0.97 = 94.1\%$. Improving the weakest step to $99\%$ gives $0.99\cdot0.98\cdot0.99 = 96.0\%$, so the weakest step gives the biggest gain.
 
 ## Statistical process control and process capability
 
@@ -73,17 +73,17 @@ $$
 C_{pk} = \frac{\min(USL - \mu,\ \mu - LSL)}{3\sigma}
 $$
 
-**Worked example 56.** A parameter with specification limits $95$ and $105$, mean $100$, and standard deviation $1$ has $C_{pk} = \min(5, 5)/3 = 1.67$. A value of $1.33$ or more is a common target for a stable process, but the required value depends on the customer and the risk.
+**Worked example 74.** A parameter with specification limits $95$ and $105$, mean $100$, and standard deviation $1$ has $C_{pk} = \min(5, 5)/3 = 1.67$. A value of $1.33$ or more is a common target for a stable process, but the required value depends on the customer and the risk.
 
 ## Manufacturing traceability
 
-**Worked example 266.** A lot of $500$ capacitors is used in $120$ boards. A report that the lot has a defect identifies those $120$ boards from the serial records in minutes. Without traceability, the plant would have to inspect every board built in the period, which can be thousands.
+**Worked example 75.** A lot of $500$ capacitors is used in $120$ boards. A report that the lot has a defect identifies those $120$ boards from the serial records in minutes. Without traceability, the plant would have to inspect every board built in the period, which can be thousands.
 
 Traceability links each unit to its serial number, its component lots, its process steps, and its test results. When a field failure is reported, traceability finds every unit built from the same lot or process step.
 
 ## Failure analysis and corrective actions
 
-**Worked example 267.** A defect rate of $2\%$ falls to $0.5\%$ after a corrective action. On $10\,000$ units, that prevents $(2 - 0.5)\%\cdot10\,000 = 150$ failures. The result is confirmed by the rate measured after the change, not only by the root cause analysis.
+**Worked example 76.** A defect rate of $2\%$ falls to $0.5\%$ after a corrective action. On $10\,000$ units, that prevents $(2 - 0.5)\%\cdot10\,000 = 150$ failures. The result is confirmed by the rate measured after the change, not only by the root cause analysis.
 
 A failure analysis finds the root cause of a production defect, and a corrective action removes it from the process. Close the loop by checking that the defect rate falls after the change.
 

@@ -10,23 +10,23 @@ $$
 SCR = \frac{S_{sc}}{P_{rated}}
 $$
 
-**Worked example 12.** A point of connection with $S_{sc} = 10\ \text{MVA}$ and a $1\ \text{MW}$ converter has $SCR = 10$. Values well below that, often called a weak grid, make the converter's control interact more strongly with the grid. The usual threshold for "weak" depends on the source; use the grid operator's definition.
+**Worked example 435.** A point of connection with $S_{sc} = 10\ \text{MVA}$ and a $1\ \text{MW}$ converter has $SCR = 10$. Values well below that, often called a weak grid, make the converter's control interact more strongly with the grid. The usual threshold for "weak" depends on the source; use the grid operator's definition.
 
 ## Weak-grid operation
 
-**Worked example 233.** A $2\ \text{MW}$ converter on a point with $S_{sc} = 4\ \text{MVA}$ has $SCR = 4/2 = 2$. At this ratio the grid voltage moves noticeably with the converter's current, so the control must be tested against the weak-grid impedance model.
+**Worked example 436.** A $2\ \text{MW}$ converter on a point with $S_{sc} = 4\ \text{MVA}$ has $SCR = 4/2 = 2$. At this ratio the grid voltage moves noticeably with the converter's current, so the control must be tested against the weak-grid impedance model.
 
 On a weak grid, the grid voltage moves with the converter's current, and the PLL can lose synchronization during disturbances. Designs for weak grids use grid-forming control or a reduced current loop bandwidth, and they test the interaction with the grid impedance model.
 
 ## Grid-following versus grid-forming
 
-**Worked example 234.** During a fault, a grid-following inverter limits its current to $1.2\ \text{pu}$ while the voltage at its terminals falls to $0.5\ \text{pu}$. The real power it delivers is about $V\cdot I = 0.5\cdot1.2 = 0.6\ \text{pu}$ at unity power factor. A grid-forming unit under the same limit sets its own voltage instead, so the two behave differently at the same fault.
+**Worked example 437.** During a fault, a grid-following inverter limits its current to $1.2\ \text{pu}$ while the voltage at its terminals falls to $0.5\ \text{pu}$. The real power it delivers is about $V\cdot I = 0.5\cdot1.2 = 0.6\ \text{pu}$ at unity power factor. A grid-forming unit under the same limit sets its own voltage instead, so the two behave differently at the same fault.
 
 A grid-following converter injects a current locked to the measured grid voltage. A grid-forming converter sets its own voltage and frequency, as described in [DC-AC inverters](../level-3/dc-ac-inverters.md). The first depends on a strong grid to synchronize to, and the second can supply a weak or islanded system.
 
 ## Phase-locked loops
 
-**Worked example 235.** A $0.5\ \text{Hz}$ frequency error rotates the phase reference by $360\cdot0.5 = 180^\circ$ per second. A PLL must track this rotation with a small steady error, so its bandwidth must be well above the rate of frequency change it is expected to follow.
+**Worked example 438.** A $0.5\ \text{Hz}$ frequency error rotates the phase reference by $360\cdot0.5 = 180^\circ$ per second. A PLL must track this rotation with a small steady error, so its bandwidth must be well above the rate of frequency change it is expected to follow.
 
 A PLL measures the phase and frequency of the grid voltage. Its bandwidth sets how fast it follows a change, and a low bandwidth is less sensitive to noise. A PLL's dynamics interact with the grid impedance, so a PLL that is stable on a strong grid can become unstable on a weak one.
 
@@ -40,29 +40,29 @@ $$
 
 where $H$ is the virtual inertia constant in seconds, $D$ the damping, $P_m$ the mechanical power set point, and $P_e$ the electrical power.
 
-**Worked example 13.** A VSM with $H = 5\ \text{s}$ facing a $1\ \text{pu}$ power imbalance accelerates at $d\omega/dt = 1/(2\cdot5) = 0.1\ \text{pu/s}$ in the absence of damping. Larger $H$ slows the frequency change, which helps a weak grid but makes the converter's response slower.
+**Worked example 439.** A VSM with $H = 5\ \text{s}$ facing a $1\ \text{pu}$ power imbalance accelerates at $d\omega/dt = 1/(2\cdot5) = 0.1\ \text{pu/s}$ in the absence of damping. Larger $H$ slows the frequency change, which helps a weak grid but makes the converter's response slower.
 
 ## Droop control and virtual impedance
 
 Droop control, from [Renewable energy converters](../level-7/renewable-energy-converters.md), sets frequency and voltage from power and reactive power. A virtual impedance $Z_v = R_v + jX_v$ added in the control adds a voltage drop proportional to current, which shapes the output impedance and damps interaction with the grid.
 
-**Worked example 14.** A virtual reactance of $X_v = 0.1\ \text{pu}$ carrying $1\ \text{pu}$ of current adds a $0.1\ \text{pu}$ voltage drop, so the converter's terminal voltage falls by that amount under load, and the reactive power sharing follows.
+**Worked example 440.** A virtual reactance of $X_v = 0.1\ \text{pu}$ carrying $1\ \text{pu}$ of current adds a $0.1\ \text{pu}$ voltage drop, so the converter's terminal voltage falls by that amount under load, and the reactive power sharing follows.
 
 ## Harmonic compensation and active power filters
 
-**Worked example 236.** A load draws $20\ \text{A}$ RMS at the fifth harmonic. An active power filter must inject $20\ \text{A}$ RMS at that order, opposite in phase, so that the grid current at that harmonic falls to nearly zero. Its rating is set by the harmonic current it cancels, not by the load's total current.
+**Worked example 441.** A load draws $20\ \text{A}$ RMS at the fifth harmonic. An active power filter must inject $20\ \text{A}$ RMS at that order, opposite in phase, so that the grid current at that harmonic falls to nearly zero. Its rating is set by the harmonic current it cancels, not by the load's total current.
 
 An active power filter injects current at the harmonic frequencies, cancelling the load's harmonics. Its rating is set by the harmonic current it must cancel. A shunt active filter draws the compensating current from the grid side, and a series active filter compensates voltage.
 
 ## Static VAR compensators and STATCOMs
 
-**Worked example 237.** A capacitive reactance of $X_c = 12\ \Omega$ on an $11\ \text{kV}$ bus supplies $Q = V^2/X_c = (11\,000)^2/12 = 10.1\ \text{MVAr}$. The SVC switches capacitor steps to reach this level, and the STATCOM reaches it continuously with a voltage-source converter.
+**Worked example 442.** A capacitive reactance of $X_c = 12\ \Omega$ on an $11\ \text{kV}$ bus supplies $Q = V^2/X_c = (11\,000)^2/12 = 10.1\ \text{MVAr}$. The SVC switches capacitor steps to reach this level, and the STATCOM reaches it continuously with a voltage-source converter.
 
 A static VAR compensator (SVC) uses thyristor-controlled reactors and capacitors to supply or absorb reactive power. A STATCOM uses a voltage-source converter for the same job, with faster response and better performance at low voltage. Both hold the voltage at their point of connection.
 
 ## Dynamic voltage restorers and unified power quality conditioners
 
-**Worked example 238.** A $400\ \text{V}$ load sags to $320\ \text{V}$ on the supply side. A dynamic voltage restorer injects $400 - 320 = 80\ \text{V}$ in series, a $20\%$ correction, to hold the load at its rated voltage during the sag.
+**Worked example 443.** A $400\ \text{V}$ load sags to $320\ \text{V}$ on the supply side. A dynamic voltage restorer injects $400 - 320 = 80\ \text{V}$ in series, a $20\%$ correction, to hold the load at its rated voltage during the sag.
 
 A dynamic voltage restorer (DVR) is a series converter that injects a voltage to correct a sag on the load side. A unified power quality conditioner (UPQC) combines a series and a shunt converter, correcting both voltage and current disturbances.
 
@@ -70,7 +70,7 @@ A dynamic voltage restorer (DVR) is a series converter that injects a voltage to
 
 Fault ride-through (FRT) requires a converter to stay connected during a voltage dip and supply reactive current to support the grid. Grid codes specify the dip depth and duration and the reactive current gain. The reactive current is often proportional to the voltage dip.
 
-**Worked example 15.** A grid code that requires a reactive current gain of $k = 2$ (per unit reactive current per per unit voltage dip) means a $0.3\ \text{pu}$ voltage dip requires $\Delta I_q = 2\cdot0.3 = 0.6\ \text{pu}$ of reactive current. The exact gain and dip limits come from the grid code that applies, so check it before you design the control.
+**Worked example 444.** A grid code that requires a reactive current gain of $k = 2$ (per unit reactive current per per unit voltage dip) means a $0.3\ \text{pu}$ voltage dip requires $\Delta I_q = 2\cdot0.3 = 0.6\ \text{pu}$ of reactive current. The exact gain and dip limits come from the grid code that applies, so check it before you design the control.
 
 ## Harmonic resonance
 
@@ -82,11 +82,11 @@ $$
 
 where $Q_c$ is the capacitor bank's reactive power. A resonance near a dominant harmonic, such as the fifth, amplifies it.
 
-**Worked example 16.** With $S_{sc} = 100\ \text{MVA}$ and $Q_c = 5\ \text{MVAr}$, $h_r = \sqrt{20} = 4.5$. The resonance sits between the fourth and fifth harmonics, close to the dominant fifth, so the bank needs detuning or a reactor.
+**Worked example 445.** With $S_{sc} = 100\ \text{MVA}$ and $Q_c = 5\ \text{MVAr}$, $h_r = \sqrt{20} = 4.5$. The resonance sits between the fourth and fifth harmonics, close to the dominant fifth, so the bank needs detuning or a reactor.
 
 ## Grid-code compliance and power-quality monitoring
 
-**Worked example 239.** A grid code requires the inverter to stay connected during a dip to $0.5\ \text{pu}$ and to inject reactive current with a gain of $k = 2$. The injected reactive current is $\Delta I_q = k\cdot(1 - 0.5) = 1.0\ \text{pu}$. The code's dip limits and gain are the values to check, since they differ by market.
+**Worked example 446.** A grid code requires the inverter to stay connected during a dip to $0.5\ \text{pu}$ and to inject reactive current with a gain of $k = 2$. The injected reactive current is $\Delta I_q = k\cdot(1 - 0.5) = 1.0\ \text{pu}$. The code's dip limits and gain are the values to check, since they differ by market.
 
 Grid codes set limits on harmonic current and voltage, on power factor, and on response to faults. Harmonic limits are commonly referenced to IEEE 519 in North America, and the applicable edition and the customer's agreement define the limit. Power-quality monitoring records the harmonic spectrum, flicker, and events, so compliance can be shown over time.
 

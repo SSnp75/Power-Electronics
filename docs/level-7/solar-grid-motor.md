@@ -30,7 +30,7 @@ Grid codes set limits on harmonic distortion, power factor, and the response to 
 
 A phase-locked loop (PLL) measures the grid voltage angle so the inverter can synchronize its output current to the grid.
 
-## Worked example 14: grid-tied inverter
+## Worked example 327: grid-tied inverter
 
 A 10 kW three-phase inverter feeds a 400 V line-to-line grid at unity power factor:
 
@@ -62,7 +62,7 @@ $$
 f_e = \frac{p\,n}{60}
 $$
 
-## Worked example 15: motor sizing
+## Worked example 328: motor sizing
 
 A 5 kW motor runs at 1500 rpm.
 

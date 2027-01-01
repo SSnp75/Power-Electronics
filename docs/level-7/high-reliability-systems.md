@@ -6,7 +6,7 @@ Some systems cannot fail: a satellite power bus, a data center, a telecom site, 
 
 Redundancy adds spare capacity so that one failure does not interrupt power. The common form is N+1: N modules carry the load and one extra module stands by.
 
-**Worked example 26.** A 2 kW load uses three 1.5 kW modules, so $N = 2$ modules would carry the load alone. Each module of the three carries $2000/3 = 667\ \text{W}$ while all run. If one fails, the two remaining modules provide $2\cdot1500 = 3000\ \text{W}$ of capacity, which covers the 2 kW load with margin. The system is N+1.
+**Worked example 298.** A 2 kW load uses three 1.5 kW modules, so $N = 2$ modules would carry the load alone. Each module of the three carries $2000/3 = 667\ \text{W}$ while all run. If one fails, the two remaining modules provide $2\cdot1500 = 3000\ \text{W}$ of capacity, which covers the 2 kW load with margin. The system is N+1.
 
 Size the modules so the survivors carry the full load. Two 1 kW modules for a 2 kW load would have no spare, and one failure would leave the load unsupported.
 
@@ -22,11 +22,11 @@ With $a = 0.99$ and two units, $A = 1 - 0.01^2 = 0.9999$. Redundancy raises avai
 
 Derating runs each component below its rated stress. Common guidelines set voltage derating to 50% to 80% of the rating and temperature derating to 20 to 30 °C below the maximum. Check the guideline the customer or standard requires.
 
-**Worked example 27.** A capacitor rated 100 V at a 105 °C maximum is used at 70 V and 85 °C. Its voltage derating is $70/100 = 70\%$, and its temperature margin is $20\ \text{°C}$. Both fall within a typical derating guideline.
+**Worked example 299.** A capacitor rated 100 V at a 105 °C maximum is used at 70 V and 85 °C. Its voltage derating is $70/100 = 70\%$, and its temperature margin is $20\ \text{°C}$. Both fall within a typical derating guideline.
 
 ## Radiation effects
 
-**Worked example 320.** A mission with a total ionizing dose of $30\ \text{krad(Si)}$ that uses a part rated for $50\ \text{krad(Si)}$ has a dose margin of $50/30 = 1.67$. The dose depends on shielding and orbit, so the margin must be computed for the actual environment.
+**Worked example 300.** A mission with a total ionizing dose of $30\ \text{krad(Si)}$ that uses a part rated for $50\ \text{krad(Si)}$ has a dose margin of $50/30 = 1.67$. The dose depends on shielding and orbit, so the margin must be computed for the actual environment.
 
 Space electronics see radiation that terrestrial electronics do not. Two categories matter most:
 
@@ -41,7 +41,7 @@ Power devices face single-event burnout (SEB) and single-event gate rupture (SEG
 
 A 48 V distribution bus carries the same power at half the current of a 24 V bus, so its conductors are thinner and its losses are lower. Telecom and data center racks commonly distribute 48 V and convert it locally.
 
-**Worked example 28.** A 1 kW rack draws $1000/48 = 20.8\ \text{A}$ at 48 V, compared with $41.7\ \text{A}$ at 24 V. The conductor loss scales with the square of current, so the 48 V bus has one quarter of the loss at the same conductor resistance.
+**Worked example 301.** A 1 kW rack draws $1000/48 = 20.8\ \text{A}$ at 48 V, compared with $41.7\ \text{A}$ at 24 V. The conductor loss scales with the square of current, so the 48 V bus has one quarter of the loss at the same conductor resistance.
 
 ### Intermediate bus architecture
 
@@ -61,7 +61,7 @@ Power sequencing brings up rails in a defined order and with defined timing, so 
 
 ## Mission-critical validation
 
-**Worked example 171.** A failover test removes one of three $1\ \text{kW}$ modules under a $2\ \text{kW}$ load. The two survivors supply $2\ \text{kW}$, exactly the load, with no margin. The test passes only if the survivors stay below their derated temperature limit while carrying the full load.
+**Worked example 302.** A failover test removes one of three $1\ \text{kW}$ modules under a $2\ \text{kW}$ load. The two survivors supply $2\ \text{kW}$, exactly the load, with no margin. The test passes only if the survivors stay below their derated temperature limit while carrying the full load.
 
 Validation for a high-reliability system tests the whole power path, not only the converters. Typical tests include:
 
@@ -81,13 +81,13 @@ Aircraft power often uses a $28\ \text{V}$ DC bus, with AC and high-voltage buse
 
 A satellite's power comes from solar arrays during sunlight and from batteries during eclipse. The battery must carry the load through the eclipse, with its discharge efficiency.
 
-**Worked example 56.** A $500\ \text{W}$ load during a $36$ minute eclipse needs $500\cdot0.6 = 300\ \text{Wh}$ from the battery. At $90\%$ discharge efficiency, the battery must store $300/0.9 = 333\ \text{Wh}$.
+**Worked example 303.** A $500\ \text{W}$ load during a $36$ minute eclipse needs $500\cdot0.6 = 300\ \text{Wh}$ from the battery. At $90\%$ discharge efficiency, the battery must store $300/0.9 = 333\ \text{Wh}$.
 
 ## Uninterruptible power supplies
 
 A double-conversion UPS runs the load continuously through an AC-DC-AC path, so the output is isolated from the mains. Its runtime is the battery energy divided by the load, reduced by the inverter efficiency.
 
-**Worked example 57.** A $10\ \text{kWh}$ battery supplies a $5\ \text{kW}$ load through an inverter at $90\%$ efficiency. The runtime is $10\cdot0.9/5 = 1.8\ \text{h}$.
+**Worked example 304.** A $10\ \text{kWh}$ battery supplies a $5\ \text{kW}$ load through an inverter at $90\%$ efficiency. The runtime is $10\cdot0.9/5 = 1.8\ \text{h}$.
 
 ## Data-center power
 
@@ -99,7 +99,7 @@ $$
 
 A PUE of $1.0$ would mean every watt reaches the IT load, which is not reachable in practice.
 
-**Worked example 58.** A facility draws $1.5\ \text{MW}$ in total, and its IT load is $1.0\ \text{MW}$. Its PUE is $1.5$, so $0.5\ \text{MW}$ goes to cooling and power conversion losses.
+**Worked example 305.** A facility draws $1.5\ \text{MW}$ in total, and its IT load is $1.0\ \text{MW}$. Its PUE is $1.5$, so $0.5\ \text{MW}$ goes to cooling and power conversion losses.
 
 ## Telecom power systems
 
@@ -107,11 +107,11 @@ Telecom sites often run on a $-48\ \text{V}$ DC plant with batteries on float ch
 
 ## Aerospace power conversion, spacecraft power distribution, and redundant architectures
 
-Aerospace power conversion follows the avionics section above, with stricter derating and environmental qualification. Spacecraft power distribution routes power from the solar arrays and batteries through a power conditioning and distribution unit to each subsystem, with fault isolation on every branch. Redundant power architectures use N+1 or dual-bus designs, as in worked example 26, and they must keep the redundant paths independent so that one fault cannot take both down.
+Aerospace power conversion follows the avionics section above, with stricter derating and environmental qualification. Spacecraft power distribution routes power from the solar arrays and batteries through a power conditioning and distribution unit to each subsystem, with fault isolation on every branch. Redundant power architectures use N+1 or dual-bus designs, as in worked example 298, and they must keep the redundant paths independent so that one fault cannot take both down.
 
 ## Uninterruptible power supplies and high-current voltage regulators
 
-An uninterruptible power supply (UPS) bridges a power interruption from a battery. The double-conversion UPS in worked example 57 is the common topology for data centers.
+An uninterruptible power supply (UPS) bridges a power interruption from a battery. The double-conversion UPS in worked example 304 is the common topology for data centers.
 
 A high-current voltage regulator delivers tens to hundreds of amperes at a low voltage, typically to a processor. It is usually multiphase, with phases that share current as described in [Advanced non-isolated converters](../level-3/advanced-non-isolated.md), and its load-step response sets the output capacitance, as in the droop calculation there.
 

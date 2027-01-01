@@ -16,13 +16,13 @@ The weights express the priority, and the result depends on them. A weighted sum
 
 A design dominates another when it is at least as good in every objective and strictly better in one. The Pareto front is the set of designs that no other design dominates.
 
-**Worked example 41.** Design A has $95\%$ efficiency and cost $10$. Design B has $93\%$ efficiency and cost $8$. Neither dominates the other: A is more efficient, and B is cheaper. Both belong on the front, and the choice depends on how the customer values the trade.
+**Worked example 33.** Design A has $95\%$ efficiency and cost $10$. Design B has $93\%$ efficiency and cost $8$. Neither dominates the other: A is more efficient, and B is cheaper. Both belong on the front, and the choice depends on how the customer values the trade.
 
 ## Design of experiments
 
 A factorial design runs every combination of factor levels. Three factors at two levels each need $2^3 = 8$ runs. The main effect of a factor is the mean response at its high level minus the mean at its low level.
 
-**Worked example 42.** Efficiency averages $92\%$ at the high switching frequency level and $88\%$ at the low level. The main effect of frequency on efficiency is $+4\%$ in this experiment, over the tested range only.
+**Worked example 34.** Efficiency averages $92\%$ at the high switching frequency level and $88\%$ at the low level. The main effect of frequency on efficiency is $+4\%$ in this experiment, over the tested range only.
 
 ## Sensitivity analysis
 
@@ -34,7 +34,7 @@ $$
 
 A sensitivity of $-0.5$ means a $1\%$ increase in $x$ produces a $0.5\%$ decrease in $y$.
 
-**Worked example 43.** The conduction loss is proportional to $R_{DS(on)}$, so its sensitivity to $R_{DS(on)}$ is $1$. A $10\%$ increase in $R_{DS(on)}$ raises the conduction loss by $10\%$.
+**Worked example 35.** The conduction loss is proportional to $R_{DS(on)}$, so its sensitivity to $R_{DS(on)}$ is $1$. A $10\%$ increase in $R_{DS(on)}$ raises the conduction loss by $10\%$.
 
 ## Monte Carlo analysis
 
@@ -44,23 +44,23 @@ $$
 SE = \frac{\sigma}{\sqrt{N}}
 $$
 
-**Worked example 44.** A Monte Carlo run with $N = 1000$ samples and output standard deviation $\sigma = 1\%$ has a standard error of $1/\sqrt{1000} = 0.032\%$ in the estimated mean. The sample count sets how precisely the mean is known.
+**Worked example 36.** A Monte Carlo run with $N = 1000$ samples and output standard deviation $\sigma = 1\%$ has a standard error of $1/\sqrt{1000} = 0.032\%$ in the estimated mean. The sample count sets how precisely the mean is known.
 
 ## Robust optimization and worst-case analysis
 
 Robust design chooses the design that performs acceptably under the worst combination of tolerances, not only on average. Worst-case analysis adds the tolerances linearly, and Monte Carlo combines them statistically. Use worst-case for safety-critical outputs.
 
-**Worked example 45.** Three tolerances of $\pm5\%$, $\pm3\%$, and $\pm2\%$ give a worst-case stack of $10\%$ and a root-sum-square stack of $\sqrt{25+9+4} = 6.2\%$. A specification that must hold at worst case needs the $10\%$ value.
+**Worked example 37.** Three tolerances of $\pm5\%$, $\pm3\%$, and $\pm2\%$ give a worst-case stack of $10\%$ and a root-sum-square stack of $\sqrt{25+9+4} = 6.2\%$. A specification that must hold at worst case needs the $10\%$ value.
 
 ## Surrogate modeling
 
-**Worked example 75.** Two simulation runs give efficiency $90\%$ at a frequency of $1$ (normalized) and $94\%$ at $3$. A linear surrogate fits the line through these points with slope $(94 - 90)/(3 - 1) = 2\%$ per unit. It predicts $92\%$ at $2$. Run one more simulation at $2$ to test the prediction before trusting the surrogate beyond the two points.
+**Worked example 38.** Two simulation runs give efficiency $90\%$ at a frequency of $1$ (normalized) and $94\%$ at $3$. A linear surrogate fits the line through these points with slope $(94 - 90)/(3 - 1) = 2\%$ per unit. It predicts $92\%$ at $2$. Run one more simulation at $2$ to test the prediction before trusting the surrogate beyond the two points.
 
 A surrogate model approximates an expensive simulation with a cheap fit, such as a polynomial or a neural network. It is valid only inside the range of its training data, so check its error at new points before using it for a decision.
 
 ## Efficiency, power-density, thermal, and EMI optimization
 
-**Worked example 248.** Two designs are compared with weights $0.7$ on efficiency and $0.3$ on density, each normalized to the best value. Design A has $96\%$ efficiency and $4\ \text{W/cm}^3$; design B has $95\%$ and $5\ \text{W/cm}^3$. Normalized, A scores $0.7\cdot1 + 0.3\cdot0.8 = 0.94$ and B scores $0.7\cdot0.99 + 0.3\cdot1 = 0.99$. B wins, but only because density carries weight. A different weighting can reverse the result.
+**Worked example 39.** Two designs are compared with weights $0.7$ on efficiency and $0.3$ on density, each normalized to the best value. Design A has $96\%$ efficiency and $4\ \text{W/cm}^3$; design B has $95\%$ and $5\ \text{W/cm}^3$. Normalized, A scores $0.7\cdot1 + 0.3\cdot0.8 = 0.94$ and B scores $0.7\cdot0.99 + 0.3\cdot1 = 0.99$. B wins, but only because density carries weight. A different weighting can reverse the result.
 
 Each objective has its own model:
 
@@ -73,13 +73,13 @@ Optimization over all of these needs one model that links them, such as an elect
 
 ## Magnetic component, semiconductor, reliability, and cost optimization
 
-**Worked example 249.** A design costs $12.50$ in parts and $3.20$ in assembly, so $15.70$ per unit. A second design at $14.00$ total fails the ten-year lifetime constraint at its operating junction temperature. The cheaper design is excluded regardless of its cost, because the constraint is applied before the cost is compared.
+**Worked example 40.** A design costs $12.50$ in parts and $3.20$ in assembly, so $15.70$ per unit. A second design at $14.00$ total fails the ten-year lifetime constraint at its operating junction temperature. The cheaper design is excluded regardless of its cost, because the constraint is applied before the cost is compared.
 
 Magnetic optimization chooses the core, turns, and wire to minimize loss at the operating flux. Semiconductor selection compares devices by their figure of merit at the operating point, not by datasheet values alone. Reliability-constrained optimization adds a minimum lifetime as a constraint. Cost optimization adds the bill of materials and the assembly cost, as in [Cross-disciplinary topics](cross-disciplinary.md).
 
 ## Automated design-space exploration
 
-**Worked example 76.** A full grid of $5$ levels for each of $4$ variables is $5^4 = 625$ evaluations. If each evaluation takes a minute, the grid takes about $10$ hours. A random sample of $100$ points covers the space more cheaply, and a surrogate fit to those points can then narrow the region for a finer search.
+**Worked example 41.** A full grid of $5$ levels for each of $4$ variables is $5^4 = 625$ evaluations. If each evaluation takes a minute, the grid takes about $10$ hours. A random sample of $100$ points covers the space more cheaply, and a surrogate fit to those points can then narrow the region for a finer search.
 
 A script sweeps the design variables, evaluates each candidate with the models, filters by the constraints, and reports the Pareto front. Log each run with its inputs, so that a result can be traced back to its assumptions.
 

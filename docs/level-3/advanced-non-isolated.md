@@ -12,7 +12,7 @@ $$
 
 Its input current is continuous, which lowers input ripple. Its coupling capacitor carries the full load current pulses, so that capacitor needs a high ripple-current rating.
 
-**Worked example 36.** A SEPIC takes $3.3\ \text{V}$ with $D = 0.6$:
+**Worked example 137.** A SEPIC takes $3.3\ \text{V}$ with $D = 0.6$:
 
 $$
 V_{out} = 3.3\cdot0.6/0.4 = 4.95\ \text{V}
@@ -28,7 +28,7 @@ $$
 
 The energy-transfer capacitor carries the full inductor energy each cycle, so its ripple current is high. Its output filter can be small because the output current is continuous.
 
-**Worked example 37.** A Ćuk takes $12\ \text{V}$ with $D = 0.4$: $V_{out} = -12\cdot0.4/0.6 = -8\ \text{V}$.
+**Worked example 138.** A Ćuk takes $12\ \text{V}$ with $D = 0.4$: $V_{out} = -12\cdot0.4/0.6 = -8\ \text{V}$.
 
 ## Zeta converter
 
@@ -40,7 +40,7 @@ $$
 
 It has a continuous output current and a pulsating input current. It is less common than the SEPIC in industry, but the same design reasoning applies.
 
-**Worked example 38.** A zeta takes $12\ \text{V}$ with $D = 0.7$: $V_{out} = 12\cdot0.7/0.3 = 28\ \text{V}$.
+**Worked example 139.** A zeta takes $12\ \text{V}$ with $D = 0.7$: $V_{out} = 12\cdot0.7/0.3 = 28\ \text{V}$.
 
 ## Four-switch buck-boost
 
@@ -58,7 +58,7 @@ $$
 
 At $D = 0.5$ the ripple cancels, and at $D$ near $0$ or $1$ it approaches the single-phase value.
 
-**Worked example 39.** For a two-phase buck at $D = 0.3$, the output ripple is $|1 - 0.6| = 0.4$ of a single phase's output ripple. The output capacitor sees 40% of the single-phase ripple.
+**Worked example 140.** For a two-phase buck at $D = 0.3$, the output ripple is $|1 - 0.6| = 0.4$ of a single phase's output ripple. The output capacitor sees 40% of the single-phase ripple.
 
 ## Multiphase converters
 
@@ -74,13 +74,13 @@ A switched-capacitor converter moves charge through capacitors, using switches t
 
 The ideal conversion ratio is set by the topology. A 2:1 step-down with equal capacitors gives $V_{out} = V_{in}/2$ at no load. Under load, the output impedance depends on the switching frequency and the flying-capacitor value, and is roughly inversely proportional to $f_{sw}C_{fly}$ in the slow-switching limit. Charge-sharing loss at each switching event means efficiency depends on switching frequency.
 
-**Worked example 40.** A 2:1 switched-capacitor takes $12\ \text{V}$ and delivers $6\ \text{V}$ at no load. At $1\ \text{A}$ load the output drops because of its output impedance, so it needs a regulator or a feedback loop if the output must hold within a tight tolerance.
+**Worked example 141.** A 2:1 switched-capacitor takes $12\ \text{V}$ and delivers $6\ \text{V}$ at no load. At $1\ \text{A}$ load the output drops because of its output impedance, so it needs a regulator or a feedback loop if the output must hold within a tight tolerance.
 
 ## Hybrid switched-capacitor converters
 
 A hybrid converter combines a switched-capacitor stage with an inductor-based stage. The capacitor stage sets the large voltage ratio at high efficiency, and the inductor stage regulates the output. This split lets each stage work near its best operating point.
 
-**Worked example 301.** A $48\ \text{V}$ input feeds an ideal 2:1 switched-capacitor stage, which gives $24\ \text{V}$ at no load. A buck stage then regulates $12\ \text{V}$ at duty cycle $D = 12/24 = 0.5$. The overall ratio is $0.25$, and the buck's switches see only $24\ \text{V}$, not $48\ \text{V}$, which is the reason for the split.
+**Worked example 142.** A $48\ \text{V}$ input feeds an ideal 2:1 switched-capacitor stage, which gives $24\ \text{V}$ at no load. A buck stage then regulates $12\ \text{V}$ at duty cycle $D = 12/24 = 0.5$. The overall ratio is $0.25$, and the buck's switches see only $24\ \text{V}$, not $48\ \text{V}$, which is the reason for the split.
 
 ## High-conversion-ratio converters
 
@@ -90,17 +90,17 @@ $$
 \frac{V_{out}}{V_{in}} = \frac{1}{(1-D_1)(1-D_2)}
 $$
 
-**Worked example 41.** Two cascaded boosts, each with $D = 0.5$, give a total gain of $1/(0.5 \cdot 0.5) = 4$. A $5\ \text{V}$ input becomes $20\ \text{V}$. Two moderate-duty stages usually beat one stage at $D = 0.8$ for efficiency, but the cascade adds a stage, its losses, and its control loop.
+**Worked example 143.** Two cascaded boosts, each with $D = 0.5$, give a total gain of $1/(0.5 \cdot 0.5) = 4$. A $5\ \text{V}$ input becomes $20\ \text{V}$. Two moderate-duty stages usually beat one stage at $D = 0.8$ for efficiency, but the cascade adds a stage, its losses, and its control loop.
 
 ## Bidirectional DC-DC converters
 
-**Worked example 84.** A $48\ \text{V}$ battery charged at $2\ \text{kW}$ carries $2000/48 = 41.7\ \text{A}$. When power reverses and the battery discharges into the bus, the same current flows the other way, so the converter's current rating must cover both directions.
+**Worked example 144.** A $48\ \text{V}$ battery charged at $2\ \text{kW}$ carries $2000/48 = 41.7\ \text{A}$. When power reverses and the battery discharges into the bus, the same current flows the other way, so the converter's current rating must cover both directions.
 
 A bidirectional converter uses the same topology in both directions. A synchronous buck that steps a bus down to a battery also steps the battery's voltage up to the bus when power flows back. Battery charging and regenerative energy recovery depend on this capability. Control must switch smoothly between the two modes, and the converter's loss and current limits must hold in both.
 
 ## Operating modes: CCM, DCM, and BCM
 
-**Worked example 106.** In a boost operating in boundary conduction mode, the on-time is $t_{on} = L I_{pk}/V_{in}$ and the off-time is $t_{off} = L I_{pk}/(V_{out} - V_{in})$. With $L = 10\ \mu\text{H}$, $I_{pk} = 2\ \text{A}$, $V_{in} = 5\ \text{V}$, and $V_{out} = 12\ \text{V}$: $t_{on} = 4\ \mu\text{s}$, $t_{off} = 2.86\ \mu\text{s}$, and $f = 1/6.86\ \mu\text{s} \approx 146\ \text{kHz}$. The frequency rises and falls with the load, as the boundary mode requires.
+**Worked example 145.** In a boost operating in boundary conduction mode, the on-time is $t_{on} = L I_{pk}/V_{in}$ and the off-time is $t_{off} = L I_{pk}/(V_{out} - V_{in})$. With $L = 10\ \mu\text{H}$, $I_{pk} = 2\ \text{A}$, $V_{in} = 5\ \text{V}$, and $V_{out} = 12\ \text{V}$: $t_{on} = 4\ \mu\text{s}$, $t_{off} = 2.86\ \mu\text{s}$, and $f = 1/6.86\ \mu\text{s} \approx 146\ \text{kHz}$. The frequency rises and falls with the load, as the boundary mode requires.
 
 | Mode | Inductor current | Character |
 |---|---|---|
@@ -112,7 +112,7 @@ The boundary is the critical inductance, covered in the [buck, boost, and buck-b
 
 ## Volt-second and charge balance
 
-**Worked example 85.** An inductor sees $+10\ \text{V}$ for $DT$ and $-5\ \text{V}$ for $(1-D)T$. Volt-second balance gives $10D = 5(1-D)$, so $D = 1/3$.
+**Worked example 146.** An inductor sees $+10\ \text{V}$ for $DT$ and $-5\ \text{V}$ for $(1-D)T$. Volt-second balance gives $10D = 5(1-D)$, so $D = 1/3$.
 
 Volt-second balance fixes the inductor and transformer behavior, and charge balance fixes the capacitor current. Both must hold in steady state. A transient that breaks them, such as a step load, starts a transient that the loop must settle.
 
@@ -126,11 +126,11 @@ $$
 
 where $\Delta t$ is the time until the loop responds. Faster control (higher crossover) or more output capacitance reduces the droop.
 
-**Worked example 42.** A $5\ \text{A}$ load step with a $2\ \mu\text{s}$ response time and $100\ \mu\text{F}$ of output capacitance gives $\Delta V \approx 5\cdot2\times10^{-6}/100\times10^{-6} = 0.1\ \text{V}$.
+**Worked example 147.** A $5\ \text{A}$ load step with a $2\ \mu\text{s}$ response time and $100\ \mu\text{F}$ of output capacitance gives $\Delta V \approx 5\cdot2\times10^{-6}/100\times10^{-6} = 0.1\ \text{V}$.
 
 ## Start-up behavior
 
-**Worked example 86.** Soft-starting a $100\ \mu\text{F}$ output capacitor to $5\ \text{V}$ over $10\ \text{ms}$ needs a charging current of $I = C\,dV/dt = 100\times10^{-6}\cdot500 = 0.05\ \text{A}$ with no load. A load adds to that current, so the ramp must be sized for the load present at start-up.
+**Worked example 148.** Soft-starting a $100\ \mu\text{F}$ output capacitor to $5\ \text{V}$ over $10\ \text{ms}$ needs a charging current of $I = C\,dV/dt = 100\times10^{-6}\cdot500 = 0.05\ \text{A}$ with no load. A load adds to that current, so the ramp must be sized for the load present at start-up.
 
 At start-up, the output capacitor is discharged and the inductor current can overshoot. A soft start ramps the reference or the duty cycle, so the inductor current and the capacitor charge current stay within limits. Check that the start-up ramp does not saturate the magnetics or exceed the switch current rating, and that the converter starts into a pre-biased output without sinking current.
 

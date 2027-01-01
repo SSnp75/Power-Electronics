@@ -17,7 +17,7 @@ $$
 L_{dB\mu V} = 20\log_{10}\frac{V}{1\ \mu\text{V}}
 $$
 
-**Worked example 34.** A $1\ \text{mV}$ emission is $20\log_{10}(1000) = 60\ \text{dB}\mu\text{V}$.
+**Worked example 228.** A $1\ \text{mV}$ emission is $20\log_{10}(1000) = 60\ \text{dB}\mu\text{V}$.
 
 The margin is the limit minus the measured level. A positive margin passes. A good pre-compliance target is at least $6\ \text{dB}$ of margin, so that a change in setup or a production spread does not cause a failure.
 
@@ -29,7 +29,7 @@ A peak reading with a wide bandwidth can exceed the quasi-peak limit, so always 
 
 ## Common-mode and differential-mode noise
 
-**Worked example 87.** An X capacitor of $0.1\ \mu\text{F}$ at $150\ \text{kHz}$ has an impedance of $1/(2\pi\cdot150\times10^{3}\cdot0.1\times10^{-6}) = 10.6\ \Omega$. It shunts differential-mode noise across the line, so its value sets the differential attenuation at that frequency.
+**Worked example 229.** An X capacitor of $0.1\ \mu\text{F}$ at $150\ \text{kHz}$ has an impedance of $1/(2\pi\cdot150\times10^{3}\cdot0.1\times10^{-6}) = 10.6\ \Omega$. It shunts differential-mode noise across the line, so its value sets the differential attenuation at that frequency.
 
 Differential-mode noise flows in the supply loop. Common-mode noise flows through the parasitic capacitance to earth, as derived in [Thermal, EMI, and reliability](thermal-emi-reliability.md). Each has its own filter element: a differential-mode inductor or X capacitor for the first, and a common-mode choke with Y capacitors for the second.
 
@@ -41,7 +41,7 @@ $$
 f_c = \frac{1}{2\pi\sqrt{LC}}
 $$
 
-**Worked example 35.** Suppose the filter must give $20\ \text{dB}$ of attenuation at $150\ \text{kHz}$. Since the attenuation is $40\log_{10}(f/f_c)$ beyond the corner, $40\log_{10}(150\ \text{kHz}/f_c) = 20$, so $f_c = 150/10^{0.5} = 47.4\ \text{kHz}$. With $C = 1\ \mu\text{F}$, $L = 1/[(2\pi\cdot47.4\times10^3)^2\cdot10^{-6}] = 11.3\ \mu\text{H}$.
+**Worked example 230.** Suppose the filter must give $20\ \text{dB}$ of attenuation at $150\ \text{kHz}$. Since the attenuation is $40\log_{10}(f/f_c)$ beyond the corner, $40\log_{10}(150\ \text{kHz}/f_c) = 20$, so $f_c = 150/10^{0.5} = 47.4\ \text{kHz}$. With $C = 1\ \mu\text{F}$, $L = 1/[(2\pi\cdot47.4\times10^3)^2\cdot10^{-6}] = 11.3\ \mu\text{H}$.
 
 ## Filter damping
 
@@ -53,23 +53,23 @@ $$
 
 and the damping resistor is usually chosen near $Z_0$.
 
-**Worked example 36.** For $L = 10\ \mu\text{H}$ and $C = 1\ \mu\text{F}$, $Z_0 = \sqrt{10^{-5}/10^{-6}} = 3.16\ \Omega$. A damping branch of about $3\ \Omega$ in series with a capacitor of several times $C$ damps the peak while passing most of the attenuation above the corner.
+**Worked example 231.** For $L = 10\ \mu\text{H}$ and $C = 1\ \mu\text{F}$, $Z_0 = \sqrt{10^{-5}/10^{-6}} = 3.16\ \Omega$. A damping branch of about $3\ \Omega$ in series with a capacitor of several times $C$ damps the peak while passing most of the attenuation above the corner.
 
 ## Shielding and grounding
 
-**Worked example 308.** At $300\ \text{MHz}$ the wavelength is $c/f = 3\times10^8/3\times10^8 = 1\ \text{m}$. A rule of thumb treats an aperture or seam shorter than about $\lambda/10 = 10\ \text{cm}$ as a small leak. A $5\ \text{cm}$ slot leaks little at this frequency, while a $30\ \text{cm}$ seam is a strong radiator.
+**Worked example 232.** At $300\ \text{MHz}$ the wavelength is $c/f = 3\times10^8/3\times10^8 = 1\ \text{m}$. A rule of thumb treats an aperture or seam shorter than about $\lambda/10 = 10\ \text{cm}$ as a small leak. A $5\ \text{cm}$ slot leaks little at this frequency, while a $30\ \text{cm}$ seam is a strong radiator.
 
 A shield reduces radiated emissions by providing a conductive enclosure. Its effectiveness depends on the material, the seams, and the openings. A seam or a cable penetration that is long compared with a tenth of the wavelength leaks noise. Ground connections should be low impedance at the noise frequency, which means short, wide, and bonded to the chassis in one place for the noise return path.
 
 ## Near-field probing
 
-**Worked example 141.** Near-field probes give relative readings, not calibrated emissions. A $6\ \text{dB}$ change in the probe reading corresponds to a factor of two in field amplitude, since $20\log_{10}2 = 6\ \text{dB}$. Use the probe to find the hot spot, then confirm the fix with a calibrated measurement.
+**Worked example 233.** Near-field probes give relative readings, not calibrated emissions. A $6\ \text{dB}$ change in the probe reading corresponds to a factor of two in field amplitude, since $20\log_{10}2 = 6\ \text{dB}$. Use the probe to find the hot spot, then confirm the fix with a calibrated measurement.
 
 A near-field probe measures the magnetic or electric field close to a component or trace. It does not give calibrated emissions, but it locates hot spots, such as a switch-node loop or a clock trace. Use it to find the source, then confirm the fix with a calibrated measurement.
 
 ## Pre-compliance testing
 
-**Worked example 142.** A measured level of $60\ \text{dB}\mu\text{V}$ against a $66\ \text{dB}\mu\text{V}$ limit gives a margin of $6\ \text{dB}$. If the production spread between units is $\pm3\ \text{dB}$, the worst unit keeps $3\ \text{dB}$ of margin, which is why the pre-compliance target is set at $6\ \text{dB}$.
+**Worked example 234.** A measured level of $60\ \text{dB}\mu\text{V}$ against a $66\ \text{dB}\mu\text{V}$ limit gives a margin of $6\ \text{dB}$. If the production spread between units is $\pm3\ \text{dB}$, the worst unit keeps $3\ \text{dB}$ of margin, which is why the pre-compliance target is set at $6\ \text{dB}$.
 
 Pre-compliance testing uses a LISN, a spectrum analyzer, and a receiver or a near-field probe, before the accredited test. Its purpose is to find problems early, when they are cheap to fix. Record the setup, the cable routing, the load, and the operating mode, because emissions depend on all of them.
 
@@ -83,11 +83,11 @@ A structured approach works better than trial and error:
 4. **Change one thing at a time.** Measure after each change.
 5. **Confirm the fix with the real setup.** Cable routing and the load change emissions.
 
-**Worked example 37.** A conducted failure sits at $3\ \text{MHz}$, which matches the sixth harmonic of a $500\ \text{kHz}$ switching frequency. Increasing the gate resistor slows the edges and lowers the harmonic. If the failure moves with cable length, it is common mode.
+**Worked example 235.** A conducted failure sits at $3\ \text{MHz}$, which matches the sixth harmonic of a $500\ \text{kHz}$ switching frequency. Increasing the gate resistor slows the edges and lowers the harmonic. If the failure moves with cable length, it is common mode.
 
 ## EMI-aware converter design
 
-**Worked example 143.** A $400\ \text{V}$ edge that takes $5\ \text{ns}$ has $dv/dt = 80\ \text{V/ns}$. Slowing it to $10\ \text{ns}$ gives $40\ \text{V/ns}$. With $C_{par} = 10\ \text{pF}$, the common-mode current $C_{par}\,dv/dt$ falls from $0.8\ \text{A}$ to $0.4\ \text{A}$. Slowing the edge is a cheap way to lower that current, at the cost of switching loss.
+**Worked example 236.** A $400\ \text{V}$ edge that takes $5\ \text{ns}$ has $dv/dt = 80\ \text{V/ns}$. Slowing it to $10\ \text{ns}$ gives $40\ \text{V/ns}$. With $C_{par} = 10\ \text{pF}$, the common-mode current $C_{par}\,dv/dt$ falls from $0.8\ \text{A}$ to $0.4\ \text{A}$. Slowing the edge is a cheap way to lower that current, at the cost of switching loss.
 
 Design for EMI from the start:
 
@@ -101,7 +101,7 @@ Design for EMI from the start:
 
 Each fast edge in a converter is a noise source, and each has a path to the measurement port.
 
-- **dv/dt-induced noise:** the switch-node voltage edge drives a current $C_{par}\,dv/dt$ through parasitic capacitance into the chassis. This is a common-mode source. Slowing the edge or reducing $C_{par}$ cuts it, as in worked example 12 of [Thermal, EMI, and reliability](thermal-emi-reliability.md).
+- **dv/dt-induced noise:** the switch-node voltage edge drives a current $C_{par}\,dv/dt$ through parasitic capacitance into the chassis. This is a common-mode source. Slowing the edge or reducing $C_{par}$ cuts it, as in worked example 280 of [Thermal, EMI, and reliability](thermal-emi-reliability.md).
 - **di/dt-induced noise:** the switching current edge induces a voltage across the loop inductance, $L\,di/dt$. This is a differential-mode source, and it couples into the input as conducted noise.
 - **Switching-node coupling:** the switch node couples to nearby traces and to the heat sink through capacitance, which creates a separate common-mode path.
 - **Common-mode current path:** the return goes through the earth connection or the chassis capacitance back to the source. Breaking or controlling that path is usually the most effective fix.

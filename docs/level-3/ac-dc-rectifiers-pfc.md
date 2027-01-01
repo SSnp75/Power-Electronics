@@ -50,7 +50,7 @@ $$
 V_{out} > \sqrt{2}\,V_{in,rms}
 $$
 
-**Worked example 11.** For a 230 V mains input, the peak is $\sqrt{2}\cdot230 = 325\ \text{V}$. A 400 V bus gives margin for line variation and transients.
+**Worked example 131.** For a 230 V mains input, the peak is $\sqrt{2}\cdot230 = 325\ \text{V}$. A 400 V bus gives margin for line variation and transients.
 
 In continuous conduction mode, the average-current PFC controller regulates the inductor current to a sinusoidal reference scaled by the output error. The boost inductor ripple is
 
@@ -62,7 +62,7 @@ evaluated at the instantaneous input voltage, which varies over the half cycle.
 
 ## Interleaved and bridgeless PFC
 
-**Worked example 103.** At $5\ \text{A}$ peak input, a diode bridge with two $1.0\ \text{V}$ diodes conducting loses $2\cdot1.0\cdot5 = 10\ \text{W}$. A bridgeless path with two MOSFETs of $R_{DS(on)} = 0.05\ \Omega$ loses $2\cdot5^2\cdot0.05 = 2.5\ \text{W}$. The bridgeless option cuts the rectifier loss to a quarter at this current.
+**Worked example 132.** At $5\ \text{A}$ peak input, a diode bridge with two $1.0\ \text{V}$ diodes conducting loses $2\cdot1.0\cdot5 = 10\ \text{W}$. A bridgeless path with two MOSFETs of $R_{DS(on)} = 0.05\ \Omega$ loses $2\cdot5^2\cdot0.05 = 2.5\ \text{W}$. The bridgeless option cuts the rectifier loss to a quarter at this current.
 
 - **Interleaved boost:** two or more boost legs shifted in phase. The input and output ripple both fall, and the current splits across the legs, which lowers conduction loss per leg.
 - **Bridgeless PFC:** removes the input diode bridge from the current path. Two MOSFETs and two diodes (or a pair of MOSFETs in a totem-pole arrangement) carry current, which cuts the loss of two diode drops in every cycle.
@@ -70,7 +70,7 @@ evaluated at the instantaneous input voltage, which varies over the half cycle.
 
 ## Vienna rectifier
 
-**Worked example 300.** On a $800\ \text{V}$ DC output, each Vienna switch blocks $V_{dc}/2 = 400\ \text{V}$, so a $600\ \text{V}$ device is adequate where a two-level boost would need an $800\ \text{V}$ or higher device.
+**Worked example 133.** On a $800\ \text{V}$ DC output, each Vienna switch blocks $V_{dc}/2 = 400\ \text{V}$, so a $600\ \text{V}$ device is adequate where a two-level boost would need an $800\ \text{V}$ or higher device.
 
 A three-phase, three-switch, three-level PFC with a neutral connection. It uses fewer switches than a full active rectifier and keeps each switch at half the bus voltage, which makes it common in telecom and industrial rectifiers.
 
@@ -80,7 +80,7 @@ A three-phase active rectifier uses six switches in a bridge and a boost-type in
 
 ## Bidirectional AC-DC
 
-**Worked example 104.** A $10\ \text{kW}$ active front end on a $400\ \text{V}$ line-to-line grid at unity power factor carries $I = 10\,000/(\sqrt{3}\cdot400) = 14.4\ \text{A}$ in either direction. Its current rating covers both rectifying and regenerating operation.
+**Worked example 134.** A $10\ \text{kW}$ active front end on a $400\ \text{V}$ line-to-line grid at unity power factor carries $I = 10\,000/(\sqrt{3}\cdot400) = 14.4\ \text{A}$ in either direction. Its current rating covers both rectifying and regenerating operation.
 
 A bidirectional converter (an active front end) works as a rectifier when power flows from the grid and as an inverter when power flows back. Grid-tied battery systems and regenerative motor drives use this topology.
 
@@ -90,13 +90,13 @@ A single-phase diode rectifier feeds a capacitor. The output voltage follows the
 
 ## Interleaved PFC
 
-**Worked example 83.** Two interleaved boost phases at $D = 0.3$ have a combined input ripple of $|1 - 2\cdot0.3| = 0.4$ of one phase's ripple, so the input filter sees $40\%$ of the single-phase ripple.
+**Worked example 135.** Two interleaved boost phases at $D = 0.3$ have a combined input ripple of $|1 - 2\cdot0.3| = 0.4$ of one phase's ripple, so the input filter sees $40\%$ of the single-phase ripple.
 
 Interleaved PFC runs two or more boost stages out of phase. It shares the current, lowers the input and output ripple, and uses smaller magnetics per phase. Its design follows the interleaving rule in [Modulation techniques](../level-4/modulation-techniques.md).
 
 ## PWM and regenerative rectifiers
 
-**Worked example 105.** A regenerative drive returning $5\ \text{kW}$ for $2\ \text{s}$ while a load slows down sends back $5000\cdot2 = 10\ \text{kJ}$ to the grid. The rectifier must be rated for that power and its control must stop the regeneration before the DC bus overvoltage limit.
+**Worked example 136.** A regenerative drive returning $5\ \text{kW}$ for $2\ \text{s}$ while a load slows down sends back $5000\cdot2 = 10\ \text{kJ}$ to the grid. The rectifier must be rated for that power and its control must stop the regeneration before the DC bus overvoltage limit.
 
 A PWM rectifier is an active rectifier: its switches shape the input current to follow the grid voltage, so it draws near-sinusoidal current at unity power factor. A regenerative rectifier is a PWM rectifier that can reverse power flow and return energy to the grid, which is how a motor drive or an elevator returns braking energy. The control and filter follow the rules in [DC-AC inverters](dc-ac-inverters.md).
 

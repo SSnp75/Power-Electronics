@@ -24,7 +24,7 @@ $$
 p = \frac{n_i^2}{n}
 $$
 
-**Worked example 11.** For $N_D = 10^{16}\ \text{cm}^{-3}$ in silicon: $n = 10^{16}$, and $p = 10^{20}/10^{16} = 10^4\ \text{cm}^{-3}$. The minority holes are $10^{12}$ times fewer than the majority electrons.
+**Worked example 26.** For $N_D = 10^{16}\ \text{cm}^{-3}$ in silicon: $n = 10^{16}$, and $p = 10^{20}/10^{16} = 10^4\ \text{cm}^{-3}$. The minority holes are $10^{12}$ times fewer than the majority electrons.
 
 ## PN junction
 
@@ -34,7 +34,7 @@ $$
 V_{bi} = \frac{kT}{q}\ln\frac{N_A N_D}{n_i^2}
 $$
 
-**Worked example 12.** For $N_A = N_D = 10^{16}\ \text{cm}^{-3}$ in silicon at 300 K, with $kT/q = 0.0259\ \text{V}$:
+**Worked example 27.** For $N_A = N_D = 10^{16}\ \text{cm}^{-3}$ in silicon at 300 K, with $kT/q = 0.0259\ \text{V}$:
 
 $$
 V_{bi} = 0.0259\cdot\ln\frac{10^{32}}{10^{20}} = 0.0259\cdot27.6 = 0.715\ \text{V}
@@ -59,7 +59,7 @@ Reverse breakdown in a power device happens by avalanche multiplication: a carri
 
 **Why the drift layer sets voltage.** For a drift region that must hold a voltage $V_B$ at a critical field $E_c$, the required thickness is roughly $W \approx 2V_B/E_c$. Because SiC's critical field is about ten times Si's, a SiC drift layer for the same voltage is roughly ten times thinner, with about one hundredth of the resistance per unit area for a unipolar device.
 
-**Worked example 13.** A $1200\ \text{V}$ drift layer needs $W \approx 2\cdot1200/(3\times10^{5}\ \text{V/cm}) = 0.0080\ \text{cm} = 80\ \mu\text{m}$ in silicon, and about $8\ \mu\text{m}$ in SiC at $3\times10^6\ \text{V/cm}$. The approximation ignores doping details, but the ratio is the useful result.
+**Worked example 28.** A $1200\ \text{V}$ drift layer needs $W \approx 2\cdot1200/(3\times10^{5}\ \text{V/cm}) = 0.0080\ \text{cm} = 80\ \mu\text{m}$ in silicon, and about $8\ \mu\text{m}$ in SiC at $3\times10^6\ \text{V/cm}$. The approximation ignores doping details, but the ratio is the useful result.
 
 ## Conduction losses
 
@@ -71,7 +71,7 @@ Switching a bipolar device (a PN diode, or an IGBT's minority-carrier region) re
 
 ## Reverse recovery
 
-**Worked example 81.** A diode with $Q_{rr} = 200\ \text{nC}$ switching $400\ \text{V}$ loses $\tfrac{1}{2}Q_{rr}V = 40\ \mu\text{J}$ per event. At $100\ \text{kHz}$ that is $40\times10^{-6}\cdot10^5 = 4\ \text{W}$.
+**Worked example 29.** A diode with $Q_{rr} = 200\ \text{nC}$ switching $400\ \text{V}$ loses $\tfrac{1}{2}Q_{rr}V = 40\ \mu\text{J}$ per event. At $100\ \text{kHz}$ that is $40\times10^{-6}\cdot10^5 = 4\ \text{W}$.
 
 When a PN diode switches from forward to reverse, its stored charge must be swept out before it can block. The reverse current peaks and then collapses, and that collapse causes the voltage overshoot and loss described in [Three-phase power and losses](three-phase-and-losses.md).
 
@@ -99,7 +99,7 @@ The safe operating area (SOA) is the range of voltage, current, and time a devic
 ??? success "Solution"
     The product is $N_A N_D = 10^{17}\cdot10^{15} = 10^{32}\ \text{cm}^{-6}$. Then $V_{bi} = 0.0259\cdot\ln(10^{32}/10^{20}) = 0.0259\cdot27.6 = 0.715\ \text{V}$.
 
-    The result matches worked example 12, because the built-in potential depends only on the product $N_A N_D$.
+    The result matches worked example 27, because the built-in potential depends only on the product $N_A N_D$.
 
 **Problem 3.** A 600 V drift layer in silicon uses a critical field of $3\times10^5\ \text{V/cm}$. Find the approximate thickness with $W \approx 2V_B/E_c$, and compare it with a SiC layer at $3\times10^6\ \text{V/cm}$.
 

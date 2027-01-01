@@ -4,7 +4,7 @@ A digital controller replaces the analog compensator with code running on a micr
 
 ## Architecture
 
-**Worked example 127.** A loop at $500\ \text{kHz}$ with $0.2\ \mu\text{s}$ of sampling and $0.8\ \mu\text{s}$ of computation has a delay of $1.0\ \mu\text{s}$, half a switching period. At $f_c = 50\ \text{kHz}$ the phase lag is $360\cdot50\times10^{3}\cdot1\times10^{-6} = 18^\circ$.
+**Worked example 197.** A loop at $500\ \text{kHz}$ with $0.2\ \mu\text{s}$ of sampling and $0.8\ \mu\text{s}$ of computation has a delay of $1.0\ \mu\text{s}$, half a switching period. At $f_c = 50\ \text{kHz}$ the phase lag is $360\cdot50\times10^{3}\cdot1\times10^{-6} = 18^\circ$.
 
 A digital power loop has four parts:
 
@@ -23,7 +23,7 @@ $$
 \text{LSB} = \frac{V_{ref}}{2^N}
 $$
 
-**Worked example 47.** A 12-bit ADC with a 3.3 V reference has $\text{LSB} = 3.3/4096 = 0.806\ \text{mV}$. A regulated output of 5 V measured through a divider with a ratio of 0.5 has its resolution multiplied by 2, so the output resolution is $1.6\ \text{mV}$. A loop that regulates tighter than about 2 LSB cannot see its own error.
+**Worked example 198.** A 12-bit ADC with a 3.3 V reference has $\text{LSB} = 3.3/4096 = 0.806\ \text{mV}$. A regulated output of 5 V measured through a divider with a ratio of 0.5 has its resolution multiplied by 2, so the output resolution is $1.6\ \text{mV}$. A loop that regulates tighter than about 2 LSB cannot see its own error.
 
 Sampling should happen at a well-defined point in the switching period. Sampling at the peak of the switching ripple or during a switching edge adds noise. Many digital controllers sample at the middle of the on time or at the valley, aligned with the PWM.
 
@@ -31,7 +31,7 @@ Sampling should happen at a well-defined point in the switching period. Sampling
 
 A timer counts a clock $f_{clk}$ each switching period. The number of counts per period is $f_{clk}/f_{sw}$, and the duty-cycle resolution is set by it:
 
-**Worked example 48.** A 200 MHz timer with $f_{sw} = 500\ \text{kHz}$ has $200\,000\,000/500\,000 = 400$ counts per period. Duty-cycle resolution is about $\log_2 400 = 8.6$ bits. If the loop needs finer control, raise the clock, raise the switching frequency's count, or use a high-resolution PWM with sub-count dithering.
+**Worked example 199.** A 200 MHz timer with $f_{sw} = 500\ \text{kHz}$ has $200\,000\,000/500\,000 = 400$ counts per period. Duty-cycle resolution is about $\log_2 400 = 8.6$ bits. If the loop needs finer control, raise the clock, raise the switching frequency's count, or use a high-resolution PWM with sub-count dithering.
 
 ## Sampling delay and computation delay
 
@@ -59,29 +59,29 @@ $$
 
 where $e[k]$ is the error, $u[k]$ is the control output, and $T_s$ is the control sample period. Convert an analog compensator to a digital one with a bilinear (Tustin) or similar transform, then check the discrete loop's crossover and phase margin. The transform shifts the response, so the digital design must be verified against its discrete model.
 
-**Worked example 49.** A discrete integrator $u[k] = u[k-1] + K_i T_s e[k]$ with $K_i = 1000\ \text{s}^{-1}$ and $T_s = 2\ \mu\text{s}$ adds $0.002$ to the output per unit error per sample. The gain rises by $K_i T_s$ per sample, so a loop gain must be checked against the sample rate, not only against the analog design.
+**Worked example 200.** A discrete integrator $u[k] = u[k-1] + K_i T_s e[k]$ with $K_i = 1000\ \text{s}^{-1}$ and $T_s = 2\ \mu\text{s}$ adds $0.002$ to the output per unit error per sample. The gain rises by $K_i T_s$ per sample, so a loop gain must be checked against the sample rate, not only against the analog design.
 
 ## Interrupt-driven control and real-time scheduling
 
 A control loop runs in an interrupt that fires at the PWM rate. Its execution time must fit within the period with margin, and all other tasks, such as communication or telemetry, must run at lower priority or in a background loop. A control interrupt that overruns its period causes missed samples and unstable behavior.
 
-**Worked example 50.** At $f_{sw} = 500\ \text{kHz}$, the control period is $2\ \mu\text{s}$. If the control law takes $1.2\ \mu\text{s}$, the CPU has $0.8\ \mu\text{s}$ per period for everything else, and the load is $60\%$. Keep this load well under $100\%$ to leave room for interrupt latency.
+**Worked example 201.** At $f_{sw} = 500\ \text{kHz}$, the control period is $2\ \mu\text{s}$. If the control law takes $1.2\ \mu\text{s}$, the CPU has $0.8\ \mu\text{s}$ per period for everything else, and the load is $60\%$. Keep this load well under $100\%$ to leave room for interrupt latency.
 
 ## Digital current-mode and voltage-mode control
 
-**Worked example 128.** A digital current loop inside a digital voltage loop adds both delays. If each loop has the $18^\circ$ lag from worked example 127 at $50\ \text{kHz}$, the outer loop has $36^\circ$ less phase than its analog counterpart, which must come from the compensator.
+**Worked example 202.** A digital current loop inside a digital voltage loop adds both delays. If each loop has the $18^\circ$ lag from worked example 197 at $50\ \text{kHz}$, the outer loop has $36^\circ$ less phase than its analog counterpart, which must come from the compensator.
 
 Digital voltage-mode control uses one loop on the output voltage. Digital current-mode control adds an inner current loop, the same as analog current mode, and the inner loop's delay adds to the total.
 
 ## Adaptive control
 
-**Worked example 129.** An estimator updates an inductance estimate from the prediction error. For a nominal $10\ \mu\text{H}$, the estimate is bounded to $\pm20\%$, between $8$ and $12\ \mu\text{H}$. An estimate of $13\ \mu\text{H}$ hits the bound, so the controller stops adapting and raises a fault instead of trusting a drifted model.
+**Worked example 203.** An estimator updates an inductance estimate from the prediction error. For a nominal $10\ \mu\text{H}$, the estimate is bounded to $\pm20\%$, between $8$ and $12\ \mu\text{H}$. An estimate of $13\ \mu\text{H}$ hits the bound, so the controller stops adapting and raises a fault instead of trusting a drifted model.
 
 Adaptive control updates its parameters from measurement. It can track a changing load, a drifting inductance, or a capacitor's aging. Its risk is instability if the parameter estimate is wrong, so bound the parameter range and check stability over the full range.
 
 ## Model predictive control
 
-**Worked example 306.** The model predicts $4.6\ \text{V}$ for one switch state and $5.3\ \text{V}$ for the other, with a reference of $5.0\ \text{V}$. The tracking costs $(e)^2$ are $0.16$ and $0.09$, so the controller applies the second state. If a switching-count penalty were added to the cost, the choice could change when the two costs are close.
+**Worked example 204.** The model predicts $4.6\ \text{V}$ for one switch state and $5.3\ \text{V}$ for the other, with a reference of $5.0\ \text{V}$. The tracking costs $(e)^2$ are $0.16$ and $0.09$, so the controller applies the second state. If a switching-count penalty were added to the cost, the choice could change when the two costs are close.
 
 Model predictive control (MPC) predicts the converter's behavior over a short horizon for each possible switch state, and picks the state that minimizes a cost function. Its cost usually combines tracking error and switching count. MPC handles constraints directly, but it needs an accurate model and enough computation to run each prediction within one sample.
 
@@ -97,13 +97,13 @@ where $L_o$ sets how fast the estimate converges. Observers let a design drop a 
 
 ## Fault detection
 
-**Worked example 130.** A $5\ \text{V}$ reference ADC channel has a plausibility window of $\pm0.1\ \text{V}$. A reading of $4.98\ \text{V}$ passes, and $5.4\ \text{V}$ fails and raises a fault. A stuck sensor shows as a value that does not change over $N$ samples. At $1\ \text{kHz}$ sampling with $N = 100$, a stuck channel is detected within $0.1\ \text{s}$.
+**Worked example 205.** A $5\ \text{V}$ reference ADC channel has a plausibility window of $\pm0.1\ \text{V}$. A reading of $4.98\ \text{V}$ passes, and $5.4\ \text{V}$ fails and raises a fault. A stuck sensor shows as a value that does not change over $N$ samples. At $1\ \text{kHz}$ sampling with $N = 100$, a stuck channel is detected within $0.1\ \text{s}$.
 
 Digital control can detect faults from the measured signals. Examples include overcurrent trends, output voltage that does not track the reference, and an ADC reading that is stuck or out of range. A fault detector should be tested with injected faults, not only with normal operation.
 
 ## Telemetry and firmware validation
 
-**Worked example 131.** A control interrupt with a $2\ \mu\text{s}$ period and a measured worst-case jitter of $0.1\ \mu\text{s}$ has jitter at $0.1/2 = 5\%$ of the period. Validate the worst-case latency measured on the target processor, not the nominal figure from the datasheet.
+**Worked example 206.** A control interrupt with a $2\ \mu\text{s}$ period and a measured worst-case jitter of $0.1\ \mu\text{s}$ has jitter at $0.1/2 = 5\%$ of the period. Validate the worst-case latency measured on the target processor, not the nominal figure from the datasheet.
 
 Telemetry reports voltages, currents, temperatures, and fault counts over a communication link. Log them at a rate that fits the interface, and keep the most recent fault history in non-volatile memory.
 
@@ -111,7 +111,7 @@ Firmware validation tests the code against its requirements: timing on the targe
 
 ## Microcontroller-based, DSP-based, and FPGA-based control
 
-**Worked example 132.** A $500\ \text{kHz}$ loop has a $2\ \mu\text{s}$ period. A $100\ \text{MHz}$ microcontroller executes $200$ cycles in that period, and a $200\ \text{MHz}$ DSP executes $400$. A control law of $300$ cycles fits the DSP with room for other tasks, but not the microcontroller.
+**Worked example 207.** A $500\ \text{kHz}$ loop has a $2\ \mu\text{s}$ period. A $100\ \text{MHz}$ microcontroller executes $200$ cycles in that period, and a $200\ \text{MHz}$ DSP executes $400$. A control law of $300$ cycles fits the DSP with room for other tasks, but not the microcontroller.
 
 A microcontroller (MCU) is the simplest platform. It has a general CPU, timers, and ADCs, and it suits moderate-rate loops at low cost. A digital signal processor (DSP) adds hardware multiply-accumulate units and fast ADCs, which suit high-rate control loops. An FPGA runs the control logic in parallel hardware, which gives the lowest and most predictable latency, at the cost of a harder design and verification task.
 

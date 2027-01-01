@@ -6,7 +6,7 @@ Passive components set how much ripple a converter produces, how much energy it 
 
 Power resistors and current-sense resistors are rated by power, temperature coefficient, and tolerance. A current-sense resistor dissipates $I^2R$ and sets the accuracy of the current-limit signal.
 
-**Worked example 4.** A $10\ \text{A}$ load uses a $5\ \text{m}\Omega$ shunt. The sense voltage is $10 \cdot 0.005 = 50\ \text{mV}$. The dissipation is $10^2 \cdot 0.005 = 0.5\ \text{W}$. A 1 W resistor gives a margin of two.
+**Worked example 116.** A $10\ \text{A}$ load uses a $5\ \text{m}\Omega$ shunt. The sense voltage is $10 \cdot 0.005 = 50\ \text{mV}$. The dissipation is $10^2 \cdot 0.005 = 0.5\ \text{W}$. A 1 W resistor gives a margin of two.
 
 A shunt with a $\pm 1\%$ tolerance and $\pm 50\ \text{ppm/°C}$ tempco introduces a current-limit error that grows with temperature. Include this error when you set the protection threshold.
 
@@ -19,7 +19,7 @@ An inductor stores energy $E = \tfrac{1}{2}LI^2$. Its key specifications are:
 - **Temperature rise current** $I_{rms}$, which sets the self-heating from copper loss.
 - **AC loss** from core loss and proximity effect, covered in [Level 4](../level-4/magnetics-and-losses.md).
 
-**Worked example 5.** A boost inductor carries 3.9 A peak. With $I_{sat} = 4.5\ \text{A}$ (at 20% inductance drop), the design has 15% margin. A transient of 1.5 times the nominal current would saturate it, so the design needs either a larger core or a current limit.
+**Worked example 117.** A boost inductor carries 3.9 A peak. With $I_{sat} = 4.5\ \text{A}$ (at 20% inductance drop), the design has 15% margin. A transient of 1.5 times the nominal current would saturate it, so the design needs either a larger core or a current limit.
 
 ## Transformers
 
@@ -64,7 +64,7 @@ $$
 
 where $L_0$ is the rated life at the maximum temperature $T_{max}$, $T_{amb}$ is the ambient, and $\Delta T$ is the self-heating from ripple current. Each 10 °C of reduction doubles life.
 
-**Worked example 6.** A capacitor is rated for 2000 h at 105 °C. It runs at $T_{amb} = 65\ \text{°C}$ with $\Delta T = 10\ \text{°C}$.
+**Worked example 118.** A capacitor is rated for 2000 h at 105 °C. It runs at $T_{amb} = 65\ \text{°C}$ with $\Delta T = 10\ \text{°C}$.
 
 $$
 L = 2000\cdot2^{(105 - 65 - 10)/10} = 2000\cdot2^{3} = 16\,000\ \text{h}
@@ -84,11 +84,11 @@ $$
 |Z_{cm}| = 2\pi f L_{cm}
 $$
 
-**Worked example 298.** A $1\ \text{mH}$ common-mode choke at $150\ \text{kHz}$ presents $|Z_{cm}| = 2\pi\cdot150\times10^{3}\cdot10^{-3} = 942\ \Omega$ to common-mode current. Compared with a $50\ \Omega$ source and load, the choke attenuates common-mode noise strongly at this frequency. The differential current sees only the leakage inductance, which is much smaller, so the line current is barely affected. It presents high impedance to common-mode current and little impedance to the differential line current. A differential-mode inductor is a plain inductor in the line. The choke, together with the X and Y capacitors, forms the EMI filter covered in [Level 6](../level-6/thermal-emi-reliability.md).
+**Worked example 119.** A $1\ \text{mH}$ common-mode choke at $150\ \text{kHz}$ presents $|Z_{cm}| = 2\pi\cdot150\times10^{3}\cdot10^{-3} = 942\ \Omega$ to common-mode current. Compared with a $50\ \Omega$ source and load, the choke attenuates common-mode noise strongly at this frequency. The differential current sees only the leakage inductance, which is much smaller, so the line current is barely affected. It presents high impedance to common-mode current and little impedance to the differential line current. A differential-mode inductor is a plain inductor in the line. The choke, together with the X and Y capacitors, forms the EMI filter covered in [Level 6](../level-6/thermal-emi-reliability.md).
 
 ## Polymer capacitors
 
-**Worked example 93.** At a ripple current of $2\ \text{A}$, a polymer capacitor with $10\ \text{m}\Omega$ ESR dissipates $4\cdot0.010 = 0.04\ \text{W}$. An electrolytic with $60\ \text{m}\Omega$ dissipates $0.24\ \text{W}$ at the same current, six times more heat.
+**Worked example 120.** At a ripple current of $2\ \text{A}$, a polymer capacitor with $10\ \text{m}\Omega$ ESR dissipates $4\cdot0.010 = 0.04\ \text{W}$. An electrolytic with $60\ \text{m}\Omega$ dissipates $0.24\ \text{W}$ at the same current, six times more heat.
 
 A polymer aluminum capacitor replaces the liquid electrolyte with a conductive polymer. Its ESR is low and stable over temperature, and its ripple-current rating is high for its size. Its capacitance per volume is lower than a wet electrolytic, and it can fail short, so its voltage derating matters.
 
@@ -96,11 +96,11 @@ A polymer aluminum capacitor replaces the liquid electrolyte with a conductive p
 
 A supercapacitor stores energy electrostatically in a double layer, with very high capacitance and low voltage per cell. It buffers short, high-power events. Its energy is $E = \tfrac{1}{2}CV^2$, and its usable energy runs from its full voltage down to the minimum voltage of the converter that uses it.
 
-**Worked example 60.** A $100\ \text{F}$ supercapacitor charged to $2.5\ \text{V}$ stores $0.5\cdot100\cdot6.25 = 312\ \text{J}$. If the converter needs $1.5\ \text{V}$ minimum, the usable energy is $0.5\cdot100\cdot(6.25 - 2.25) = 200\ \text{J}$.
+**Worked example 121.** A $100\ \text{F}$ supercapacitor charged to $2.5\ \text{V}$ stores $0.5\cdot100\cdot6.25 = 312\ \text{J}$. If the converter needs $1.5\ \text{V}$ minimum, the usable energy is $0.5\cdot100\cdot(6.25 - 2.25) = 200\ \text{J}$.
 
 ## Capacitor aging
 
-**Worked example 94.** An electrolytic rated $2000\ \text{h}$ at $105\ \text{°C}$ that runs at $85\ \text{°C}$ with no self-heating is $(105-85)/10 = 2$ halvings below its rating in the life rule, so its life is $2000\cdot2^{2} = 8000\ \text{h}$.
+**Worked example 122.** An electrolytic rated $2000\ \text{h}$ at $105\ \text{°C}$ that runs at $85\ \text{°C}$ with no self-heating is $(105-85)/10 = 2$ halvings below its rating in the life rule, so its life is $2000\cdot2^{2} = 8000\ \text{h}$.
 
 Electrolytic capacitors lose capacitance and gain ESR as the electrolyte dries out. The electrolytic lifetime rule earlier on this page describes the temperature effect. A design should check ESR and capacitance at end of life, not at the start.
 

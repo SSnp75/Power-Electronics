@@ -24,7 +24,7 @@ $$
 Q = \sqrt{\frac{R_{high}}{R_{low}} - 1}
 $$
 
-**Worked example 35.** To match $50\ \Omega$ down to $5\ \Omega$, the network's $Q$ is $\sqrt{50/5 - 1} = \sqrt{9} = 3$. The series and shunt reactances follow from $Q$ and the two resistances.
+**Worked example 457.** To match $50\ \Omega$ down to $5\ \Omega$, the network's $Q$ is $\sqrt{50/5 - 1} = \sqrt{9} = 3$. The series and shunt reactances follow from $Q$ and the two resistances.
 
 ## RF power measurement
 
@@ -34,7 +34,7 @@ $$
 P_{dBm} = 10\log_{10}\frac{P}{1\ \text{mW}}
 $$
 
-**Worked example 36.** A $1\ \text{W}$ output is $10\log_{10}(1000) = 30\ \text{dBm}$. A $100\ \text{mW}$ output is $20\ \text{dBm}$.
+**Worked example 458.** A $1\ \text{W}$ output is $10\log_{10}(1000) = 30\ \text{dBm}$. A $100\ \text{mW}$ output is $20\ \text{dBm}$.
 
 Measure the power at the load, with a matched power sensor, because the power at a mismatched point includes reflections.
 
@@ -42,11 +42,11 @@ Measure the power at the load, with a matched power sensor, because the power at
 
 At MHz frequencies, magnetic cores must have low loss at high frequency. Use ferrites designed for that range, air-core inductors, or planar windings. The skin depth is small, so use Litz wire or a thin foil.
 
-**Worked example 37.** At $1\ \text{MHz}$, the skin depth of copper is $\delta = \sqrt{1.72\times10^{-8}/(\pi\cdot10^{6}\cdot4\pi\times10^{-7})} = 66\ \mu\text{m}$. A strand diameter of about $130\ \mu\text{m}$ or less is a practical limit for a single-strand winding at this frequency.
+**Worked example 459.** At $1\ \text{MHz}$, the skin depth of copper is $\delta = \sqrt{1.72\times10^{-8}/(\pi\cdot10^{6}\cdot4\pi\times10^{-7})} = 66\ \mu\text{m}$. A strand diameter of about $130\ \mu\text{m}$ or less is a practical limit for a single-strand winding at this frequency.
 
 ## Very-high-frequency DC-DC converters
 
-**Worked example 245.** Inductance for a given ripple scales as $1/f$. Moving from $1\ \text{MHz}$ to $10\ \text{MHz}$ cuts the required inductance by a factor of ten. The loop inductance of the layout must fall by the same kind of factor to keep the overshoot the same.
+**Worked example 460.** Inductance for a given ripple scales as $1/f$. Moving from $1\ \text{MHz}$ to $10\ \text{MHz}$ cuts the required inductance by a factor of ten. The loop inductance of the layout must fall by the same kind of factor to keep the overshoot the same.
 
 At tens of MHz, the converter's inductor and capacitor become small, but the switching loss and the layout parasitics dominate. Wide-bandgap devices and integrated magnetics make these converters practical. The loop inductance must be a fraction of a nanohenry.
 
@@ -56,7 +56,7 @@ At MHz switching, the inductor size scales as $1/f$. Moving from $500\ \text{kHz
 
 ## RF plasma power supplies
 
-**Worked example 246.** A plasma supply delivers $1\ \text{kW}$ forward, and $10\%$ of it is reflected from the load. The $100\ \text{W}$ that returns must be absorbed by the matching network or a dummy load, or the amplifier's output stage sees it as excess stress.
+**Worked example 461.** A plasma supply delivers $1\ \text{kW}$ forward, and $10\%$ of it is reflected from the load. The $100\ \text{W}$ that returns must be absorbed by the matching network or a dummy load, or the amplifier's output stage sees it as excess stress.
 
 A plasma supply drives a load whose impedance changes with the plasma state. It needs an impedance-matching network that tracks the load and a fast-acting protection for arcs. Its output frequency is set by the process, often in the MHz range.
 
@@ -64,11 +64,11 @@ A plasma supply drives a load whose impedance changes with the plasma state. It 
 
 Inductive power transfer couples energy through a magnetic field between two resonant coils, as described in [Advanced technologies](../level-8/advanced-technologies.md). Capacitive power transfer couples energy through an electric field between two plates, with the coupling capacitance $C_c = \varepsilon_0\varepsilon_r A/d$ forming a resonant pair with a series inductor.
 
-**Worked example 38.** A coupling capacitance of $100\ \text{pF}$ with a $10\ \mu\text{H}$ inductor resonates at $f = 1/(2\pi\sqrt{10^{-5}\cdot10^{-10}}) = 5.0\ \text{MHz}$.
+**Worked example 462.** A coupling capacitance of $100\ \text{pF}$ with a $10\ \mu\text{H}$ inductor resonates at $f = 1/(2\pi\sqrt{10^{-5}\cdot10^{-10}}) = 5.0\ \text{MHz}$.
 
 ## Resonant coupling optimization
 
-**Worked example 247.** With coupling $k = 0.2$ and quality factors $Q_1 = Q_2 = 500$, $x = k^2Q_1Q_2 = 0.04\cdot250\,000 = 10\,000$. The maximum efficiency is $\eta = x/(1+\sqrt{1+x})^2 = 10\,000/101.0^2 = 0.98$. Raising $Q$ helps only while the coupling is strong enough to use it.
+**Worked example 463.** With coupling $k = 0.2$ and quality factors $Q_1 = Q_2 = 500$, $x = k^2Q_1Q_2 = 0.04\cdot250\,000 = 10\,000$. The maximum efficiency is $\eta = x/(1+\sqrt{1+x})^2 = 10\,000/101.0^2 = 0.98$. Raising $Q$ helps only while the coupling is strong enough to use it.
 
 Maximum efficiency of a resonant link depends on the coupling coefficient and the quality factors of its two resonators, as derived in [Advanced technologies](../level-8/advanced-technologies.md). Raising the quality factor helps only if the coupling is strong enough to use it.
 

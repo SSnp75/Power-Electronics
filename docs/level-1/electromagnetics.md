@@ -39,7 +39,7 @@ $$
 L = \frac{N^2}{\mathcal{R}}
 $$
 
-**Worked example 8.** A toroid has mean length $l = 0.1\ \text{m}$, cross-section $A = 10^{-4}\ \text{m}^2$, and $\mu_r = 2000$ with $N = 100$ turns:
+**Worked example 12.** A toroid has mean length $l = 0.1\ \text{m}$, cross-section $A = 10^{-4}\ \text{m}^2$, and $\mu_r = 2000$ with $N = 100$ turns:
 
 $$
 \mathcal{R} = \frac{0.1}{4\pi\times10^{-7}\cdot2000\cdot10^{-4}} = 3.98\times10^{5}\ \text{A·turn/Wb}, \qquad L = \frac{100^2}{3.98\times10^{5}} = 25\ \text{mH}
@@ -69,7 +69,7 @@ Doubling the lamination thickness quadruples the eddy loss, so thin laminations 
 
 ## Skin and proximity effects
 
-**Worked example 79.** Skin depth scales as $1/\sqrt{f}$. From $0.209\ \text{mm}$ at $100\ \text{kHz}$, the depth at $50\ \text{kHz}$ is $0.209\cdot\sqrt{100/50} = 0.296\ \text{mm}$. Halving the frequency raises the depth by $\sqrt{2}$.
+**Worked example 13.** Skin depth scales as $1/\sqrt{f}$. From $0.209\ \text{mm}$ at $100\ \text{kHz}$, the depth at $50\ \text{kHz}$ is $0.209\cdot\sqrt{100/50} = 0.296\ \text{mm}$. Halving the frequency raises the depth by $\sqrt{2}$.
 
 Skin effect concentrates current near the conductor surface at high frequency. Proximity effect does the same from nearby conductors' fields. Both raise the winding's AC resistance, and both are covered with the skin depth formula in [Magnetics and loss budgets](../level-4/magnetics-and-losses.md).
 
@@ -83,13 +83,13 @@ $$
 
 The leakage inductance is the part of the self-inductance that does not couple: $L_{lk} = (1 - k^2)L_1$.
 
-**Worked example 9.** Windings of $L_1 = 100\ \mu\text{H}$ and $L_2 = 400\ \mu\text{H}$ with $k = 0.95$ have $M = 0.95\sqrt{4\times10^{-8}} = 190\ \mu\text{H}$. The leakage on winding 1 is $(1 - 0.9025)\cdot100\ \mu\text{H} = 9.75\ \mu\text{H}$.
+**Worked example 14.** Windings of $L_1 = 100\ \mu\text{H}$ and $L_2 = 400\ \mu\text{H}$ with $k = 0.95$ have $M = 0.95\sqrt{4\times10^{-8}} = 190\ \mu\text{H}$. The leakage on winding 1 is $(1 - 0.9025)\cdot100\ \mu\text{H} = 9.75\ \mu\text{H}$.
 
 ## Parasitic capacitance
 
 A parallel-plate capacitance is $C = \varepsilon_0\varepsilon_r A/d$. Two copper areas on a PCB create a capacitance, and so do the windings of a transformer.
 
-**Worked example 10.** A $10\ \text{mm}^2$ pad faces a ground plane across $0.2\ \text{mm}$ of FR-4 with $\varepsilon_r = 4.5$:
+**Worked example 15.** A $10\ \text{mm}^2$ pad faces a ground plane across $0.2\ \text{mm}$ of FR-4 with $\varepsilon_r = 4.5$:
 
 $$
 C = 8.85\times10^{-12}\cdot4.5\cdot\frac{10^{-5}}{2\times10^{-4}} = 2.0\ \text{pF}
@@ -103,7 +103,7 @@ Magnetic energy in an inductor is $E = \tfrac{1}{2}LI^2$. The energy density in 
 
 ## High-frequency electromagnetic effects
 
-**Worked example 80.** The free-space wavelength is $\lambda = c/f$, which is $30\ \text{m}$ at $10\ \text{MHz}$ and $0.3\ \text{m}$ at $1\ \text{GHz}$. A $3\ \text{cm}$ trace is $0.1\%$ of a wavelength at $10\ \text{MHz}$, so it acts as a lumped element, but it is $10\%$ of a wavelength at $1\ \text{GHz}$ and behaves as a transmission line.
+**Worked example 16.** The free-space wavelength is $\lambda = c/f$, which is $30\ \text{m}$ at $10\ \text{MHz}$ and $0.3\ \text{m}$ at $1\ \text{GHz}$. A $3\ \text{cm}$ trace is $0.1\%$ of a wavelength at $10\ \text{MHz}$, so it acts as a lumped element, but it is $10\%$ of a wavelength at $1\ \text{GHz}$ and behaves as a transmission line.
 
 At high frequency, the wavelength becomes comparable to the board and cable dimensions, so trace lengths act as transmission lines, and radiation from loops becomes significant. Loop area and dimensions that were negligible at 50 Hz set the EMI behavior at 10 MHz. This is the physical reason for the layout rules in [PCB design](../level-6/pcb-design.md).
 
@@ -115,7 +115,7 @@ Magnetic saturation occurs when the flux density reaches $B_{sat}$. Above it, th
 
 ## Electric and magnetic fields and electromagnetic coupling
 
-**Worked example 293.** The energy density of an electric field in air is $\tfrac{1}{2}\varepsilon_0 E^2$. At $E = 1\ \text{MV/m}$ it is $\tfrac{1}{2}\cdot8.85\times10^{-12}\cdot10^{12} = 4.4\ \text{J/m}^3$. A gap of $1\ \text{cm}^3$ under that field holds about $4.4\ \mu\text{J}$, which is small, but it is the energy a discharge in that gap releases.
+**Worked example 17.** The energy density of an electric field in air is $\tfrac{1}{2}\varepsilon_0 E^2$. At $E = 1\ \text{MV/m}$ it is $\tfrac{1}{2}\cdot8.85\times10^{-12}\cdot10^{12} = 4.4\ \text{J/m}^3$. A gap of $1\ \text{cm}^3$ under that field holds about $4.4\ \mu\text{J}$, which is small, but it is the energy a discharge in that gap releases.
 
 Electric fields store energy between conductors at different potentials, and magnetic fields store energy around conductors carrying current. Electromagnetic coupling transfers energy between circuits through shared flux (mutual inductance) or shared electric field (capacitive coupling). Transformers use the first, and the common-mode noise path in [EMI measurement and design](../level-6/emi-measurement-and-design.md) uses the second.
 

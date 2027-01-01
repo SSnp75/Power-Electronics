@@ -17,19 +17,19 @@ $$
 
 Every nodal and mesh method below is KCL or KVL written for a particular set of unknowns.
 
-**Worked example 296.** Three resistors $R_1 = 2\ \Omega$, $R_2 = 4\ \Omega$, and $R_3 = 6\ \Omega$ are in series across $12\ \text{V}$. The series current is $I = 12/12 = 1\ \text{A}$. KVL around the loop gives the voltage drops $2\ \text{V}$, $4\ \text{V}$, and $6\ \text{V}$, which sum to $12\ \text{V}$. KCL holds at each junction because the same $1\ \text{A}$ enters and leaves each node.
+**Worked example 1.** Three resistors $R_1 = 2\ \Omega$, $R_2 = 4\ \Omega$, and $R_3 = 6\ \Omega$ are in series across $12\ \text{V}$. The series current is $I = 12/12 = 1\ \text{A}$. KVL around the loop gives the voltage drops $2\ \text{V}$, $4\ \text{V}$, and $6\ \text{V}$, which sum to $12\ \text{V}$. KCL holds at each junction because the same $1\ \text{A}$ enters and leaves each node.
 
 ## Nodal analysis
 
 Choose a reference (ground) node and write KCL at each other node, with currents written as voltage differences divided by resistance.
 
-**Worked example 1.** A $2\ \text{A}$ current source feeds a node connected to ground through $R_1 = 4\ \Omega$ and $R_2 = 4\ \Omega$ in parallel. KCL at the node gives $2 = V/4 + V/4$, so $V = 4\ \text{V}$. The equivalent resistance $R_1\|R_2 = 2\ \Omega$ times $2\ \text{A}$ gives the same result.
+**Worked example 2.** A $2\ \text{A}$ current source feeds a node connected to ground through $R_1 = 4\ \Omega$ and $R_2 = 4\ \Omega$ in parallel. KCL at the node gives $2 = V/4 + V/4$, so $V = 4\ \text{V}$. The equivalent resistance $R_1\|R_2 = 2\ \Omega$ times $2\ \text{A}$ gives the same result.
 
 ## Mesh analysis
 
 Assign a loop current to each independent loop and write KVL around each loop.
 
-**Worked example 2.** Loop 1 has a $10\ \text{V}$ source, $R_1 = 2\ \Omega$, and a shared resistor $R_3 = 5\ \Omega$. Loop 2 has $R_2 = 3\ \Omega$ and the shared $R_3$. The KVL equations are
+**Worked example 3.** Loop 1 has a $10\ \text{V}$ source, $R_1 = 2\ \Omega$, and a shared resistor $R_3 = 5\ \Omega$. Loop 2 has $R_2 = 3\ \Omega$ and the shared $R_3$. The KVL equations are
 
 $$
 (R_1 + R_3)I_1 - R_3 I_2 = 10, \qquad -R_3 I_1 + (R_2 + R_3) I_2 = 0
@@ -47,7 +47,7 @@ $$
 
 $V_{th}$ is the open-circuit voltage, and $R_{th}$ is the resistance seen looking back into the network with its independent sources turned off.
 
-**Worked example 3.** A $12\ \text{V}$ source feeds a divider of $R_1 = 3\ \Omega$ in series with $R_2 = 6\ \Omega$. Across $R_2$:
+**Worked example 4.** A $12\ \text{V}$ source feeds a divider of $R_1 = 3\ \Omega$ in series with $R_2 = 6\ \Omega$. Across $R_2$:
 
 $$
 V_{th} = 12\cdot\frac{6}{9} = 8\ \text{V}, \qquad R_{th} = 3\|6 = 2\ \Omega, \qquad I_N = 4\ \text{A}
@@ -57,7 +57,7 @@ $$
 
 In a linear network with several independent sources, the response is the sum of the responses to each source acting alone, with the other voltage sources shorted and current sources opened.
 
-**Worked example 4.** Use the $12\ \text{V}$ source with $R_1 = 3\ \Omega$ in series, and $R_2 = 6\ \Omega$ from the node to ground. Add a $2\ \text{A}$ current source injecting into the same node. Find the node voltage $V$.
+**Worked example 5.** Use the $12\ \text{V}$ source with $R_1 = 3\ \Omega$ in series, and $R_2 = 6\ \Omega$ from the node to ground. Add a $2\ \text{A}$ current source injecting into the same node. Find the node voltage $V$.
 
 - With the $12\ \text{V}$ source alone (current source opened), $V = 12\cdot6/9 = 8\ \text{V}$.
 - With the current source alone (voltage source shorted), $R_1\|R_2 = 2\ \Omega$ carries the current, so $V = 2\cdot2 = 4\ \text{V}$.
@@ -73,7 +73,7 @@ $$
 P_{max} = \frac{V_{th}^2}{4R_{th}}
 $$
 
-**Worked example 5.** With $V_{th} = 8\ \text{V}$ and $R_{th} = 2\ \Omega$ from worked example 3, the maximum load power is $64/8 = 8\ \text{W}$, delivered when $R_L = 2\ \Omega$. Matching impedance maximizes power, but it halves the efficiency, so power converters avoid matching and aim for low source impedance.
+**Worked example 6.** With $V_{th} = 8\ \text{V}$ and $R_{th} = 2\ \Omega$ from worked example 4, the maximum load power is $64/8 = 8\ \text{W}$, delivered when $R_L = 2\ \Omega$. Matching impedance maximizes power, but it halves the efficiency, so power converters avoid matching and aim for low source impedance.
 
 ## AC steady-state analysis and phasors
 
@@ -85,7 +85,7 @@ $$
 
 The admittance is $Y = 1/Z = G + jB$, where $G$ is the conductance and $B$ the susceptance.
 
-**Worked example 6.** A $10\ \Omega$ resistor in series with $L = 10\ \text{mH}$ at $f = 1\ \text{kHz}$:
+**Worked example 7.** A $10\ \Omega$ resistor in series with $L = 10\ \text{mH}$ at $f = 1\ \text{kHz}$:
 
 $$
 \omega L = 2\pi\cdot1000\cdot0.01 = 62.8\ \Omega, \qquad |Z| = \sqrt{10^2 + 62.8^2} = 63.6\ \Omega
@@ -97,7 +97,7 @@ At $10\ \text{V}$ RMS, the current is $10/63.6 = 0.157\ \text{A}$ RMS.
 
 A balanced load has equal phase currents, 120° apart, so the neutral current is zero. An unbalanced load produces a neutral current equal to the phasor sum of the phase currents.
 
-**Worked example 7.** Phase currents are $10\angle0^\circ$, $8\angle{-120^\circ}$, and $6\angle120^\circ$ A. Their sum is
+**Worked example 8.** Phase currents are $10\angle0^\circ$, $8\angle{-120^\circ}$, and $6\angle120^\circ$ A. Their sum is
 
 $$
 I_N = 10 + 8(-0.5 - j0.866) + 6(-0.5 + j0.866) = -j1.73\ \text{A}
@@ -107,7 +107,7 @@ A neutral current of $1.73\ \text{A}$ flows even though the line currents are la
 
 ## Frequency-domain analysis
 
-**Worked example 78.** For an RC low-pass with $R = 1\ \text{k}\Omega$ and $C = 1\ \mu\text{F}$, $H(j\omega) = 1/(1 + j\omega RC)$. The corner is $f_c = 1/(2\pi RC) = 159\ \text{Hz}$. At $f = 1\ \text{kHz}$, $\omega RC = 6.28$, so $|H| = 1/\sqrt{1 + 39.5} = 0.157$, or $-16.1\ \text{dB}$.
+**Worked example 9.** For an RC low-pass with $R = 1\ \text{k}\Omega$ and $C = 1\ \mu\text{F}$, $H(j\omega) = 1/(1 + j\omega RC)$. The corner is $f_c = 1/(2\pi RC) = 159\ \text{Hz}$. At $f = 1\ \text{kHz}$, $\omega RC = 6.28$, so $|H| = 1/\sqrt{1 + 39.5} = 0.157$, or $-16.1\ \text{dB}$.
 
 For a linear circuit, the transfer function from input to output is the ratio of their phasors at each frequency. Its magnitude and phase form the Bode plot covered in [Mathematics](math-for-power-electronics.md). Use the frequency-domain view when a filter or a loop's response matters, and the time-domain view when you need the waveform.
 
@@ -121,9 +121,9 @@ An impedance $Z = R + jX$ combines resistance and reactance. Its admittance $Y =
 
 ## Balanced and unbalanced loads
 
-**Worked example 292.** Take a $230\ \text{V}$ phase voltage with phase impedances of $10\ \Omega$ (phase A) and $20\ \Omega$ (phases B and C). The currents are $23\angle0^\circ$, $11.5\angle-120^\circ$, and $11.5\angle120^\circ$ A. Their sum is $23 - 11.5 = 11.5\ \text{A}$, so the neutral carries $11.5\ \text{A}$ even though the source is balanced. A balanced load would give zero neutral current.
+**Worked example 10.** Take a $230\ \text{V}$ phase voltage with phase impedances of $10\ \Omega$ (phase A) and $20\ \Omega$ (phases B and C). The currents are $23\angle0^\circ$, $11.5\angle-120^\circ$, and $11.5\angle120^\circ$ A. Their sum is $23 - 11.5 = 11.5\ \text{A}$, so the neutral carries $11.5\ \text{A}$ even though the source is balanced. A balanced load would give zero neutral current.
 
-A load is balanced when its three phase impedances are equal. The unbalanced case is the one worked in example 7 above, and it matters because negative-sequence currents heat rotating machines and stress converters on a weak grid.
+A load is balanced when its three phase impedances are equal. The unbalanced case is the one worked in example 8 above, and it matters because negative-sequence currents heat rotating machines and stress converters on a weak grid.
 
 ## Practice problems
 

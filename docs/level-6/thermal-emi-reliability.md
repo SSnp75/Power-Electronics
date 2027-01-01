@@ -16,7 +16,7 @@ Use the worst-case ambient temperature and the worst-case loss when you check th
 
 Thermal impedance $Z_{\theta JC}(t)$ describes the response to short pulses. A short pulse that produces a high peak junction temperature can matter even when the average loss is low. Use the transient thermal impedance curve from the datasheet for pulsed operation.
 
-## Worked example 11: thermal chain
+## Worked example 279: thermal chain
 
 A MOSFET dissipates $2\ \text{W}$. The junction-to-case resistance is $1.5\ \text{°C/W}$, the case-to-sink resistance is $0.5\ \text{°C/W}$, and the sink-to-ambient resistance is $10\ \text{°C/W}$. The ambient is $40\ \text{°C}$.
 
@@ -36,7 +36,7 @@ $$
 
 Two common causes are a heatsink-to-switch-node capacitance and a transformer winding-to-shield capacitance. Reducing $dv/dt$ or $C_{par}$ reduces the common-mode current.
 
-## Worked example 12: common-mode current
+## Worked example 280: common-mode current
 
 A switch node with $C_{par} = 10\ \text{pF}$ to chassis switches at $dv/dt = 10\ \text{V/ns} = 10^{10}\ \text{V/s}$:
 
@@ -74,7 +74,7 @@ $$
 
 Activation energies depend on the mechanism. Electrolytic capacitor wear-out is often modeled with a rule of thumb: life roughly halves for each 10 °C above the rated temperature. Check the manufacturer's life-temperature data.
 
-### Worked example 13: acceleration factor
+### Worked example 281: acceleration factor
 
 Take $E_a = 0.7\ \text{eV}$, $T_{use} = 40\ \text{°C} = 313.15\ \text{K}$, and $T_{stress} = 85\ \text{°C} = 358.15\ \text{K}$.
 
@@ -100,7 +100,7 @@ $$
 R_{\theta SA,max} = \frac{T_{j,max} - T_a}{P} - (R_{\theta JC} + R_{\theta CS})
 $$
 
-**Worked example 52.** A $4\ \text{W}$ device with $T_{j,max} = 125\ \text{°C}$, $T_a = 50\ \text{°C}$, and $R_{\theta JC} + R_{\theta CS} = 2\ \text{°C/W}$ needs $R_{\theta SA} \le (75/4) - 2 = 16.75\ \text{°C/W}$.
+**Worked example 282.** A $4\ \text{W}$ device with $T_{j,max} = 125\ \text{°C}$, $T_a = 50\ \text{°C}$, and $R_{\theta JC} + R_{\theta CS} = 2\ \text{°C/W}$ needs $R_{\theta SA} \le (75/4) - 2 = 16.75\ \text{°C/W}$.
 
 ## Forced-air and liquid cooling
 
@@ -110,17 +110,17 @@ $$
 P = \dot m\, c_p\, \Delta T
 $$
 
-**Worked example 53.** Water ($c_p = 4186\ \text{J/(kg·K)}$) flowing at $0.1\ \text{kg/s}$ removes $2\ \text{kW}$ with a rise of $2000/(0.1\cdot4186) = 4.8\ \text{K}$. A liquid loop keeps the coolant close to its inlet temperature, which lets the devices run cooler than air cooling at the same loss.
+**Worked example 283.** Water ($c_p = 4186\ \text{J/(kg·K)}$) flowing at $0.1\ \text{kg/s}$ removes $2\ \text{kW}$ with a rise of $2000/(0.1\cdot4186) = 4.8\ \text{K}$. A liquid loop keeps the coolant close to its inlet temperature, which lets the devices run cooler than air cooling at the same loss.
 
 ## Thermal interface materials
 
 A thermal interface material (TIM) fills the gap between a device and its sink. Its thermal resistance is $R = t/(kA)$, where $t$ is the thickness, $k$ the conductivity, and $A$ the area.
 
-**Worked example 54.** A $50\ \mu\text{m}$ layer of TIM with $k = 3\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ gives $R = 50\times10^{-6}/(3\cdot10^{-4}) = 0.17\ \text{°C/W}$. A thinner, better-conducting layer cuts this value, and the mounting pressure sets the final thickness.
+**Worked example 284.** A $50\ \mu\text{m}$ layer of TIM with $k = 3\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ gives $R = 50\times10^{-6}/(3\cdot10^{-4}) = 0.17\ \text{°C/W}$. A thinner, better-conducting layer cuts this value, and the mounting pressure sets the final thickness.
 
 ## Hotspot identification, infrared thermography, and power-module thermal design
 
-**Worked example 164.** A die dissipating $2\ \text{W}$ with $R_{\theta JC} = 1.5\ \text{K/W}$ sits $3\ \text{K}$ above its case. An infrared camera reads the case or package surface, so the junction is estimated as the surface reading plus this offset, not taken as the reading itself.
+**Worked example 285.** A die dissipating $2\ \text{W}$ with $R_{\theta JC} = 1.5\ \text{K/W}$ sits $3\ \text{K}$ above its case. An infrared camera reads the case or package surface, so the junction is estimated as the surface reading plus this offset, not taken as the reading itself.
 
 A power module concentrates losses in a few dies, so its thermal design must cool each die through the base plate. The module datasheet gives the junction-to-case value for each die, and the hottest die sets the derating.
 
@@ -128,7 +128,7 @@ A hotspot is the device or region with the highest temperature, which sets the d
 
 ## Electrothermal simulation
 
-**Worked example 165.** A device whose loss rises with temperature, as in the iteration of worked example 73 in the Level 10 simulation page, settles about $13\ \text{K}$ above the first single-pass estimate. A fixed-loss calculation underestimates the peak temperature by that amount.
+**Worked example 286.** A device whose loss rises with temperature, as in the iteration of worked example 93 in the Level 10 simulation page, settles about $13\ \text{K}$ above the first single-pass estimate. A fixed-loss calculation underestimates the peak temperature by that amount.
 
 Losses depend on temperature, and temperature depends on losses. An electrothermal simulation iterates between the two until they settle. It shows runaway behavior that a single-pass estimate misses.
 
@@ -140,7 +140,7 @@ $$
 R(T) = R_{25}\left[1 + \alpha(T - 25)\right], \qquad \alpha \approx 0.0039\ \text{/K for copper}
 $$
 
-**Worked example 55.** A $10\ \text{m}\Omega$ conductor at $100\ \text{°C}$ has $R = 0.010\cdot(1 + 0.0039\cdot75) = 12.9\ \text{m}\Omega$, which is $29\%$ more loss.
+**Worked example 287.** A $10\ \text{m}\Omega$ conductor at $100\ \text{°C}$ has $R = 0.010\cdot(1 + 0.0039\cdot75) = 12.9\ \text{m}\Omega$, which is $29\%$ more loss.
 
 Thermal derating reduces the allowed current or power above a set temperature. A linear derating from full rating at $50\ \text{°C}$ to zero at $125\ \text{°C}$ gives $50\%$ of rated power at $87.5\ \text{°C}$.
 
@@ -169,7 +169,7 @@ Thermal derating reduces the allowed current or power above a set temperature. A
 
     $L = 6.33\times10^{-11}/4.7\times10^{-6} \approx 13.5\ \mu\text{H}$.
 
-**Problem 4.** Using the acceleration factor in worked example 13, how many hours at $85\ \text{°C}$ would represent $10$ years of operation at $40\ \text{°C}$ for the same mechanism?
+**Problem 4.** Using the acceleration factor in worked example 281, how many hours at $85\ \text{°C}$ would represent $10$ years of operation at $40\ \text{°C}$ for the same mechanism?
 
 ??? success "Solution"
     $10$ years $= 87\,600$ hours at $40\ \text{°C}$.

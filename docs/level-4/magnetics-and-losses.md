@@ -50,7 +50,7 @@ $$
 
 For copper, $\rho = 1.72\times10^{-8}\ \Omega\cdot\text{m}$. Proximity effect from nearby windings adds more loss. Litz wire or thin foil reduces both effects.
 
-## Worked example 7: skin depth and flux swing
+## Worked example 178: skin depth and flux swing
 
 **Skin depth at 100 kHz.** Use $\rho = 1.72\times10^{-8}$, $f = 10^5$, and $\mu_0 = 4\pi\times10^{-7}$:
 
@@ -78,7 +78,7 @@ $$
 
 For $P_{out} = 60\ \text{W}$ at $\eta = 0.92$, the total loss is $60(1/0.92 - 1) \approx 5.2\ \text{W}$.
 
-## Worked example 8: loss budget
+## Worked example 179: loss budget
 
 Split the $5.2\ \text{W}$ budget across the main loss terms:
 

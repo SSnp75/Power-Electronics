@@ -20,7 +20,7 @@ Values are typical. Take $B_{sat}$ and loss curves from the manufacturer's datas
 
 The Steinmetz relation from [Magnetics and loss budgets](magnetics-and-losses.md) gives core loss as $P_v = k f^{\alpha} B^{\beta}$. The ratio between two operating points follows directly:
 
-**Worked example 20.** A ferrite with $\alpha = 1.4$ and $\beta = 2.6$. Doubling frequency at constant $B$ raises loss by $2^{1.4} = 2.64$. Doubling $B$ at constant frequency raises loss by $2^{2.6} = 6.1$. Flux swing is the more sensitive knob, which is why a design that lowers $B_{pk}$ by adding turns or core area can cut core loss sharply.
+**Worked example 171.** A ferrite with $\alpha = 1.4$ and $\beta = 2.6$. Doubling frequency at constant $B$ raises loss by $2^{1.4} = 2.64$. Doubling $B$ at constant frequency raises loss by $2^{2.6} = 6.1$. Flux swing is the more sensitive knob, which is why a design that lowers $B_{pk}$ by adding turns or core area can cut core loss sharply.
 
 ## Copper-loss modeling
 
@@ -28,7 +28,7 @@ The DC loss is $I_{rms}^2 R_{dc}$. At high frequency the AC resistance rises wit
 
 A common practical rule is to make the strand or foil thickness no more than about twice the skin depth at the highest harmonic of interest. Litz wire uses many insulated strands, each smaller than the skin depth, so that current shares evenly across the bundle. Foil windings give a low-profile, low-resistance winding for planar transformers.
 
-**Worked example 21.** At $f = 200\ \text{kHz}$, the skin depth of copper is $\delta = \sqrt{1.72\times10^{-8}/(\pi\cdot2\times10^{5}\cdot4\pi\times10^{-7})} = 0.15\ \text{mm}$. A strand diameter of about $0.3\ \text{mm}$ is acceptable, and a solid $1\ \text{mm}$ wire is not.
+**Worked example 172.** At $f = 200\ \text{kHz}$, the skin depth of copper is $\delta = \sqrt{1.72\times10^{-8}/(\pi\cdot2\times10^{5}\cdot4\pi\times10^{-7})} = 0.15\ \text{mm}$. A strand diameter of about $0.3\ \text{mm}$ is acceptable, and a solid $1\ \text{mm}$ wire is not.
 
 ## Turns-ratio design
 
@@ -50,7 +50,7 @@ $$
 
 for symmetric excitation, where $V t_{on}$ is the volt-seconds per half cycle.
 
-**Worked example 22.** A symmetric transformer has $V t_{on} = 60\ \mu\text{V·s}$ per half cycle, $N = 20$, and $A_e = 50\ \text{mm}^2$. Then $B_{pk} = 60\times10^{-6}/(2\cdot20\cdot5\times10^{-5}) = 0.03\ \text{T}$. For a ferrite with $B_{sat} = 0.4\ \text{T}$ at $100\ \text{°C}$, this leaves a margin of $0.37\ \text{T}$, which is generous. A transient that doubles the volt-seconds still stays below saturation.
+**Worked example 173.** A symmetric transformer has $V t_{on} = 60\ \mu\text{V·s}$ per half cycle, $N = 20$, and $A_e = 50\ \text{mm}^2$. Then $B_{pk} = 60\times10^{-6}/(2\cdot20\cdot5\times10^{-5}) = 0.03\ \text{T}$. For a ferrite with $B_{sat} = 0.4\ \text{T}$ at $100\ \text{°C}$, this leaves a margin of $0.37\ \text{T}$, which is generous. A transient that doubles the volt-seconds still stays below saturation.
 
 ## Circulating-current loss
 
@@ -62,7 +62,7 @@ $$
 
 This current adds conduction loss without delivering power to the load.
 
-**Worked example 23.** Two converters differ by $\Delta V = 0.1\ \text{V}$ with $Z_{sum} = 0.02\ \Omega$. The circulating current is $5\ \text{A}$, which can exceed the load current at light load. Matching output voltages and using a current-sharing controller reduces it.
+**Worked example 174.** Two converters differ by $\Delta V = 0.1\ \text{V}$ with $Z_{sum} = 0.02\ \Omega$. The circulating current is $5\ \text{A}$, which can exceed the load current at light load. Matching output voltages and using a current-sharing controller reduces it.
 
 ## Dead-time loss
 
@@ -72,7 +72,7 @@ $$
 P_{dead} = 2\,V_F\,t_{dead}\,I\,f
 $$
 
-**Worked example 24.** $V_F = 3\ \text{V}$, $t_{dead} = 200\ \text{ns}$, $I = 10\ \text{A}$, and $f = 100\ \text{kHz}$ give $P = 2\cdot3\cdot200\times10^{-9}\cdot10\cdot10^5 = 1.2\ \text{W}$. Shortening dead time to $50\ \text{ns}$ cuts this to $0.3\ \text{W}$, but the dead time must still cover the device's turn-off delay.
+**Worked example 175.** $V_F = 3\ \text{V}$, $t_{dead} = 200\ \text{ns}$, $I = 10\ \text{A}$, and $f = 100\ \text{kHz}$ give $P = 2\cdot3\cdot200\times10^{-9}\cdot10\cdot10^5 = 1.2\ \text{W}$. Shortening dead time to $50\ \text{ns}$ cuts this to $0.3\ \text{W}$, but the dead time must still cover the device's turn-off delay.
 
 ## Auxiliary power loss
 
@@ -82,7 +82,7 @@ $$
 \eta = \frac{P_{out}}{P_{out} + P_{aux} + P_{loss}(P_{out})}
 $$
 
-**Worked example 25.** A $1\ \text{W}$ auxiliary load on a $100\ \text{W}$ output with $2\ \text{W}$ of variable loss gives $\eta = 100/103 = 97.1\%$. At $5\ \text{W}$ output, the same $1\ \text{W}$ auxiliary and $0.1\ \text{W}$ variable loss give $\eta = 5/6.1 = 82\%$. The fixed term costs most at light load.
+**Worked example 176.** A $1\ \text{W}$ auxiliary load on a $100\ \text{W}$ output with $2\ \text{W}$ of variable loss gives $\eta = 100/103 = 97.1\%$. At $5\ \text{W}$ output, the same $1\ \text{W}$ auxiliary and $0.1\ \text{W}$ variable loss give $\eta = 5/6.1 = 82\%$. The fixed term costs most at light load.
 
 ## Light-load efficiency, peak efficiency, and weighted efficiency
 
@@ -96,7 +96,7 @@ An efficiency map plots $\eta$ against load and input voltage. Build it from mea
 
 ## Power-density optimization
 
-**Worked example 118.** Two designs deliver $500\ \text{W}$. Design A occupies $100\ \text{cm}^3$ (density $5\ \text{W/cm}^3$) and design B occupies $80\ \text{cm}^3$ (density $6.25\ \text{W/cm}^3$). B is $25\%$ denser. If B's losses rise by $2\ \text{W}$, its efficiency falls by $2/500 = 0.4$ percentage points, so the density gain must be weighed against that efficiency cost.
+**Worked example 177.** Two designs deliver $500\ \text{W}$. Design A occupies $100\ \text{cm}^3$ (density $5\ \text{W/cm}^3$) and design B occupies $80\ \text{cm}^3$ (density $6.25\ \text{W/cm}^3$). B is $25\%$ denser. If B's losses rise by $2\ \text{W}$, its efficiency falls by $2/500 = 0.4$ percentage points, so the density gain must be weighed against that efficiency cost.
 
 Power density is output power per volume, in W/cm³ or W/in³. It rises with frequency, with lower-loss magnetics, and with better thermal paths. Each gain must be checked against efficiency, because higher density usually raises loss and temperature.
 

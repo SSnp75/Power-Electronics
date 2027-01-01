@@ -12,7 +12,7 @@ $$
 
 and the loop's characteristic impedance is $Z_0 = \sqrt{L/C_{oss}}$. A damping resistor near $Z_0$ removes the oscillation.
 
-**Worked example 33.** A loop of $L = 50\ \text{nH}$ with $C_{oss} = 200\ \text{pF}$:
+**Worked example 189.** A loop of $L = 50\ \text{nH}$ with $C_{oss} = 200\ \text{pF}$:
 
 $$
 f_{ring} = \frac{1}{2\pi\sqrt{50\times10^{-9}\cdot200\times10^{-12}}} \approx 50\ \text{MHz}, \qquad Z_0 = \sqrt{\frac{50\times10^{-9}}{200\times10^{-12}}} = 15.8\ \Omega
@@ -30,7 +30,7 @@ $$
 P_{RC} = C_s V^2 f_{sw}
 $$
 
-**Worked example 34.** A 100 pF snubber capacitor at $V = 400\ \text{V}$ and $f_{sw} = 100\ \text{kHz}$ dissipates
+**Worked example 190.** A 100 pF snubber capacitor at $V = 400\ \text{V}$ and $f_{sw} = 100\ \text{kHz}$ dissipates
 
 $$
 P_{RC} = 100\times10^{-12}\cdot400^2\cdot10^{5} = 1.6\ \text{W}
@@ -50,7 +50,7 @@ $$
 
 where $V_r$ is the reflected output voltage. The factor $V_c/(V_c - V_r)$ is large when the clamp sits close to $V_r$, so set $V_c$ with margin above $V_r$.
 
-**Worked example 35.** A flyback has $L_{lk} = 1\ \mu\text{H}$, $I_{pk} = 5\ \text{A}$, $f_{sw} = 100\ \text{kHz}$, $V_r = 120\ \text{V}$, and $V_c = 200\ \text{V}$:
+**Worked example 191.** A flyback has $L_{lk} = 1\ \mu\text{H}$, $I_{pk} = 5\ \text{A}$, $f_{sw} = 100\ \text{kHz}$, $V_r = 120\ \text{V}$, and $V_c = 200\ \text{V}$:
 
 $$
 P_{clamp} = \tfrac{1}{2}\cdot10^{-6}\cdot25\cdot10^{5}\cdot\frac{200}{80} = 1.25\ \text{W}\cdot2.5 = 3.1\ \text{W}
@@ -60,7 +60,7 @@ The switch peak is $V_{in} + V_c$. At $V_{in} = 400\ \text{V}$ that is $600\ \te
 
 ## Active clamp
 
-**Worked example 124.** An active clamp must absorb the leakage energy each cycle, $E = \tfrac{1}{2}L_{lk}I^2 = \tfrac{1}{2}\cdot10^{-6}\cdot25 = 12.5\ \mu\text{J}$. Its clamp capacitor holds $120\ \text{V}$, so the charge it receives per cycle is $\Delta Q = E/V = 0.10\ \mu\text{C}$. With $C_{clamp} = 1\ \mu\text{F}$, the voltage ripple is $\Delta V = \Delta Q/C = 0.10\ \text{V}$.
+**Worked example 192.** An active clamp must absorb the leakage energy each cycle, $E = \tfrac{1}{2}L_{lk}I^2 = \tfrac{1}{2}\cdot10^{-6}\cdot25 = 12.5\ \mu\text{J}$. Its clamp capacitor holds $120\ \text{V}$, so the charge it receives per cycle is $\Delta Q = E/V = 0.10\ \mu\text{C}$. With $C_{clamp} = 1\ \mu\text{F}$, the voltage ripple is $\Delta V = \Delta Q/C = 0.10\ \text{V}$.
 
 An active clamp replaces the passive clamp's resistor with a second switch and a clamp capacitor. The clamp switch resets the transformer and returns the leakage energy to the input or output instead of dissipating it. Its key benefit is efficiency. It also lets the main switch turn on with zero voltage, which cuts switching loss, covered in [Level 3](../level-3/isolated-dc-dc.md).
 
@@ -68,31 +68,31 @@ The cost is a second switch, its driver, and a timing relationship that must be 
 
 ## Resonant snubber
 
-**Worked example 304.** A snubber inductance of $1\ \mu\text{H}$ with a $100\ \text{pF}$ capacitance rings at $f = 1/(2\pi\sqrt{10^{-6}\cdot10^{-10}}) = 15.9\ \text{MHz}$. Check this frequency against the EMI limits, because the ring sits in the conducted and radiated bands.
+**Worked example 193.** A snubber inductance of $1\ \mu\text{H}$ with a $100\ \text{pF}$ capacitance rings at $f = 1/(2\pi\sqrt{10^{-6}\cdot10^{-10}}) = 15.9\ \text{MHz}$. Check this frequency against the EMI limits, because the ring sits in the conducted and radiated bands.
 
 A resonant snubber uses a small inductor with the switch capacitance to shape the voltage transition. The voltage rises and falls in a controlled resonant curve rather than a sharp edge. It reduces the switching loss and the overshoot together, but its resonance depends on the operating point, so it must be checked over the full range.
 
 ## Energy-recovery snubber
 
-**Worked example 125.** A $10\ \text{nF}$ snubber capacitor charged to $300\ \text{V}$ stores $\tfrac{1}{2}\cdot10^{-8}\cdot300^2 = 0.45\ \text{mJ}$ per event. If a resistor dissipated that energy at $100\ \text{kHz}$, it would dissipate $45\ \text{W}$. A recovery circuit returns most of that energy to the supply instead.
+**Worked example 194.** A $10\ \text{nF}$ snubber capacitor charged to $300\ \text{V}$ stores $\tfrac{1}{2}\cdot10^{-8}\cdot300^2 = 0.45\ \text{mJ}$ per event. If a resistor dissipated that energy at $100\ \text{kHz}$, it would dissipate $45\ \text{W}$. A recovery circuit returns most of that energy to the supply instead.
 
 An energy-recovery snubber returns the stored snubber energy to the supply or load rather than to a resistor. It keeps the benefit of a snubber while cutting its loss. Its complexity and cost are higher than an RC snubber, and it suits medium and high power.
 
 ## TVS clamps
 
-**Worked example 126.** A $400\ \text{V}$ nominal bus with $10\%$ high-line tolerance reaches $440\ \text{V}$. The TVS standoff voltage must exceed that, so it does not conduct in normal operation. Its clamping voltage sits above the standoff, and the surge energy rating must cover the largest expected transient.
+**Worked example 195.** A $400\ \text{V}$ nominal bus with $10\%$ high-line tolerance reaches $440\ \text{V}$. The TVS standoff voltage must exceed that, so it does not conduct in normal operation. Its clamping voltage sits above the standoff, and the surge energy rating must cover the largest expected transient.
 
 A transient voltage suppressor (TVS) diode clamps a surge at a set voltage. It is a protection device for large, rare transients, such as lightning or load dumps, not for the repetitive switching overshoot. Its power rating must cover the surge energy, and it is sized for the rare event, not the steady state.
 
 ## Snubber thermal analysis
 
-**Worked example 305.** The RC snubber in the $220\ \text{pF}$ problem above dissipates $2.3\ \text{W}$. With a derating to $50\%$ of rating, the resistor must be rated at least $4.6\ \text{W}$, so a $5\ \text{W}$ part is the minimum choice.
+**Worked example 196.** The RC snubber in the $220\ \text{pF}$ problem above dissipates $2.3\ \text{W}$. With a derating to $50\%$ of rating, the resistor must be rated at least $4.6\ \text{W}$, so a $5\ \text{W}$ part is the minimum choice.
 
 The snubber resistor dissipates its energy as heat, so its power rating and derating follow the same rules as any power component. A common practice derates a resistor to half its rating. Check the snubber's power at the worst-case voltage, frequency, and current, and confirm the resistor's surface temperature at the worst-case ambient.
 
 ## Leakage-energy management and damping-network design
 
-Leakage energy in a transformer, $\tfrac{1}{2}L_{lk}I^2$, must leave the switch at turn-off. Management means either clamping it (RCD or active clamp) or damping the resonance it forms with the switch capacitance. A damping network is a resistor, alone or with a capacitor, sized near the loop's characteristic impedance $Z_0 = \sqrt{L/C_{oss}}$, as in worked example 33. Its loss, $C_s V^2 f$ for an RC snubber, must fit the thermal budget.
+Leakage energy in a transformer, $\tfrac{1}{2}L_{lk}I^2$, must leave the switch at turn-off. Management means either clamping it (RCD or active clamp) or damping the resonance it forms with the switch capacitance. A damping network is a resistor, alone or with a capacitor, sized near the loop's characteristic impedance $Z_0 = \sqrt{L/C_{oss}}$, as in worked example 189. Its loss, $C_s V^2 f$ for an RC snubber, must fit the thermal budget.
 
 ## Practice problems
 

@@ -8,19 +8,19 @@ A wire-bonded module connects each die to the substrate with aluminum or copper 
 
 The resistance of a bond wire is $R = \rho l / A$.
 
-**Worked example 62.** An aluminum bond wire of $300\ \mu\text{m}$ diameter and $5\ \text{mm}$ length has $A = \pi(0.15\times10^{-3})^2 = 7.07\times10^{-8}\ \text{m}^2$ and $R = 2.65\times10^{-8}\cdot5\times10^{-3}/7.07\times10^{-8} = 1.9\ \text{m}\Omega$. A module with many wires in parallel shares the current among them, so a single wire's failure raises the current in the rest.
+**Worked example 425.** An aluminum bond wire of $300\ \mu\text{m}$ diameter and $5\ \text{mm}$ length has $A = \pi(0.15\times10^{-3})^2 = 7.07\times10^{-8}\ \text{m}^2$ and $R = 2.65\times10^{-8}\cdot5\times10^{-3}/7.07\times10^{-8} = 1.9\ \text{m}\Omega$. A module with many wires in parallel shares the current among them, so a single wire's failure raises the current in the rest.
 
 ## Sintered die attachment and silver sintering
 
 A die is attached to its substrate with solder or sintered silver. Sintered silver has a much higher thermal conductivity and melting point than solder, and it resists fatigue better. Its thermal resistance for a thin layer is small.
 
-**Worked example 63.** A $20\ \mu\text{m}$ sintered silver layer with $k = 200\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ has $R = 20\times10^{-6}/(200\cdot10^{-4}) = 0.001\ \text{K/W}$. The same area with a $100\ \mu\text{m}$ solder layer at $50\ \text{W/(m·K)}$ gives $0.02\ \text{K/W}$, twenty times larger.
+**Worked example 426.** A $20\ \mu\text{m}$ sintered silver layer with $k = 200\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ has $R = 20\times10^{-6}/(200\cdot10^{-4}) = 0.001\ \text{K/W}$. The same area with a $100\ \mu\text{m}$ solder layer at $50\ \text{W/(m·K)}$ gives $0.02\ \text{K/W}$, twenty times larger.
 
 ## Direct-bonded copper and active-metal-brazed substrates
 
 A direct-bonded copper (DBC) substrate bonds copper sheets to a ceramic. An active-metal-brazed (AMB) substrate uses a brazing alloy with an active metal, which gives a stronger bond and better cycling life. Both use ceramics such as alumina, aluminum nitride, or silicon nitride.
 
-**Worked example 64.** An alumina substrate of $0.635\ \text{mm}$ thickness with $k = 24\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ has $R = 0.635\times10^{-3}/(24\cdot10^{-4}) = 0.26\ \text{K/W}$. Aluminum nitride, with higher conductivity, gives a lower value for the same thickness.
+**Worked example 427.** An alumina substrate of $0.635\ \text{mm}$ thickness with $k = 24\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ has $R = 0.635\times10^{-3}/(24\cdot10^{-4}) = 0.26\ \text{K/W}$. Aluminum nitride, with higher conductivity, gives a lower value for the same thickness.
 
 ## Double-sided cooling
 
@@ -30,23 +30,23 @@ $$
 R_{total} = \frac{R_1 R_2}{R_1 + R_2}
 $$
 
-**Worked example 65.** Two paths of $0.5\ \text{K/W}$ each give $R_{total} = 0.25\ \text{K/W}$, half the single-sided value.
+**Worked example 428.** Two paths of $0.5\ \text{K/W}$ each give $R_{total} = 0.25\ \text{K/W}$, half the single-sided value.
 
 ## Press-pack devices
 
-**Worked example 223.** A press-pack die of $1\ \text{cm}^2$ needs a clamp pressure of $5\ \text{MPa}$ for good contact. The clamp force is $F = pA = 5\times10^{6}\cdot10^{-4} = 500\ \text{N}$. Too little force raises the contact resistance, and too much can crack the die.
+**Worked example 429.** A press-pack die of $1\ \text{cm}^2$ needs a clamp pressure of $5\ \text{MPa}$ for good contact. The clamp force is $F = pA = 5\times10^{6}\cdot10^{-4} = 500\ \text{N}$. Too little force raises the contact resistance, and too much can crack the die.
 
 A press-pack device has no bond wires. A mechanical clamp presses the die between two electrodes, which gives double-sided contact. Its advantages are low inductance, high current, and a failure mode that is usually a short circuit, which keeps a series string conducting. Its drawback is the need for a precise clamp force.
 
 ## Embedded power modules
 
-**Worked example 224.** A die embedded in a board has a loop inductance of $2\ \text{nH}$. At $di/dt = 5\ \text{A/ns}$ the overshoot is $2\times10^{-9}\cdot5\times10^{9} = 10\ \text{V}$, which is small against a $650\ \text{V}$ device rating. The low inductance is the main benefit of embedding.
+**Worked example 430.** A die embedded in a board has a loop inductance of $2\ \text{nH}$. At $di/dt = 5\ \text{A/ns}$ the overshoot is $2\times10^{-9}\cdot5\times10^{9} = 10\ \text{V}$, which is small against a $650\ \text{V}$ device rating. The low inductance is the main benefit of embedding.
 
 An embedded module places the die inside the PCB or a laminated substrate. Its interconnects are short and the parasitic inductance is low. Heat must leave through the board, so the thermal vias and copper planes in [PCB design](../level-6/pcb-design.md) become part of the power path.
 
 ## Parasitic extraction and package inductance optimization
 
-The package's loop inductance sets the overshoot on each switching edge, as in worked example 16 of [Power device physics](../level-2/power-device-physics.md). Extract the inductance from the layout or the package model, then compare it with the device's voltage margin. Reduce it by shortening the loop, paralleling the current paths, and placing the decoupling capacitor close to the module.
+The package's loop inductance sets the overshoot on each switching edge, as in worked example 126 of [Power device physics](../level-2/power-device-physics.md). Extract the inductance from the layout or the package model, then compare it with the device's voltage margin. Reduce it by shortening the loop, paralleling the current paths, and placing the decoupling capacitor close to the module.
 
 ## Thermomechanical stress
 
@@ -56,7 +56,7 @@ $$
 \varepsilon = \Delta\alpha\cdot\Delta T
 $$
 
-**Worked example 66.** Silicon has a CTE of about $2.6\ \text{ppm/K}$ and copper about $17\ \text{ppm/K}$. Their difference of $14.4\ \text{ppm/K}$ over a $100\ \text{K}$ swing gives a strain of $1.44\times10^{-3}$. The strain is concentrated at the joints and edges, which is where cracks start.
+**Worked example 431.** Silicon has a CTE of about $2.6\ \text{ppm/K}$ and copper about $17\ \text{ppm/K}$. Their difference of $14.4\ \text{ppm/K}$ over a $100\ \text{K}$ swing gives a strain of $1.44\times10^{-3}$. The strain is concentrated at the joints and edges, which is where cracks start.
 
 ## Solder fatigue and bond-wire degradation
 
@@ -64,7 +64,7 @@ Solder joints fail by fatigue under repeated strain. The Coffin-Manson relation,
 
 Bond wires fail by lift-off, which happens when the wire separates from the die metallization. A lifted wire raises the device's on-resistance, which is the usual sign of degradation.
 
-**Worked example 67.** A module's on-resistance rises by $10\%$ from the lift-off of some bond wires. Its conduction loss rises by the same $10\%$ at the same current, and its temperature rise rises with it.
+**Worked example 432.** A module's on-resistance rises by $10\%$ from the lift-off of some bond wires. Its conduction loss rises by the same $10\%$ at the same current, and its temperature rise rises with it.
 
 ## Power-module lifetime modeling
 
@@ -76,11 +76,11 @@ $$
 
 with $n$ often between $4$ and $6$ for bond-wire failures in power cycling. The exponent is larger than for slow thermal cycling, because the junction swings more sharply.
 
-**Worked example 68.** With $n = 5$, doubling the junction swing from $50\ \text{K}$ to $100\ \text{K}$ cuts the cycle life by $2^5 = 32$. A design that doubles the swing loses most of its power-cycling life.
+**Worked example 433.** With $n = 5$, doubling the junction swing from $50\ \text{K}$ to $100\ \text{K}$ cuts the cycle life by $2^5 = 32$. A design that doubles the swing loses most of its power-cycling life.
 
 ## Advanced thermal interfaces
 
-**Worked example 225.** A phase-change material layer of $20\ \mu\text{m}$ with $k = 5\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ has $R = 20\times10^{-6}/(5\cdot10^{-4}) = 0.04\ \text{K/W}$. Compare that with a $50\ \mu\text{m}$ grease layer at $1\ \text{W/(m·K)}$, which gives $0.5\ \text{K/W}$. The thinner, better material is worth the cost when the device is close to its limit.
+**Worked example 434.** A phase-change material layer of $20\ \mu\text{m}$ with $k = 5\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ has $R = 20\times10^{-6}/(5\cdot10^{-4}) = 0.04\ \text{K/W}$. Compare that with a $50\ \mu\text{m}$ grease layer at $1\ \text{W/(m·K)}$, which gives $0.5\ \text{K/W}$. The thinner, better material is worth the cost when the device is close to its limit.
 
 Advanced thermal interface materials (TIM) include thin sintered layers, phase-change materials, and liquid-metal compounds. Choose the material for its conductivity, its thickness under pressure, and its life under thermal cycling. Covered in [Thermal, EMI, and reliability](../level-6/thermal-emi-reliability.md).
 

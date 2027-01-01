@@ -14,7 +14,7 @@ $$
 
 **Switch stress.** When the switch is off, the primary sees the reflected output voltage $V_r = V_{out}N_p/N_s$ in addition to $V_{in}$. Leakage inductance produces a voltage spike above this level. A clamp (RCD or active) limits the spike and recycles the leakage energy.
 
-**Worked example 7.** A flyback takes $V_{in} = 400\ \text{V}$ and delivers $12\ \text{V}$ with $N_p/N_s = 10$. The reflected voltage is $V_r = 12\cdot10 = 120\ \text{V}$. The switch sees $400 + 120 = 520\ \text{V}$ plus the leakage spike. A 650 V device with margin is a typical choice.
+**Worked example 159.** A flyback takes $V_{in} = 400\ \text{V}$ and delivers $12\ \text{V}$ with $N_p/N_s = 10$. The reflected voltage is $V_r = 12\cdot10 = 120\ \text{V}$. The switch sees $400 + 120 = 520\ \text{V}$ plus the leakage spike. A 650 V device with margin is a typical choice.
 
 The flyback is common below about 150 W because its transformer stores all the energy and its single switch keeps the parts count low.
 
@@ -58,11 +58,11 @@ $$
 
 with $D$ the duty cycle of each diagonal pair, at most 0.5.
 
-**Worked example 8.** A full bridge takes $V_{in} = 400\ \text{V}$ with $N_s/N_p = 0.1$ and $D = 0.4$. Then $V_{out} = 2\cdot400\cdot0.1\cdot0.4 = 32\ \text{V}$.
+**Worked example 160.** A full bridge takes $V_{in} = 400\ \text{V}$ with $N_s/N_p = 0.1$ and $D = 0.4$. Then $V_{out} = 2\cdot400\cdot0.1\cdot0.4 = 32\ \text{V}$.
 
 ## Phase-shifted full bridge
 
-**Worked example 113.** ZVS needs enough energy in the leakage inductance to charge and discharge the switch capacitances during the dead time. With $L_{lk} = 5\ \mu\text{H}$ carrying $10\ \text{A}$, the stored energy is $\tfrac{1}{2}\cdot5\times10^{-6}\cdot100 = 250\ \mu\text{J}$. If that energy exceeds the energy needed to swing the switch capacitances, the transition is zero-voltage. At light load the current falls and this margin shrinks, which is why ZVS is hardest at light load.
+**Worked example 161.** ZVS needs enough energy in the leakage inductance to charge and discharge the switch capacitances during the dead time. With $L_{lk} = 5\ \mu\text{H}$ carrying $10\ \text{A}$, the stored energy is $\tfrac{1}{2}\cdot5\times10^{-6}\cdot100 = 250\ \mu\text{J}$. If that energy exceeds the energy needed to swing the switch capacitances, the transition is zero-voltage. At light load the current falls and this margin shrinks, which is why ZVS is hardest at light load.
 
 The phase-shifted full bridge uses the phase shift between the two legs as the control variable. The leg switches run at a constant 50% duty, and the phase shift sets the effective duty applied to the transformer. Its key advantage is zero-voltage switching (ZVS) of all four switches over a wide load range, which the leakage inductance and output capacitances make possible.
 
@@ -76,7 +76,7 @@ $$
 
 Its voltage gain depends on frequency: it rises above unity below resonance and falls above it. Operating above resonance makes the switches turn on with ZVS, and the secondary rectifiers turn off near zero current. These two properties make LLC converters efficient at high frequency.
 
-**Worked example 9.** With $L_r = 20\ \mu\text{H}$ and $C_r = 47\ \text{nF}$:
+**Worked example 162.** With $L_r = 20\ \mu\text{H}$ and $C_r = 47\ \text{nF}$:
 
 $$
 f_r = \frac{1}{2\pi\sqrt{20\times10^{-6}\cdot47\times10^{-9}}} \approx 164\ \text{kHz}
@@ -96,7 +96,7 @@ $$
 
 with $\varphi$ in radians, $0 < \varphi < \pi$. Power flow reverses when the phase shift reverses, so the DAB is bidirectional by nature. Its main use is battery-connected and solid-state transformer stages.
 
-**Worked example 10.** A DAB has $V_1 = V_2 = 400\ \text{V}$, $n = 1$, $L = 20\ \mu\text{H}$, $f_{sw} = 100\ \text{kHz}$, and $\varphi = \pi/2$:
+**Worked example 163.** A DAB has $V_1 = V_2 = 400\ \text{V}$, $n = 1$, $L = 20\ \mu\text{H}$, $f_{sw} = 100\ \text{kHz}$, and $\varphi = \pi/2$:
 
 $$
 P = \frac{400\cdot400\cdot(\pi/2)(\pi/2)}{2\pi^2\cdot10^{5}\cdot2\times10^{-5}} = \frac{394\,800}{39.5} \approx 10\ \text{kW}
@@ -104,7 +104,7 @@ $$
 
 ## Transformer reset methods
 
-**Worked example 114.** With a reset winding of equal turns, the core resets during the off time with the same volt-seconds as the on time, so the off interval must be at least as long as the on interval. A duty cycle of $D = 0.4$ leaves an off time of $0.6\,T$, which is enough to reset the core. At $D = 0.6$ it would not be, and the core would walk toward saturation.
+**Worked example 164.** With a reset winding of equal turns, the core resets during the off time with the same volt-seconds as the on time, so the off interval must be at least as long as the on interval. A duty cycle of $D = 0.4$ leaves an off time of $0.6\,T$, which is enough to reset the core. At $D = 0.6$ it would not be, and the core would walk toward saturation.
 
 A transformer core that sees one-sided excitation needs a reset path. The options are:
 

@@ -12,13 +12,13 @@ $$
 f_{3dB} = \frac{1}{2\pi R_s C_p}
 $$
 
-**Worked example 1.** A node with $R_s = 1\ \text{k}\Omega$ measured with a probe of $C_p = 15\ \text{pF}$ has $f_{3dB} = 1/(2\pi\cdot10^3\cdot15\times10^{-12}) = 10.6\ \text{MHz}$. A fast edge with content above this frequency will be rounded by the probe itself. Use a low-capacitance probe or a lower-impedance point when the edge matters.
+**Worked example 407.** A node with $R_s = 1\ \text{k}\Omega$ measured with a probe of $C_p = 15\ \text{pF}$ has $f_{3dB} = 1/(2\pi\cdot10^3\cdot15\times10^{-12}) = 10.6\ \text{MHz}$. A fast edge with content above this frequency will be rounded by the probe itself. Use a low-capacitance probe or a lower-impedance point when the edge matters.
 
 ## Current measurement
 
 **Shunt.** A precision shunt gives $V = IR$. Its error comes from its tolerance, its temperature coefficient, and its inductance at high frequency.
 
-**Worked example 2.** A $10\ \text{m}\Omega$ shunt carries $10\ \text{A}$, giving $100\ \text{mV}$. A $0.1\%$ tolerance on $R$ gives $\pm0.1\%$ on the current, and a $50\ \text{ppm/°C}$ tempco adds $0.05\%$ per $10\ \text{°C}$. The inductance of a shunt, in the tens of nanohenries, adds a reading error at the switching frequency.
+**Worked example 408.** A $10\ \text{m}\Omega$ shunt carries $10\ \text{A}$, giving $100\ \text{mV}$. A $0.1\%$ tolerance on $R$ gives $\pm0.1\%$ on the current, and a $50\ \text{ppm/°C}$ tempco adds $0.05\%$ per $10\ \text{°C}$. The inductance of a shunt, in the tens of nanohenries, adds a reading error at the switching frequency.
 
 **Rogowski coil.** A Rogowski coil is an air-core coil that outputs a voltage proportional to the rate of change of current:
 
@@ -26,7 +26,7 @@ $$
 v_{out} = M\frac{di}{dt}
 $$
 
-Its output needs an integrator to recover the current. **Worked example 3.** With $M = 50\ \text{nH}$ and $di/dt = 1\ \text{A/ns}$, the output is $50\times10^{-9}\cdot10^{9} = 50\ \text{V}$.
+Its output needs an integrator to recover the current. **Worked example 409.** With $M = 50\ \text{nH}$ and $di/dt = 1\ \text{A/ns}$, the output is $50\times10^{-9}\cdot10^{9} = 50\ \text{V}$.
 
 **Hall-effect and fluxgate sensors.** A Hall sensor measures field strength and works at DC, with limited bandwidth and accuracy. A fluxgate sensor measures DC and low-frequency current with high accuracy. Each has an offset that must be calibrated.
 
@@ -38,13 +38,13 @@ $$
 E_{on} = \int v_{DS}(t)\, i_D(t)\, dt
 $$
 
-**Worked example 4.** A turn-on with $V_{DS}$ falling linearly from $400\ \text{V}$ to zero over $20\ \text{ns}$, while $i_D$ rises linearly to $10\ \text{A}$, gives $E \approx \tfrac{1}{2}\cdot400\cdot10\cdot20\times10^{-9} = 40\ \mu\text{J}$. The real waveforms overlap differently, so integrate the measured waveform, not the ideal ramp.
+**Worked example 410.** A turn-on with $V_{DS}$ falling linearly from $400\ \text{V}$ to zero over $20\ \text{ns}$, while $i_D$ rises linearly to $10\ \text{A}$, gives $E \approx \tfrac{1}{2}\cdot400\cdot10\cdot20\times10^{-9} = 40\ \mu\text{J}$. The real waveforms overlap differently, so integrate the measured waveform, not the ideal ramp.
 
 ## Dynamic RDS(on)
 
 A GaN or SiC device's $R_{DS(on)}$ can rise after it has been held in the off state at high voltage, because traps in the device fill and empty. The dynamic value can exceed the static datasheet value. Measure it after a defined off-state stress, and compare the ratio to the static value.
 
-**Worked example 5.** A device rated at $50\ \text{m}\Omega$ measures $65\ \text{m}\Omega$ after a $400\ \text{V}$ off-state stress. The dynamic factor is $65/50 = 1.3$. Size the conduction loss with the dynamic value in the design.
+**Worked example 411.** A device rated at $50\ \text{m}\Omega$ measures $65\ \text{m}\Omega$ after a $400\ \text{V}$ off-state stress. The dynamic factor is $65/50 = 1.3$. Size the conduction loss with the dynamic value in the design.
 
 ## Gate-charge characterization
 
@@ -54,7 +54,7 @@ $$
 Q_g = \int i_g(t)\, dt
 $$
 
-**Worked example 6.** A constant gate current of $0.5\ \text{A}$ that lasts $60\ \text{ns}$ delivers $Q_g = 0.5\cdot60\times10^{-9} = 30\ \text{nC}$. Measure it at the gate voltage used in the application, because $Q_g$ depends on drain voltage and current.
+**Worked example 412.** A constant gate current of $0.5\ \text{A}$ that lasts $60\ \text{ns}$ delivers $Q_g = 0.5\cdot60\times10^{-9} = 30\ \text{nC}$. Measure it at the gate voltage used in the application, because $Q_g$ depends on drain voltage and current.
 
 ## Reverse-recovery characterization
 
@@ -64,7 +64,7 @@ $$
 Q_{rr} \approx \tfrac{1}{2}I_{rr}\, t_{rr}
 $$
 
-**Worked example 7.** With $I_{rr} = 5\ \text{A}$ and $t_{rr} = 100\ \text{ns}$, $Q_{rr} = 0.5\cdot5\cdot100\times10^{-9} = 250\ \text{nC}$.
+**Worked example 413.** With $I_{rr} = 5\ \text{A}$ and $t_{rr} = 100\ \text{ns}$, $Q_{rr} = 0.5\cdot5\cdot100\times10^{-9} = 250\ \text{nC}$.
 
 ## Wide-bandgap device characterization
 
@@ -80,11 +80,11 @@ $$
 u_{total} = \sqrt{\sum u_i^2}
 $$
 
-**Worked example 8.** A voltage reading with $0.5\%$ uncertainty and a current reading with $1\%$ uncertainty give a power uncertainty of about $\sqrt{0.5^2+1^2}$ before the correlation term, about $1.1\%$ for the product.
+**Worked example 414.** A voltage reading with $0.5\%$ uncertainty and a current reading with $1\%$ uncertainty give a power uncertainty of about $\sqrt{0.5^2+1^2}$ before the correlation term, about $1.1\%$ for the product.
 
 ## Power analyzer accuracy
 
-**Worked example 216.** An analyzer specified at $\pm0.1\%$ of reading plus $\pm0.05\%$ of range, measuring $100\ \text{W}$ on a $1000\ \text{W}$ range, has an error of $0.1\%\cdot100 + 0.05\%\cdot1000 = 0.1 + 0.5 = 0.6\ \text{W}$. That is $0.6\%$ of the reading. A smaller range would cut the error at this reading.
+**Worked example 415.** An analyzer specified at $\pm0.1\%$ of reading plus $\pm0.05\%$ of range, measuring $100\ \text{W}$ on a $1000\ \text{W}$ range, has an error of $0.1\%\cdot100 + 0.05\%\cdot1000 = 0.1 + 0.5 = 0.6\ \text{W}$. That is $0.6\%$ of the reading. A smaller range would cut the error at this reading.
 
 A power analyzer's accuracy is typically stated as a percentage of reading plus a percentage of range. Check which of these applies at the operating point, because a small reading on a large range has a large relative error.
 
@@ -92,7 +92,7 @@ A power analyzer's accuracy is typically stated as a percentage of reading plus 
 
 A calorimeter measures the heat a converter produces. For a liquid loop, the heat is $P = \dot m c_p \Delta T$.
 
-**Worked example 9.** Water at $0.1\ \text{kg/s}$ with an outlet-inlet rise of $0.5\ \text{K}$ carries $P = 0.1\cdot4186\cdot0.5 = 209\ \text{W}$ of heat. A calorimeter measures total loss directly, without the error of summing individual loss terms.
+**Worked example 416.** Water at $0.1\ \text{kg/s}$ with an outlet-inlet rise of $0.5\ \text{K}$ carries $P = 0.1\cdot4186\cdot0.5 = 209\ \text{W}$ of heat. A calorimeter measures total loss directly, without the error of summing individual loss terms.
 
 ## Frequency-response analyzers
 
@@ -104,7 +104,7 @@ Inject a perturbation at the control input, measure the output, and compute $T =
 
 ## Automated converter characterization
 
-**Worked example 217.** A sweep of $5$ input voltages, $4$ load points, and $3$ temperatures is $5\cdot4\cdot3 = 60$ operating points. At $2$ minutes per point the sweep takes two hours, and every point is logged with its setup so that a later comparison is valid.
+**Worked example 417.** A sweep of $5$ input voltages, $4$ load points, and $3$ temperatures is $5\cdot4\cdot3 = 60$ operating points. At $2$ minutes per point the sweep takes two hours, and every point is logged with its setup so that a later comparison is valid.
 
 An automated test bench sweeps input voltage, load, and temperature, logs each operating point, and compares the result with the model. Automation removes operator error, but each run must record its setup, because a sweep with a changed probe or fixture is not comparable with one without it.
 
@@ -113,7 +113,7 @@ An automated test bench sweeps input voltage, load, and temperature, logs each o
 Three common artifacts:
 
 - **Ground-lead inductance:** a long probe ground lead adds an inductance that rings with the probe capacitance. Use a short ground spring.
-- **Probe loading:** the probe changes the circuit it measures, as in worked example 1.
+- **Probe loading:** the probe changes the circuit it measures, as in worked example 407.
 - **Sampling and bandwidth:** a scope with a low bandwidth or slow sampling rate distorts fast edges.
 
 ## Practice problems

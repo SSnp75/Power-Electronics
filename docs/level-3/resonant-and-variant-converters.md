@@ -12,11 +12,11 @@ $$
 
 At $f_r$ the impedance is purely resistive, so the output voltage equals the ideal transformer output, independent of load. Away from $f_r$, the gain falls. The converter switches with zero-current switching (ZCS) when it runs at or slightly above resonance, because the resonant current returns to zero before the switch turns off.
 
-**Worked example 17.** With $L_r = 10\ \mu\text{H}$ and $C_r = 100\ \text{nF}$, $LC = 10^{-12}$, so $f_r = 1/(2\pi\cdot10^{-6}) \approx 159\ \text{kHz}$.
+**Worked example 165.** With $L_r = 10\ \mu\text{H}$ and $C_r = 100\ \text{nF}$, $LC = 10^{-12}$, so $f_r = 1/(2\pi\cdot10^{-6}) \approx 159\ \text{kHz}$.
 
 ## Parallel resonant converter
 
-**Worked example 115.** A parallel tank with $L = 20\ \mu\text{H}$ and $C = 50\ \text{nF}$ has characteristic impedance $Z_0 = \sqrt{L/C} = \sqrt{400} = 20\ \Omega$. At resonance the tank impedance is $Q\,Z_0$, which is large, so the tank acts as a current source to the load in parallel with it.
+**Worked example 166.** A parallel tank with $L = 20\ \mu\text{H}$ and $C = 50\ \text{nF}$ has characteristic impedance $Z_0 = \sqrt{L/C} = \sqrt{400} = 20\ \Omega$. At resonance the tank impedance is $Q\,Z_0$, which is large, so the tank acts as a current source to the load in parallel with it.
 
 In a parallel resonant converter (PRC), the resonant tank sits in parallel with the load. The tank behaves as a current source to the load, so the output depends on the load, and a light load raises the voltage. Its gain at resonance is set by the tank impedance and the load, and it is used where a current output or a high-voltage output with a capacitive load is needed.
 
@@ -34,13 +34,13 @@ and the parallel resonance, set by $L_r$ in series with $C_p$ and the magnetizin
 
 ## Current-fed isolated converters
 
-**Worked example 116.** The input inductor of a current-fed converter holds $\tfrac{1}{2}LI^2$. With $L = 100\ \mu\text{H}$ at $20\ \text{A}$, that is $\tfrac{1}{2}\cdot10^{-4}\cdot400 = 20\ \text{mJ}$. The inductor must carry the full input current at all times, so its saturation current sets the design limit.
+**Worked example 167.** The input inductor of a current-fed converter holds $\tfrac{1}{2}LI^2$. With $L = 100\ \mu\text{H}$ at $20\ \text{A}$, that is $\tfrac{1}{2}\cdot10^{-4}\cdot400 = 20\ \text{mJ}$. The inductor must carry the full input current at all times, so its saturation current sets the design limit.
 
 A current-fed converter places an inductor in series with the input, so the input current is continuous and the input sees a current source. The primary switches then steer the inductor current through the transformer. Its advantages are low input ripple and a natural boost. Its limitations are a large input inductor, a need for a clamp for the switch voltage spike, and more complex control than a voltage-fed topology.
 
 ## Multiport isolated converters
 
-**Worked example 117.** A solar port delivers $2\ \text{kW}$ and a battery port delivers $1\ \text{kW}$ into a common transformer. With $5\%$ conversion loss, the load receives $3\,000\cdot0.95 = 2.85\ \text{kW}$. Power balance across the ports must hold at every operating point, or the stored energy in the battery changes unexpectedly.
+**Worked example 168.** A solar port delivers $2\ \text{kW}$ and a battery port delivers $1\ \text{kW}$ into a common transformer. With $5\%$ conversion loss, the load receives $3\,000\cdot0.95 = 2.85\ \text{kW}$. Power balance across the ports must hold at every operating point, or the stored energy in the battery changes unexpectedly.
 
 A multiport isolated converter uses one transformer with three or more windings or bridges. It connects a battery, a solar array, and a load through a single magnetic stage. The power flow between ports depends on phase shifts between the port bridges, in the same way as the dual active bridge. Control must account for the interaction: changing one port's power changes the others.
 
@@ -66,7 +66,7 @@ $$
 
 A synchronous converter replaces the freewheeling or rectifying diode with a MOSFET. Its on-state loss is $I^2R_{DS(on)}$ instead of $V_F I$.
 
-**Worked example 18.** A buck at $10\ \text{A}$ freewheels through a diode with $V_F = 0.5\ \text{V}$ and a synchronous MOSFET with $R_{DS(on)} = 10\ \text{m}\Omega$:
+**Worked example 169.** A buck at $10\ \text{A}$ freewheels through a diode with $V_F = 0.5\ \text{V}$ and a synchronous MOSFET with $R_{DS(on)} = 10\ \text{m}\Omega$:
 
 - Diode: $P = 0.5\cdot10 = 5\ \text{W}$.
 - MOSFET: $P = 10^2\cdot0.010 = 1\ \text{W}$.
@@ -86,7 +86,7 @@ A single-phase controlled rectifier uses thyristors to delay the firing angle $\
 - **Fully controlled (four thyristors):** $V_{dc} = \dfrac{2\sqrt{2}}{\pi}V_{rms}\cos\alpha \approx 0.9\,V_{rms}\cos\alpha$. It regenerates when $\alpha > 90^\circ$ with a DC source on the output.
 - **Half-controlled (two thyristors and two diodes):** $V_{dc} = \dfrac{\sqrt{2}}{\pi}V_{rms}(1 + \cos\alpha) \approx 0.45\,V_{rms}(1 + \cos\alpha)$. It cannot regenerate, and its diodes provide a freewheeling path.
 
-**Worked example 19.** A $230\ \text{V}$ RMS supply with $\alpha = 60^\circ$. The fully controlled output is $0.9\cdot230\cdot0.5 = 103.5\ \text{V}$. The half-controlled output is $0.45\cdot230\cdot1.5 = 155.3\ \text{V}$. The half-controlled bridge gives a higher output at the same firing angle, but it lacks regeneration.
+**Worked example 170.** A $230\ \text{V}$ RMS supply with $\alpha = 60^\circ$. The fully controlled output is $0.9\cdot230\cdot0.5 = 103.5\ \text{V}$. The half-controlled output is $0.45\cdot230\cdot1.5 = 155.3\ \text{V}$. The half-controlled bridge gives a higher output at the same firing angle, but it lacks regeneration.
 
 ## Practice problems
 

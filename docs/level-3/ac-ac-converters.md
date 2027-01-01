@@ -14,7 +14,7 @@ $$
 
 At $\alpha = 0$ the output equals the input. At $\alpha = \pi$ the output is zero.
 
-**Worked example 14.** For $V_{in,rms} = 230\ \text{V}$ and $\alpha = \pi/2$ (90°):
+**Worked example 127.** For $V_{in,rms} = 230\ \text{V}$ and $\alpha = \pi/2$ (90°):
 
 $$
 V_{out,rms} = 230\sqrt{\frac{1}{\pi}\left[\frac{\pi}{2} + 0\right]} = 230\sqrt{0.5} = 163\ \text{V}
@@ -24,7 +24,7 @@ The controller delivers about 71% of the full-voltage RMS at a 90° firing angle
 
 ## Cycloconverters
 
-**Worked example 102.** From a $50\ \text{Hz}$ input, an output of $15\ \text{Hz}$ spans $50/15 = 3.3$ input cycles per output cycle. Each output cycle is therefore assembled from about three input cycles, which is why the output frequency must stay well below the input.
+**Worked example 128.** From a $50\ \text{Hz}$ input, an output of $15\ \text{Hz}$ spans $50/15 = 3.3$ input cycles per output cycle. Each output cycle is therefore assembled from about three input cycles, which is why the output frequency must stay well below the input.
 
 A cycloconverter synthesizes a low-frequency AC output directly from the input by selecting sections of the input waveform. Its output frequency must be well below the input frequency, typically no more than about one third to one half of it, because each output cycle needs several input cycles to shape.
 
@@ -41,7 +41,7 @@ Its maximum voltage transfer ratio with space-vector modulation is $0.866$ of th
 
 ## Solid-state transformers
 
-**Worked example 96.** For the same flux swing, a transformer's core area scales roughly as $1/f$. Replacing a $50\ \text{Hz}$ core with a $10\ \text{kHz}$ link gives a core area about $50/10\,000 = 1/200$ as large, before the converter's own volume is added.
+**Worked example 129.** For the same flux swing, a transformer's core area scales roughly as $1/f$. Replacing a $50\ \text{Hz}$ core with a $10\ \text{kHz}$ link gives a core area about $50/10\,000 = 1/200$ as large, before the converter's own volume is added.
 
 A solid-state transformer (SST) replaces a 50 or 60 Hz iron-core transformer with a power-electronic converter running at high frequency. The typical structure is:
 
@@ -53,7 +53,7 @@ The SST reduces the size and weight of the transformer, adds voltage regulation 
 
 ## Solid-state AC switches
 
-**Worked example 299.** A solid-state AC switch carries $10\ \text{A}$ RMS through two anti-series MOSFETs, each with $R_{DS(on)} = 20\ \text{m}\Omega$. The conduction loss is $2\cdot10^2\cdot0.020 = 4\ \text{W}$, because current passes through two devices in every half cycle.
+**Worked example 130.** A solid-state AC switch carries $10\ \text{A}$ RMS through two anti-series MOSFETs, each with $R_{DS(on)} = 20\ \text{m}\Omega$. The conduction loss is $2\cdot10^2\cdot0.020 = 4\ \text{W}$, because current passes through two devices in every half cycle.
 
 A solid-state AC switch is a pair of anti-series power devices, such as two MOSFETs or IGBTs with common source, that blocks or conducts in both directions. It replaces an electromechanical relay in applications that need fast, silent switching. The controlled AC voltage and matrix converter both build on this switch as their basic element.
 

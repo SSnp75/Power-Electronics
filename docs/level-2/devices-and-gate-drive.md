@@ -68,7 +68,7 @@ where $R_{\theta JA}$ is the junction-to-ambient thermal resistance. Use the sum
 - **Return path.** The driver return must connect to the source pin, or to a Kelvin source where one exists. A shared power-source path couples the switching current into the gate loop.
 - **Dead time.** In a half-bridge, both switches must be off briefly to prevent shoot-through. Too little dead time causes shoot-through. Too much adds body-diode conduction loss.
 
-## Worked example 4: gate-drive and device loss
+## Worked example 106: gate-drive and device loss
 
 A MOSFET has $Q_g = 60\ \text{nC}$ at $V_{drv} = 12\ \text{V}$. It switches at $f_{sw} = 200\ \text{kHz}$.
 

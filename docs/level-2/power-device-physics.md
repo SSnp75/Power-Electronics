@@ -54,7 +54,7 @@ $$
 E_{AS} = \tfrac{1}{2}L I^2
 $$
 
-**Worked example 14.** A $1\ \text{mH}$ load switched off at $5\ \text{A}$ dumps $E = \tfrac{1}{2}\cdot10^{-3}\cdot25 = 12.5\ \text{mJ}$ into the device during avalanche. If the device's rating is $10\ \text{mJ}$, it fails. A clamp that limits the voltage and dissipates the energy elsewhere, or a lower current, is required.
+**Worked example 123.** A $1\ \text{mH}$ load switched off at $5\ \text{A}$ dumps $E = \tfrac{1}{2}\cdot10^{-3}\cdot25 = 12.5\ \text{mJ}$ into the device during avalanche. If the device's rating is $10\ \text{mJ}$, it fails. A clamp that limits the voltage and dissipates the energy elsewhere, or a lower current, is required.
 
 ### Safe operating area
 
@@ -64,7 +64,7 @@ The SOA, covered in [Semiconductor physics](../level-1/semiconductor-physics.md)
 
 Paralleling MOSFETs shares current, but only when their on-resistances match. Current splits in inverse proportion to $R_{DS(on)}$ at the same gate drive.
 
-**Worked example 15.** Two MOSFETs of $10\ \text{m}\Omega$ and $12\ \text{m}\Omega$ carry $10\ \text{A}$ together:
+**Worked example 124.** Two MOSFETs of $10\ \text{m}\Omega$ and $12\ \text{m}\Omega$ carry $10\ \text{A}$ together:
 
 $$
 I_1 = 10\cdot\frac{12}{22} = 5.45\ \text{A}, \qquad I_2 = 4.55\ \text{A}
@@ -84,7 +84,7 @@ An IGBT has a MOS gate that controls a bipolar transistor. It combines a MOSFET'
 
 ## IGBT power modules
 
-**Worked example 95.** A three-phase inverter module has six switches. If each carries $30\ \text{W}$ of conduction loss, the module dissipates $6\cdot30 = 180\ \text{W}$ from conduction alone, before switching loss. The base plate must remove all of it.
+**Worked example 125.** A three-phase inverter module has six switches. If each carries $30\ \text{W}$ of conduction loss, the module dissipates $6\cdot30 = 180\ \text{W}$ from conduction alone, before switching loss. The base plate must remove all of it.
 
 A module packages several IGBTs and diodes on one substrate with low internal inductance and a thermal base plate. Module datasheets give the thermal resistance, isolation voltage, and switching energies at stated test conditions. Follow the module's layout and busbar requirements from [PCB design](../level-6/pcb-design.md).
 
@@ -130,7 +130,7 @@ WBG devices have low gate-voltage margins, fast edges, and threshold drift. They
 
 Parasitic inductance in the power loop $L_{loop}$ produces an overshoot $V = L_{loop}\,di/dt$. A fast WBG device switching at $di/dt = 5\ \text{A/ns}$ through $5\ \text{nH}$ gives $25\ \text{V}$ of overshoot, which is significant on a 650 V device with a 400 V bus. Shorter loops and Kelvin connections are essential.
 
-**Worked example 16.** A $5\ \text{nH}$ loop at $di/dt = 5\ \text{A/ns} = 5\times10^9\ \text{A/s}$:
+**Worked example 126.** A $5\ \text{nH}$ loop at $di/dt = 5\ \text{A/ns} = 5\times10^9\ \text{A/s}$:
 
 $$
 V = 5\times10^{-9}\cdot5\times10^{9} = 25\ \text{V}

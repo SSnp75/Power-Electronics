@@ -4,7 +4,7 @@ These three converters are the building blocks for the rest of the curriculum. T
 
 ## Two principles used in every derivation
 
-**Worked example 107.** Charge balance for a capacitor carrying $+2\ \text{A}$ for $40\%$ of the period needs an average of zero. The other $60\%$ must carry $-2\cdot0.4/0.6 = -1.33\ \text{A}$, since $2\cdot0.4 = 0.8 = 1.33\cdot0.6$.
+**Worked example 149.** Charge balance for a capacitor carrying $+2\ \text{A}$ for $40\%$ of the period needs an average of zero. The other $60\%$ must carry $-2\cdot0.4/0.6 = -1.33\ \text{A}$, since $2\cdot0.4 = 0.8 = 1.33\cdot0.6$.
 
 **Volt-second balance.** In steady state, the average voltage across an inductor over one period is zero. So the volt-seconds applied during on time equal the volt-seconds applied during off time.
 
@@ -54,7 +54,7 @@ The output can be higher or lower than the input, depending on $D$. The switch a
 
 ## Duty-cycle relationship, inductor-current ripple, and output-voltage ripple
 
-The duty-cycle relationship is the volt-second result above, $D = V_{out}/V_{in}$ for an ideal buck. The inductor-current ripple is $\Delta I_L$ from the previous section. The output-voltage ripple is the inductor ripple flowing into the output capacitance and its ESR, as in worked example 5.
+The duty-cycle relationship is the volt-second result above, $D = V_{out}/V_{in}$ for an ideal buck. The inductor-current ripple is $\Delta I_L$ from the previous section. The output-voltage ripple is the inductor ripple flowing into the output capacitance and its ESR, as in worked example 150.
 
 ## Conduction modes
 
@@ -68,7 +68,7 @@ $$
 
 Below $L_{crit}$ the converter enters DCM. Its conversion ratio then depends on load, so the ideal $V_{out} = DV_{in}$ no longer holds.
 
-## Worked example 5: buck design check
+## Worked example 150: buck design check
 
 A buck takes $V_{in} = 12\ \text{V}$ to $V_{out} = 5\ \text{V}$ at $I_{out} = 2\ \text{A}$, with $f_{sw} = 500\ \text{kHz}$ and $L = 4.7\ \mu\text{H}$.
 
@@ -78,7 +78,7 @@ A buck takes $V_{in} = 12\ \text{V}$ to $V_{out} = 5\ \text{V}$ at $I_{out} = 2\
 4. Mode check: $\Delta I_L/2 = 0.62\ \text{A} < 2\ \text{A}$, so the converter is in CCM.
 5. Output ripple with $C = 22\ \mu\text{F}$ and $ESR = 10\ \text{m}\Omega$: the capacitive part is $\Delta I_L/(8 f_{sw} C) = 1.24/(8\cdot5\times10^5\cdot22\times10^{-6}) \approx 14\ \text{mV}$, and the ESR part is $1.24\cdot0.010 \approx 12\ \text{mV}$. The sum is about $26\ \text{mV}$ peak-to-peak. The real ripple is smaller than this sum because the two terms are out of phase.
 
-## Worked example 6: boost and buck-boost
+## Worked example 151: boost and buck-boost
 
 A boost takes $5\ \text{V}$ to $12\ \text{V}$. Its duty cycle is $D = 1 - 5/12 = 0.583$. For $I_{out} = 1\ \text{A}$, the ideal input current is $I_{in} = 1/(1-0.583) = 2.4\ \text{A}$.
 
@@ -86,7 +86,7 @@ A buck-boost with $V_{in} = 12\ \text{V}$ and $D = 0.6$ gives $V_{out} = -12\cdo
 
 ## Practice problems
 
-**Problem 1.** For the buck in worked example 5, find the duty cycle needed to hold $V_{out} = 5\ \text{V}$ if the input falls to $10\ \text{V}$. Then find the inductor ripple at that input.
+**Problem 1.** For the buck in worked example 150, find the duty cycle needed to hold $V_{out} = 5\ \text{V}$ if the input falls to $10\ \text{V}$. Then find the inductor ripple at that input.
 
 ??? success "Solution"
     $D = 5/10 = 0.5$.

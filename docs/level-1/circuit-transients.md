@@ -70,7 +70,7 @@ $$
 
 Converters use this result directly. A parasitic $L$ and $C$ in a switching loop form an RLC network, and a low damping ratio shows up as voltage ringing on the switch node.
 
-## Worked example 1: RLC step response
+## Worked example 11: RLC step response
 
 Take $R = 10\ \Omega$, $L = 10\ \text{mH}$, $C = 1\ \mu\text{F}$, and $V_s = 10\ \text{V}$.
 

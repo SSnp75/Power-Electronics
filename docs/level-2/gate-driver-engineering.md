@@ -26,7 +26,7 @@ $$
 \frac{dv}{dt} = \frac{I_{drive}}{C_{gd}}
 $$
 
-**Worked example 43.** A driver supplies $1\ \text{A}$ of charging current into a $C_{gd}$ of $50\ \text{pF}$. The drain edge reaches:
+**Worked example 107.** A driver supplies $1\ \text{A}$ of charging current into a $C_{gd}$ of $50\ \text{pF}$. The drain edge reaches:
 
 $$
 \frac{dv}{dt} = \frac{1}{50\times10^{-12}} = 2\times10^{10}\ \text{V/s} = 20\ \text{V/ns}
@@ -36,7 +36,7 @@ This is a fast edge that will couple noise into the gate loop. Halving the drive
 
 ## Isolated gate drivers
 
-**Worked example 91.** In a half bridge, two isolated drivers with a propagation-delay mismatch of $\pm5\ \text{ns}$ can turn the two switches on $10\ \text{ns}$ apart in the worst case. The dead time must cover that mismatch on top of the turn-off delay, so a $10\ \text{ns}$ mismatch adds $10\ \text{ns}$ to the dead-time requirement.
+**Worked example 108.** In a half bridge, two isolated drivers with a propagation-delay mismatch of $\pm5\ \text{ns}$ can turn the two switches on $10\ \text{ns}$ apart in the worst case. The dead time must cover that mismatch on top of the turn-off delay, so a $10\ \text{ns}$ mismatch adds $10\ \text{ns}$ to the dead-time requirement.
 
 An isolated gate driver provides galvanic isolation between the controller and the power stage. Isolation barriers use magnetic, capacitive, or optical coupling. The key specification is the working isolation voltage and the isolation test rating, set by the standard for your product.
 
@@ -52,7 +52,7 @@ $$
 
 where $\Delta V_{boot}$ is the allowed voltage droop, plus leakage. In practice, use a margin of several times the calculated value.
 
-**Worked example 44.** A high-side MOSFET has $Q_g = 60\ \text{nC}$ and the bootstrap droop must stay under $0.5\ \text{V}$:
+**Worked example 109.** A high-side MOSFET has $Q_g = 60\ \text{nC}$ and the bootstrap droop must stay under $0.5\ \text{V}$:
 
 $$
 C_{boot} \ge \frac{60\times10^{-9}}{0.5} = 120\ \text{nF}
@@ -62,7 +62,7 @@ A $1\ \mu\text{F}$ capacitor gives comfortable margin and also covers the driver
 
 ## High-side and low-side drivers
 
-**Worked example 92.** A high-side driver floats on the switch node. With a $12\ \text{V}$ floating supply and the switch node at $400\ \text{V}$, the gate sits at $412\ \text{V}$ above ground when the device is on. Its source pin is the switch node, so the gate-source voltage is still $12\ \text{V}$.
+**Worked example 110.** A high-side driver floats on the switch node. With a $12\ \text{V}$ floating supply and the switch node at $400\ \text{V}$, the gate sits at $412\ \text{V}$ above ground when the device is on. Its source pin is the switch node, so the gate-source voltage is still $12\ \text{V}$.
 
 A low-side driver references the source to ground and is simpler. A high-side driver must handle the floating reference and the voltage slew at the switch node. The two sides also need matched propagation delays, because a mismatch in a half bridge shortens the dead time.
 
@@ -88,7 +88,7 @@ $$
 \Delta V_{gate} = V_{drv,on} - V_{off}
 $$
 
-**Worked example 45.** A driver swings from $-5\ \text{V}$ to $+15\ \text{V}$, so $\Delta V_{gate} = 20\ \text{V}$. A $0\ \text{V}$ off state would give $15\ \text{V}$ of swing, which is $25\%$ less gate-drive energy. The negative bias costs energy in exchange for noise margin.
+**Worked example 111.** A driver swings from $-5\ \text{V}$ to $+15\ \text{V}$, so $\Delta V_{gate} = 20\ \text{V}$. A $0\ \text{V}$ off state would give $15\ \text{V}$ of swing, which is $25\%$ less gate-drive energy. The negative bias costs energy in exchange for noise margin.
 
 ## Desaturation detection
 
@@ -100,7 +100,7 @@ $$
 t_{blank} = \frac{C_{blank}\,\Delta V}{I_{charge}}
 $$
 
-**Worked example 297.** With $C_{blank} = 100\ \text{pF}$, $\Delta V = 7\ \text{V}$, and $I_{charge} = 250\ \mu\text{A}$, the blanking time is $t_{blank} = 100\times10^{-12}\cdot7/(250\times10^{-6}) = 2.8\ \mu\text{s}$. Any fault detected after this time trips the device. Choose a blanking time longer than the slowest normal turn-on voltage fall, and shorter than the device's short-circuit withstand time.
+**Worked example 112.** With $C_{blank} = 100\ \text{pF}$, $\Delta V = 7\ \text{V}$, and $I_{charge} = 250\ \mu\text{A}$, the blanking time is $t_{blank} = 100\times10^{-12}\cdot7/(250\times10^{-6}) = 2.8\ \mu\text{s}$. Any fault detected after this time trips the device. Choose a blanking time longer than the slowest normal turn-on voltage fall, and shorter than the device's short-circuit withstand time.
 
 ## Soft turn-off
 
@@ -112,7 +112,7 @@ Active gate control uses feedback to adjust the gate drive during switching. The
 
 ## Gate ringing
 
-**Worked example 77.** A gate loop with $L_g = 5\ \text{nH}$ and input capacitance $C_{iss} = 1\ \text{nF}$ rings at $f = 1/(2\pi\sqrt{5\times10^{-9}\cdot10^{-9}}) \approx 71\ \text{MHz}$. Adding a gate resistor of a few ohms damps the ring, as a series resistance $R$ gives the damping ratio $\zeta = (R/2)\sqrt{C/L}$.
+**Worked example 113.** A gate loop with $L_g = 5\ \text{nH}$ and input capacitance $C_{iss} = 1\ \text{nF}$ rings at $f = 1/(2\pi\sqrt{5\times10^{-9}\cdot10^{-9}}) \approx 71\ \text{MHz}$. Adding a gate resistor of a few ohms damps the ring, as a series resistance $R$ gives the damping ratio $\zeta = (R/2)\sqrt{C/L}$.
 
 Check the damping for this loop: $\sqrt{C/L} = \sqrt{10^{-9}/5\times10^{-9}} = 0.447$, so a $2\ \Omega$ gate resistor gives $\zeta = 1\cdot0.447 = 0.45$, which is underdamped but much less ringy than an undamped loop.
 
@@ -126,11 +126,11 @@ A device's immunity to dv/dt is set by its gate threshold and the impedance at t
 
 In an isolated driver, common-mode transient immunity (CMTI) is the rate of change of the voltage between the two sides of the isolation barrier that the driver tolerates without corrupting its signal. A half bridge's switch node can slew at tens of volts per nanosecond, so choose a driver whose CMTI exceeds the worst-case slew in your system.
 
-**Worked example 46.** A switch node slews $800\ \text{V}$ in $10\ \text{ns}$, which is $80\ \text{V/ns} = 80\ \text{kV}/\mu\text{s}$. The driver's CMTI must exceed $80\ \text{kV}/\mu\text{s}$, with margin. A driver rated $100\ \text{kV}/\mu\text{s}$ covers this case.
+**Worked example 114.** A switch node slews $800\ \text{V}$ in $10\ \text{ns}$, which is $80\ \text{V/ns} = 80\ \text{kV}/\mu\text{s}$. The driver's CMTI must exceed $80\ \text{kV}/\mu\text{s}$, with margin. A driver rated $100\ \text{kV}/\mu\text{s}$ covers this case.
 
 ## Gate-driver PCB layout
 
-**Worked example 101.** A gate loop with a $10\ \text{mm}$ run, $1\ \text{mm}$ spacing between the gate and return traces, and $5\ \text{mm}$ trace width has inductance $L \approx \mu_0\, l\, d/w = 1.2566\times10^{-6}\cdot0.01\cdot0.2 = 2.5\ \text{nH}$. With $C_{iss} = 1\ \text{nF}$ it rings at about $1/(2\pi\sqrt{2.5\times10^{-9}\cdot10^{-9}}) \approx 100\ \text{MHz}$. Keeping the gate trace and its return together and short is the main way to lower this inductance.
+**Worked example 115.** A gate loop with a $10\ \text{mm}$ run, $1\ \text{mm}$ spacing between the gate and return traces, and $5\ \text{mm}$ trace width has inductance $L \approx \mu_0\, l\, d/w = 1.2566\times10^{-6}\cdot0.01\cdot0.2 = 2.5\ \text{nH}$. With $C_{iss} = 1\ \text{nF}$ it rings at about $1/(2\pi\sqrt{2.5\times10^{-9}\cdot10^{-9}}) \approx 100\ \text{MHz}$. Keeping the gate trace and its return together and short is the main way to lower this inductance.
 
 Keep the driver close to the switch, with a short, tight loop from the driver output through the gate resistor to the gate and back to the source. Route the gate loop away from the power loop. Decouple the driver supply with a local capacitor placed right at the driver's supply pins. Use a Kelvin source connection where the package has one, as on the [PCB design](../level-6/pcb-design.md) page.
 

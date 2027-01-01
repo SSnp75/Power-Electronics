@@ -8,25 +8,25 @@ An ultra-wide-bandgap (UWBG) material has a bandgap larger than GaN and SiC. App
 
 ## Diamond and gallium oxide devices
 
-**Worked example 268.** Gallium oxide has an approximate bandgap of $4.8\ \text{eV}$, against about $3.3\ \text{eV}$ for SiC. Its higher critical field makes a drift layer for a given voltage thinner, but its thermal conductivity is low. The thinner layer must therefore be paired with a heat path that removes the loss from a small volume.
+**Worked example 77.** Gallium oxide has an approximate bandgap of $4.8\ \text{eV}$, against about $3.3\ \text{eV}$ for SiC. Its higher critical field makes a drift layer for a given voltage thinner, but its thermal conductivity is low. The thinner layer must therefore be paired with a heat path that removes the loss from a small volume.
 
 Diamond has very high thermal conductivity and critical field, but doping and large single-crystal wafers remain difficult. Gallium oxide has a high critical field and is available as melt-grown substrates, but its thermal conductivity is low, so thermal design is the main challenge.
 
 ## Advanced vertical GaN devices
 
-**Worked example 269.** A vertical device conducts through its bulk, so its on-resistance falls roughly in inverse proportion to the conducting area. Doubling the die area at the same voltage rating roughly halves the on-resistance, at the cost of a larger and more expensive die.
+**Worked example 78.** A vertical device conducts through its bulk, so its on-resistance falls roughly in inverse proportion to the conducting area. Doubling the die area at the same voltage rating roughly halves the on-resistance, at the cost of a larger and more expensive die.
 
 Lateral GaN devices conduct on the surface, which limits their voltage. Vertical GaN devices conduct through the bulk, which raises the voltage rating and the current density. The technology is at an early stage, and its reliability data are limited.
 
 ## Cryogenic power electronics
 
-**Worked example 270.** The Carnot coefficient of performance for removing heat at $4\ \text{K}$ into a $300\ \text{K}$ environment is $4/(300 - 4) = 0.0135$. The ideal refrigerator therefore needs $1/0.0135 = 74\ \text{W}$ of input for each watt removed at $4\ \text{K}$. Real refrigerators do worse, so cooling power dominates the system budget.
+**Worked example 79.** The Carnot coefficient of performance for removing heat at $4\ \text{K}$ into a $300\ \text{K}$ environment is $4/(300 - 4) = 0.0135$. The ideal refrigerator therefore needs $1/0.0135 = 74\ \text{W}$ of input for each watt removed at $4\ \text{K}$. Real refrigerators do worse, so cooling power dominates the system budget.
 
 At cryogenic temperatures, carrier mobility changes and dopants can freeze out. Some devices improve, while others need a different design. Cryogenic converters serve quantum computing and space systems, where the cooling power budget sets the design.
 
 ## Superconducting power conversion
 
-**Worked example 271.** A superconducting cable carries $5\ \text{kA}$ with no DC resistive loss. Its cost is the cooling: using the $74\ \text{W/W}$ ideal factor at $4\ \text{K}$ from the cryogenic example, a heat leak of $1\ \text{W}$ into the cold section costs about $74\ \text{W}$ of input at Carnot efficiency.
+**Worked example 80.** A superconducting cable carries $5\ \text{kA}$ with no DC resistive loss. Its cost is the cooling: using the $74\ \text{W/W}$ ideal factor at $4\ \text{K}$ from the cryogenic example, a heat leak of $1\ \text{W}$ into the cold section costs about $74\ \text{W}$ of input at Carnot efficiency.
 
 A superconductor carries current with no DC resistance below its critical temperature and critical current. Superconducting cables and magnets reduce conduction loss, but their cooling cost is the trade-off. Superconducting fault-current limiters use the transition to resistive state to limit a fault current.
 
@@ -36,13 +36,13 @@ Devices at $250\ \text{°C}$ and above need packaging, attach, and dielectrics r
 
 ## Monolithic power integration and advanced 3D packaging
 
-**Worked example 272.** Stacking two dies with a $10\ \mu\text{m}$ vertical interconnect instead of a $5\ \text{mm}$ board trace shortens the connection by $5\,000\ \mu\text{m}/10\ \mu\text{m} = 500$ times. The shorter path reduces the parasitic inductance that drives overshoot, which is the main reason for 3D integration.
+**Worked example 81.** Stacking two dies with a $10\ \mu\text{m}$ vertical interconnect instead of a $5\ \text{mm}$ board trace shortens the connection by $5\,000\ \mu\text{m}/10\ \mu\text{m} = 500$ times. The shorter path reduces the parasitic inductance that drives overshoot, which is the main reason for 3D integration.
 
 Monolithic integration places power devices, drivers, and control on one chip. 3D packaging stacks dies vertically, which shortens the loop inductance and raises the density. Both face thermal limits, because the heat is generated in a small volume.
 
 ## AI-assisted converter control
 
-**Worked example 273.** A learned controller proposes a duty cycle and a current reference. A safety layer accepts them only inside an envelope of duty at most $0.9$ and current at most $10\ \text{A}$. A proposal of $0.95$ duty is clamped to $0.9$ before it reaches the gate driver, so the learned part cannot push the converter outside its verified limits.
+**Worked example 82.** A learned controller proposes a duty cycle and a current reference. A safety layer accepts them only inside an envelope of duty at most $0.9$ and current at most $10\ \text{A}$. A proposal of $0.95$ duty is clamped to $0.9$ before it reaches the gate driver, so the learned part cannot push the converter outside its verified limits.
 
 AI methods learn control policies or models from data. They can handle nonlinear behavior that a linear model misses. Their risks are the lack of guaranteed stability and the need for a safe fallback controller, so an AI controller is usually wrapped by a verified safety layer.
 
@@ -58,25 +58,25 @@ This reduces the data needed and keeps the model within physical bounds.
 
 ## Self-optimizing power converters
 
-**Worked example 274.** An online search steps the dead time in $5\ \text{ns}$ increments across a $50\ \text{ns}$ range, giving $11$ candidate values. Each trial needs $20\ \text{ms}$ to settle, so a full search takes $11\cdot20 = 220\ \text{ms}$. The search runs only when the load changes, and it stops outside its safe limits.
+**Worked example 83.** An online search steps the dead time in $5\ \text{ns}$ increments across a $50\ \text{ns}$ range, giving $11$ candidate values. Each trial needs $20\ \text{ms}$ to settle, so a full search takes $11\cdot20 = 220\ \text{ms}$. The search runs only when the load changes, and it stops outside its safe limits.
 
 A self-optimizing converter adjusts its operating point online to minimize loss, for example by tracking the optimum switching frequency or dead time as the load changes. The controller uses measured efficiency or a loss model, and it must stay within its safe operating limits.
 
 ## Advanced solid-state transformers and hybrid AC/DC microgrids
 
-**Worked example 275.** If $60\%$ of a $100\ \text{kW}$ load is DC, serving it from the DC bus avoids an AC-DC stage at $95\%$ efficiency. The loss saved is $60\cdot(1/0.95 - 1) = 3.2\ \text{kW}$. That saving is the benefit the hybrid architecture must justify against its added complexity.
+**Worked example 84.** If $60\%$ of a $100\ \text{kW}$ load is DC, serving it from the DC bus avoids an AC-DC stage at $95\%$ efficiency. The loss saved is $60\cdot(1/0.95 - 1) = 3.2\ \text{kW}$. That saving is the benefit the hybrid architecture must justify against its added complexity.
 
 The advanced solid-state transformer (covered in [Advanced technologies](../level-8/advanced-technologies.md)) is a research topic for medium-voltage distribution. Hybrid AC/DC microgrids combine AC and DC buses through converters, so each load connects to the bus type that suits it.
 
 ## Energy-internet architectures
 
-**Worked example 276.** Ten microgrids each offer $20\ \text{kW}$ of export, or $200\ \text{kW}$ in total. A feeder limit of $150\ \text{kW}$ means the coordinator must accept only $150\ \text{kW}$ of that offer, and it allocates the accepted amount across the microgrids by an agreed rule.
+**Worked example 85.** Ten microgrids each offer $20\ \text{kW}$ of export, or $200\ \text{kW}$ in total. A feeder limit of $150\ \text{kW}$ means the coordinator must accept only $150\ \text{kW}$ of that offer, and it allocates the accepted amount across the microgrids by an agreed rule.
 
 An energy-internet architecture connects distributed sources, storage, and loads through a network of converters and communication. Its challenges are interoperability, protection, and market coordination, covered in [Distributed power systems](../level-9/distributed-power-systems.md).
 
 ## Next-generation high-density power conversion
 
-**Worked example 277.** Raising power density from $2\ \text{kW/L}$ to $5\ \text{kW/L}$ is a factor of $2.5$. At the same efficiency, the loss must fall by the same factor of $2.5$ in the smaller volume, or the temperature rise rises. Density gains are only real when the loss and the heat path scale with them.
+**Worked example 86.** Raising power density from $2\ \text{kW/L}$ to $5\ \text{kW/L}$ is a factor of $2.5$. At the same efficiency, the loss must fall by the same factor of $2.5$ in the smaller volume, or the temperature rise rises. Density gains are only real when the loss and the heat path scale with them.
 
 Density goals drive the integration of devices, magnetics, and packaging. Each gain in frequency must be balanced against loss and thermal limits, as shown in [Power density](../level-8/advanced-technologies.md).
 

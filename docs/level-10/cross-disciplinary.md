@@ -6,19 +6,19 @@ A power product touches electrical, thermal, software, mechanical, and business 
 
 Power integrity keeps the voltage at every load within its tolerance during a transient. The impedance target from [System architecture and process](../level-8/system-architecture-process.md) sets the limit, and the decoupling capacitors, planes, and vias must keep the network below it over the frequency range of the load.
 
-**Worked example 57.** A processor rail must hold $1\ \text{V}$ within $\pm50\ \text{mV}$ for a $5\ \text{A}$ load step. The target impedance is $0.05/5 = 10\ \text{m}\Omega$ across the load's frequency band.
+**Worked example 42.** A processor rail must hold $1\ \text{V}$ within $\pm50\ \text{mV}$ for a $5\ \text{A}$ load step. The target impedance is $0.05/5 = 10\ \text{m}\Omega$ across the load's frequency band.
 
 Decoupling capacitors have an equivalent series inductance, so each one is effective only up to its self-resonant frequency, as in [Capacitors and energy storage](../level-9/capacitors-and-energy-storage.md). A mix of bulk, mid-range, and small ceramic capacitors covers the full band.
 
 ## High-current processor power delivery
 
-**Worked example 250.** A load-line (adaptive voltage positioning) with $R_{LL} = 0.5\ \text{m}\Omega$ lowers the output from a $1.00\ \text{V}$ setpoint to $1.00 - 0.0005\cdot100 = 0.95\ \text{V}$ at $100\ \text{A}$. The deliberate $50\ \text{mV}$ drop reduces the voltage swing the processor sees during a load step, so the output capacitance can be smaller.
+**Worked example 43.** A load-line (adaptive voltage positioning) with $R_{LL} = 0.5\ \text{m}\Omega$ lowers the output from a $1.00\ \text{V}$ setpoint to $1.00 - 0.0005\cdot100 = 0.95\ \text{V}$ at $100\ \text{A}$. The deliberate $50\ \text{mV}$ drop reduces the voltage swing the processor sees during a load step, so the output capacitance can be smaller.
 
 A high-current processor draws large, fast current steps. Multiphase regulators, short and wide paths, and many decoupling capacitors are the usual solution. The load-line (adaptive voltage positioning) intentionally lowers the output voltage with load, which reduces the peak power and the voltage excursion.
 
 ## Power electronics cybersecurity
 
-**Worked example 251.** A device stores a rollback counter in one-time-programmable memory. Each release raises the counter. A device at counter $8$ refuses an image with counter $7$, so an attacker cannot reinstall an older, vulnerable firmware image even if its signature is valid.
+**Worked example 44.** A device stores a rollback counter in one-time-programmable memory. Each release raises the counter. A device at counter $8$ refuses an image with counter $7$, so an attacker cannot reinstall an older, vulnerable firmware image even if its signature is valid.
 
 A network-connected converter can be attacked through its communication, its firmware update, or its configuration. Protect it with:
 
@@ -32,7 +32,7 @@ Cybersecurity failures can damage equipment as much as a hardware fault, so trea
 
 ## Real-time communication
 
-**Worked example 252.** On a $1\ \text{Mbit/s}$ bus, a $128$-bit frame takes $128\ \mu\text{s}$. Ten such frames per millisecond need $1.28\ \text{ms}$ of bus time, more than the millisecond available. The bus is overloaded, and the schedule must drop frames, lengthen the cycle, or use a faster bus.
+**Worked example 45.** On a $1\ \text{Mbit/s}$ bus, a $128$-bit frame takes $128\ \mu\text{s}$. Ten such frames per millisecond need $1.28\ \text{ms}$ of bus time, more than the millisecond available. The bus is overloaded, and the schedule must drop frames, lengthen the cycle, or use a faster bus.
 
 Converters communicate over several buses, each with its own trade-offs:
 
@@ -45,7 +45,7 @@ Check the bus specification for the limits that apply to your design. Bus length
 
 ## Requirements engineering
 
-**Worked example 74.** A project has $100$ requirements, and a verification plan covers $85$ of them, so coverage is $85\%$. The $15$ uncovered requirements are open risks until each one has a verification method and a planned test.
+**Worked example 46.** A project has $100$ requirements, and a verification plan covers $85$ of them, so coverage is $85\%$. The $15$ uncovered requirements are open risks until each one has a verification method and a planned test.
 
 A requirement is a testable statement of what the product must do. Each requirement needs an owner, a verification method, and a link to the design element that meets it. Change control records any change to a requirement and the effect on the others. Coverage is the share of requirements with a planned and executed verification.
 
@@ -59,13 +59,13 @@ Environmental conditions change the converter's behavior:
 - **Vibration and shock:** connectors, solder joints, and heavy parts need mechanical support.
 - **Corrosion and cooling-system degradation:** coolant and filters degrade over time, which raises the operating temperature.
 
-**Worked example 58.** A cabinet designed for $300\ \text{W}$ at sea level with a fan that moves $74\%$ of its rated air at $3000\ \text{m}$ needs the airflow recalculated, because the temperature rise scales inversely with the mass flow. Without a larger fan or a lower heat load, the rise increases by about $1/0.74 = 1.35$.
+**Worked example 47.** A cabinet designed for $300\ \text{W}$ at sea level with a fan that moves $74\%$ of its rated air at $3000\ \text{m}$ needs the airflow recalculated, because the temperature rise scales inversely with the mass flow. Without a larger fan or a lower heat load, the rise increases by about $1/0.74 = 1.35$.
 
 ## Sustainability and lifecycle assessment
 
 Lifecycle assessment (LCA) accounts for the energy and materials used over a product's life: manufacturing, operation, and end of life. For a converter, operation often dominates. Its losses set the energy use:
 
-**Worked example 59.** An average loss of $300\ \text{W}$ over a year is $300\cdot8760 = 2628\ \text{kWh}$. Halving the loss saves $1314\ \text{kWh}$ per year. Material selection and recyclability matter at end of life, and repairability extends the product's useful life.
+**Worked example 48.** An average loss of $300\ \text{W}$ over a year is $300\cdot8760 = 2628\ \text{kWh}$. Halving the loss saves $1314\ \text{kWh}$ per year. Material selection and recyclability matter at end of life, and repairability extends the product's useful life.
 
 ## Design verification: worst-case, tolerance, corner, and fault injection
 
@@ -76,7 +76,7 @@ Design verification checks that the design meets its requirements under all cond
 - **Corner testing:** test at the extremes of input voltage, temperature, and load.
 - **Fault injection:** introduce a fault on purpose (an open sensor, a shorted gate, a lost communication frame) and check the response against the requirement.
 
-**Worked example 60.** Three tolerances of $\pm5\%$, $\pm3\%$, and $\pm2\%$ stack to $10\%$ in the worst case and $6.2\%$ statistically. A worst-case requirement uses $10\%$.
+**Worked example 49.** Three tolerances of $\pm5\%$, $\pm3\%$, and $\pm2\%$ stack to $10\%$ in the worst case and $6.2\%$ statistically. A worst-case requirement uses $10\%$.
 
 ## Power electronics economics
 
@@ -86,7 +86,7 @@ $$
 PV = E_c \cdot \frac{1 - (1+r)^{-N}}{r}
 $$
 
-**Worked example 61.** The $2628\ \text{kWh}$ per year from worked example 59 at $0.15$ per kWh costs $394$ per year. Over $10$ years at $5\%$, the annuity factor is $(1 - 1.05^{-10})/0.05 = 7.72$, so the present value is $394.2\cdot7.72 \approx 3044$. The energy cost can exceed the purchase price of a converter, which is why losses matter in the design.
+**Worked example 50.** The $2628\ \text{kWh}$ per year from worked example 48 at $0.15$ per kWh costs $394$ per year. Over $10$ years at $5\%$, the annuity factor is $(1 - 1.05^{-10})/0.05 = 7.72$, so the present value is $394.2\cdot7.72 \approx 3044$. The energy cost can exceed the purchase price of a converter, which is why losses matter in the design.
 
 Serviceability and technology trade studies also belong here. A converter that a technician can repair in the field may cost more to build but less over its life.
 

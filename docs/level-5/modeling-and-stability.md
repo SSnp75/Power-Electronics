@@ -4,7 +4,7 @@ A control design starts from a model of the converter. This page covers how that
 
 ## Switched circuit models
 
-**Worked example 137.** A buck's switch node sits at $V_{in} = 12\ \text{V}$ when the switch conducts and at $0\ \text{V}$ when it does not. With $D = 0.4$, the average switch-node voltage is $0.4\cdot12 = 4.8\ \text{V}$.
+**Worked example 216.** A buck's switch node sits at $V_{in} = 12\ \text{V}$ when the switch conducts and at $0\ \text{V}$ when it does not. With $D = 0.4$, the average switch-node voltage is $0.4\cdot12 = 4.8\ \text{V}$.
 
 In each switch state, the converter is a linear circuit. A buck has one circuit with the switch on and one with the switch off. The instantaneous behavior switches between the two, which is too fast to control directly.
 
@@ -26,7 +26,7 @@ These are the large-signal averaged equations. They are nonlinear because $D$ mu
 
 ## Circuit averaging
 
-**Worked example 138.** The averaged switch-node voltage from worked example 137 is $D\,V_{in} = 4.8\ \text{V}$. The averaged circuit therefore replaces the switch and diode with a controlled source of value $D\,V_{in}$, and it reproduces the average behavior of the switched circuit.
+**Worked example 217.** The averaged switch-node voltage from worked example 216 is $D\,V_{in} = 4.8\ \text{V}$. The averaged circuit therefore replaces the switch and diode with a controlled source of value $D\,V_{in}$, and it reproduces the average behavior of the switched circuit.
 
 Circuit averaging replaces the switch and diode with an averaged model, such as the PWM switch model. It gives the same result as state-space averaging in a form that maps onto circuit simulation, and it is the usual way to build a small-signal model in a simulator.
 
@@ -42,7 +42,7 @@ The key small-signal transfer functions are:
 - **Line-to-output** $G_{vg}(s) = \hat v_o/\hat v_{in}$. For an ideal buck in open loop, $G_{vg}(0) = D$. Line-to-output rejection depends on how the loop reacts to input changes.
 - **Control-to-output in current mode** has a single pole instead of a double pole. Current mode is covered on [Feedback control methods](feedback-control-methods.md).
 
-**Worked example 26.** For a buck at $D = 0.5$ with $V_{in} = 12\ \text{V}$, the DC duty-to-output gain is $G_{vd}(0) = V_{in} = 12\ \text{V}$, and the line-to-output gain is $D = 0.5$. A $1\%$ input ripple produces a $0.5\%$ output ripple at low frequency.
+**Worked example 218.** For a buck at $D = 0.5$ with $V_{in} = 12\ \text{V}$, the DC duty-to-output gain is $G_{vd}(0) = V_{in} = 12\ \text{V}$, and the line-to-output gain is $D = 0.5$. A $1\%$ input ripple produces a $0.5\%$ output ripple at low frequency.
 
 ## Input and output impedance
 
@@ -52,13 +52,13 @@ $$
 Z_{in} = \frac{V_{in}^2}{P} \quad\text{(magnitude, with negative sign for a constant-power load)}
 $$
 
-**Worked example 27.** A $48\ \text{V}$ input supplies a $100\ \text{W}$ constant-power load. Its incremental impedance is $-48^2/100 = -23\ \Omega$. A source with a $2\ \Omega$ output impedance may or may not stabilize it, which is the subject of the impedance-based method below.
+**Worked example 219.** A $48\ \text{V}$ input supplies a $100\ \text{W}$ constant-power load. Its incremental impedance is $-48^2/100 = -23\ \Omega$. A source with a $2\ \Omega$ output impedance may or may not stabilize it, which is the subject of the impedance-based method below.
 
 The output impedance $Z_o = \hat v_o/\hat i_o$ sets how far the output voltage moves under a load step, as covered in [Advanced non-isolated converters](../level-3/advanced-non-isolated.md).
 
 ## Pole-zero analysis
 
-**Worked example 307.** The ESR of an output capacitor adds a zero at $f_{ESR} = 1/(2\pi R_{ESR}C)$. For $C = 100\ \mu\text{F}$ and $R_{ESR} = 20\ \text{m}\Omega$, $f_{ESR} = 1/(2\pi\cdot0.02\cdot10^{-4}) \approx 79.6\ \text{kHz}$. Above this frequency the ESR dominates the capacitor's impedance and adds phase lead, which is why a capacitor's ESR can help stability in voltage-mode loops.
+**Worked example 220.** The ESR of an output capacitor adds a zero at $f_{ESR} = 1/(2\pi R_{ESR}C)$. For $C = 100\ \mu\text{F}$ and $R_{ESR} = 20\ \text{m}\Omega$, $f_{ESR} = 1/(2\pi\cdot0.02\cdot10^{-4}) \approx 79.6\ \text{kHz}$. Above this frequency the ESR dominates the capacitor's impedance and adds phase lead, which is why a capacitor's ESR can help stability in voltage-mode loops.
 
 A transfer function's poles set its dynamics, and its zeros shape the gain and phase. A buck has a double pole at the LC resonance, and an ESR zero. A boost or flyback in continuous conduction has a right-half-plane zero.
 
@@ -72,7 +72,7 @@ $$
 \omega_{rhp} = \frac{R(1-D)^2}{L}\ \text{rad/s}, \qquad f_{rhp} = \frac{\omega_{rhp}}{2\pi}
 $$
 
-**Worked example 28.** A boost with $R = 10\ \Omega$, $D = 0.5$, and $L = 10\ \mu\text{H}$:
+**Worked example 221.** A boost with $R = 10\ \Omega$, $D = 0.5$, and $L = 10\ \mu\text{H}$:
 
 $$
 \omega_{rhp} = \frac{10\cdot0.25}{10^{-5}} = 2.5\times10^{5}\ \text{rad/s}, \qquad f_{rhp} \approx 39.8\ \text{kHz}
@@ -86,7 +86,7 @@ A continuous-time model uses $s$ as its variable, and a discrete-time model uses
 
 ## Nonlinear and large-signal models
 
-**Worked example 139.** A buck with a $5\ \text{A}$ current limit that is asked to supply $6\ \text{A}$ cannot hold its output. The output sags until the average current equals the limit, and the large-signal model predicts that sag. A small-signal model linearized at the $6\ \text{A}$ point would not show the limit at all.
+**Worked example 222.** A buck with a $5\ \text{A}$ current limit that is asked to supply $6\ \text{A}$ cannot hold its output. The output sags until the average current equals the limit, and the large-signal model predicts that sag. A small-signal model linearized at the $6\ \text{A}$ point would not show the limit at all.
 
 Large-signal models capture the behavior far from the operating point: current limit, saturation of the magnetic component, and mode changes between CCM and DCM. Use them to check startup, load steps, and faults, which small-signal models cannot predict.
 
@@ -98,7 +98,7 @@ $$
 \phi \approx 360^\circ\cdot f_c\cdot\frac{T_s}{2}
 $$
 
-**Worked example 29.** With $T_s = 2\ \mu\text{s}$ and $f_c = 50\ \text{kHz}$, the lag is $360\cdot5\times10^{4}\cdot10^{-6} = 18^\circ$. This adds to the computation and PWM delays covered in [Digital power control](digital-power-control.md).
+**Worked example 223.** With $T_s = 2\ \mu\text{s}$ and $f_c = 50\ \text{kHz}$, the lag is $360\cdot5\times10^{4}\cdot10^{-6} = 18^\circ$. This adds to the computation and PWM delays covered in [Digital power control](digital-power-control.md).
 
 ## Impedance-based stability
 
@@ -110,7 +110,7 @@ $$
 
 The ratio of the two, the minimum-over-frequency of $|Z_{in}|/|Z_o|$, is the stability margin. A margin of about $3$ to $10$ is a common target.
 
-**Worked example 30.** A source's output impedance peaks at $2\ \Omega$, and a constant-power load's $|Z_{in}|$ is at least $23\ \Omega$ (from worked example 27). The ratio is $23/2 = 11.5$. The system passes the criterion with margin.
+**Worked example 224.** A source's output impedance peaks at $2\ \Omega$, and a constant-power load's $|Z_{in}|$ is at least $23\ \Omega$ (from worked example 219). The ratio is $23/2 = 11.5$. The system passes the criterion with margin.
 
 ## Practice problems
 

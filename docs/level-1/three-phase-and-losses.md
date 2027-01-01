@@ -44,7 +44,7 @@ $$
 
 Per-unit impedances make results from different voltage levels comparable.
 
-## Worked example 2: three-phase power
+## Worked example 30: three-phase power
 
 A balanced load draws $I_L = 10\ \text{A}$ from a $400\ \text{V}$ line-to-line supply at a lagging power factor of $0.8$.
 
@@ -80,7 +80,7 @@ $$
 
 **Reverse-recovery loss.** A PN diode must remove stored charge $Q_{rr}$ before it blocks, which costs approximately $\tfrac{1}{2}Q_{rr}V$ per event.
 
-## Worked example 3: loss sources at 400 V
+## Worked example 31: loss sources at 400 V
 
 A device has $C_{oss} = 100\ \text{pF}$ at $400\ \text{V}$ and switches at $100\ \text{kHz}$ with hard turn-on.
 
@@ -92,7 +92,7 @@ At this frequency the capacitive loss alone is 0.8 W, so it can dominate the dev
 
 ## Total harmonic distortion and harmonic filtering
 
-**Worked example 82.** Harmonics of $10\%$ (3rd), $5\%$ (5th), and $2\%$ (7th) of the fundamental give $\text{THD} = \sqrt{0.10^2 + 0.05^2 + 0.02^2} = \sqrt{0.0129} = 11.4\%$. The 3rd harmonic dominates, so a filter tuned to it gives the largest reduction.
+**Worked example 32.** Harmonics of $10\%$ (3rd), $5\%$ (5th), and $2\%$ (7th) of the fundamental give $\text{THD} = \sqrt{0.10^2 + 0.05^2 + 0.02^2} = \sqrt{0.0129} = 11.4\%$. The 3rd harmonic dominates, so a filter tuned to it gives the largest reduction.
 
 Total harmonic distortion (THD) is the ratio of the RMS value of the harmonics to the fundamental, as defined above. A harmonic filter is a passive or active network that removes specific harmonics from the line. A passive filter is a tuned LC branch at the harmonic frequency, and an active filter injects the opposite harmonic current. Both reduce the distortion that a load draws from the grid.
 

@@ -22,7 +22,7 @@ $$
 
 Each stage's loss is its input power minus its output power. Losses in early stages are carried through the whole chain, so the first stage deserves the most scrutiny.
 
-## Worked example 16: two-stage versus one-stage
+## Worked example 348: two-stage versus one-stage
 
 **Option A: two stages.** A $48\ \text{V}$ to $12\ \text{V}$ intermediate bus converter at $\eta_1 = 0.95$, followed by a $12\ \text{V}$ to $1\ \text{V}$ point-of-load at $\eta_2 = 0.85$.
 

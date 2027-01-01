@@ -18,17 +18,17 @@ For a periodic system with period $T$, the monodromy matrix $M$ maps the state o
 - A multiplier crossing $\lambda = +1$: a saddle-node or transcritical bifurcation.
 - A multiplier crossing $\lambda = -1$: a period-doubling (flip) bifurcation, the usual first step to subharmonic and chaotic behavior.
 
-**Worked example 10.** A measured multiplier of $-1.05$ lies outside the unit circle, so the period-one orbit is unstable and the converter will period-double. A multiplier of $-0.90$ is stable, with margin $0.10$ from the boundary.
+**Worked example 418.** A measured multiplier of $-1.05$ lies outside the unit circle, so the period-one orbit is unstable and the converter will period-double. A multiplier of $-0.90$ is stable, with margin $0.10$ from the boundary.
 
 ## Period-doubling and bifurcation
 
-**Worked example 218.** A gain sweep shows a stable period-one orbit up to a gain of $2.0$, where the Floquet multiplier crosses $-1$. Above that gain the orbit period-doubles to period two. The sweep locates the bifurcation, and the design keeps the gain well below it.
+**Worked example 419.** A gain sweep shows a stable period-one orbit up to a gain of $2.0$, where the Floquet multiplier crosses $-1$. Above that gain the orbit period-doubles to period two. The sweep locates the bifurcation, and the design keeps the gain well below it.
 
 As a parameter such as the gain or the duty cycle increases, the fixed point can lose stability through a bifurcation. Period-doubling produces a period-2 orbit, then period-4, and so on, which ends in chaos. Bifurcation diagrams plot the steady-state values against the parameter, and they show where the converter leaves the safe operating range.
 
 ## Chaotic converter behavior
 
-**Worked example 219.** A positive largest Lyapunov exponent of $0.3$ per switching period means nearby trajectories separate by $e^{0.3} = 1.35$ per period. Small differences in initial conditions grow quickly, which is the signature of chaos and the reason the operating point must stay well inside the stable region.
+**Worked example 420.** A positive largest Lyapunov exponent of $0.3$ per switching period means nearby trajectories separate by $e^{0.3} = 1.35$ per period. Small differences in initial conditions grow quickly, which is the signature of chaos and the reason the operating point must stay well inside the stable region.
 
 A chaotic converter has a bounded, aperiodic response that is sensitive to initial conditions. Chaos in a converter shows as irregular subharmonic content in the output and the inductor current. It is not an acceptable operating mode, and the design should keep the parameter range well inside the stable region.
 
@@ -48,7 +48,7 @@ A digital loop is stable when its discrete poles lie inside the unit circle, $|z
 
 ## Large-signal stability
 
-**Worked example 220.** A $12\ \text{V}$ converter with a $0.2\ \Omega$ output impedance sees a load step from $10$ to $20\ \text{A}$. The output falls by $0.2\cdot10 = 2\ \text{V}$ from the step. The large-signal check confirms that the converter recovers within the required time and that the current limit is not reached during the step.
+**Worked example 421.** A $12\ \text{V}$ converter with a $0.2\ \Omega$ output impedance sees a load step from $10$ to $20\ \text{A}$. The output falls by $0.2\cdot10 = 2\ \text{V}$ from the step. The large-signal check confirms that the converter recovers within the required time and that the current limit is not reached during the step.
 
 Large-signal stability concerns disturbances that take the system far from its operating point, such as a load step that saturates the current limit. Check it by simulation over the full range, because small-signal margins do not guarantee it.
 
@@ -62,17 +62,17 @@ $$
 
 A source with output impedance $Z_o$ is stable with this load only when $|Z_o| < |Z_{in}|$ at every frequency.
 
-**Worked example 11.** A $48\ \text{V}$ bus feeds a $100\ \text{W}$ constant-power load, so $|Z_{in}| = 48^2/100 = 23\ \Omega$. A source output impedance of $2\ \Omega$ gives a ratio of $11.5$, so the pair is stable with margin.
+**Worked example 422.** A $48\ \text{V}$ bus feeds a $100\ \text{W}$ constant-power load, so $|Z_{in}| = 48^2/100 = 23\ \Omega$. A source output impedance of $2\ \Omega$ gives a ratio of $11.5$, so the pair is stable with margin.
 
 ## Converter interaction stability and Middlebrook criteria
 
-**Worked example 221.** A source with $|Z_o| = 0.5\ \Omega$ and a load with $|Z_{in}| = 4\ \Omega$ give a ratio of $8$ at the frequency of the worst peak. The criterion holds with a large margin. Check the ratio across the whole frequency range, because the worst case is often at a resonance rather than at DC.
+**Worked example 423.** A source with $|Z_o| = 0.5\ \Omega$ and a load with $|Z_{in}| = 4\ \Omega$ give a ratio of $8$ at the frequency of the worst peak. The criterion holds with a large margin. Check the ratio across the whole frequency range, because the worst case is often at a resonance rather than at DC.
 
 Middlebrook's criterion, covered in [Converter modeling and stability](../level-5/modeling-and-stability.md), applies to two interconnected converters. For a cascade, the source output impedance must be smaller than the load input impedance at all frequencies. The same check applies at each interface in a multi-converter system.
 
 ## Cascaded and multi-converter system stability
 
-**Worked example 222.** In a three-converter chain there are two interfaces. If the first has an impedance ratio of $8$ and the second $5$, both pass the criterion. If the second were $0.8$, the chain would fail at that interface even though each converter is stable alone.
+**Worked example 424.** In a three-converter chain there are two interfaces. If the first has an impedance ratio of $8$ and the second $5$, both pass the criterion. If the second were $0.8$, the chain would fail at that interface even though each converter is stable alone.
 
 In a chain of converters, each interface must pass the impedance test. A converter stable alone can destabilize a chain when it sits on a bus shared with another converter. Build a model of the whole bus, not one converter at a time.
 

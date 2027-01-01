@@ -33,7 +33,7 @@ The loop gain is $T(s) = G_c(s) G_{vd}(s) H(s)$, where $G_c$ is the compensator 
 
 Crossover should sit well below the switching frequency. A common rule is $f_c \le f_{sw}/5$ to $f_{sw}/10$, so that the sampling and switching action does not distort the loop.
 
-## Worked example 9: crossover from a Bode slope
+## Worked example 225: crossover from a Bode slope
 
 A loop gain of $+20\ \text{dB}$ at $10\ \text{kHz}$ falls at $-20\ \text{dB/decade}$ near crossover. Each decade of frequency drops the gain by 20 dB. To reach 0 dB from $+20\ \text{dB}$ needs one decade:
 
@@ -55,7 +55,7 @@ Place the compensator zeros near the LC resonance, and place the poles near $f_{
 
 ## Current-mode control
 
-**Worked example 140.** In peak current mode the inner loop turns the LC double pole into a single pole at the load. With $R = 2\ \Omega$ and $C = 100\ \mu\text{F}$, that pole is at $f_p = 1/(2\pi RC) = 1/(2\pi\cdot2\times10^{-4}) = 796\ \text{Hz}$.
+**Worked example 226.** In peak current mode the inner loop turns the LC double pole into a single pole at the load. With $R = 2\ \Omega$ and $C = 100\ \mu\text{F}$, that pole is at $f_p = 1/(2\pi RC) = 1/(2\pi\cdot2\times10^{-4}) = 796\ \text{Hz}$.
 
 Peak current-mode control adds an inner current loop. This turns the output LC double pole into a single pole near the load pole, which simplifies compensation. The trade-off is subharmonic oscillation at duty cycles above 50%, which requires slope compensation.
 
@@ -69,7 +69,7 @@ $$
 
 where $T_d$ is the total loop delay.
 
-## Worked example 10: digital delay budget
+## Worked example 227: digital delay budget
 
 A digital buck runs at $f_{sw} = 500\ \text{kHz}$, so $T_s = 2\ \mu\text{s}$. Suppose the loop delay is one switching period, $T_d = 2\ \mu\text{s}$. At $f_c = 50\ \text{kHz}$:
 

@@ -16,13 +16,13 @@ $$
 Z_{target} = \frac{\Delta V_{max}}{\Delta I_{step}}
 $$
 
-**Worked example 46.** A rail must hold $\pm 50\ \text{mV}$ during a $2\ \text{A}$ load step. The target impedance is $0.05/2 = 25\ \text{m}\Omega$. Every capacitor, trace, and plane between the converter and the load must keep the network below this impedance across the frequency band of the load step.
+**Worked example 349.** A rail must hold $\pm 50\ \text{mV}$ during a $2\ \text{A}$ load step. The target impedance is $0.05/2 = 25\ \text{m}\Omega$. Every capacitor, trace, and plane between the converter and the load must keep the network below this impedance across the frequency band of the load step.
 
 ## Topology trade studies
 
 A trade study compares candidate topologies against weighted criteria. Each criterion gets a weight that sums to $1$, and each candidate gets a score. The weighted total is the basis for the decision.
 
-**Worked example 47.** Two topologies are scored $1$ to $5$ on efficiency (weight $0.4$), cost (weight $0.3$), size (weight $0.2$), and complexity (weight $0.1$).
+**Worked example 350.** Two topologies are scored $1$ to $5$ on efficiency (weight $0.4$), cost (weight $0.3$), size (weight $0.2$), and complexity (weight $0.1$).
 
 | Criterion | Weight | Topology A | Topology B |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Topology A wins by $0.3$. Check the result against the weights: if cost rose to 
 
 ## Efficiency versus power density, cost versus performance, and reliability versus complexity
 
-**Worked example 190.** Raising the switching frequency from $300$ to $600\ \text{kHz}$ halves the required inductance, since $L \propto 1/f$. If the device's energy per transition stays the same, the switching loss doubles. The density gain is real, and the efficiency cost must be checked against the loss budget before the frequency is chosen.
+**Worked example 351.** Raising the switching frequency from $300$ to $600\ \text{kHz}$ halves the required inductance, since $L \propto 1/f$. If the device's energy per transition stays the same, the switching loss doubles. The density gain is real, and the efficiency cost must be checked against the loss budget before the frequency is chosen.
 
 These are the main trade-offs in every architecture. Each one has a direction and a limit:
 
@@ -54,35 +54,35 @@ $$
 
 with $\rho c_p \approx 1200\ \text{J/(m}^3\text{·K)}$ for air and $Q$ in m³/s.
 
-**Worked example 48.** A $500\ \text{W}$ system with $Q = 0.01\ \text{m}^3/\text{s}$ of airflow sees $\Delta T = 500/(1200\cdot0.01) = 42\ \text{K}$. That rise may be too large, so the airflow, the heat load, or the layout must change.
+**Worked example 352.** A $500\ \text{W}$ system with $Q = 0.01\ \text{m}^3/\text{s}$ of airflow sees $\Delta T = 500/(1200\cdot0.01) = 42\ \text{K}$. That rise may be too large, so the airflow, the heat load, or the layout must change.
 
 ## EMI architecture
 
-**Worked example 191.** A system requires $20\ \text{dB}$ of conducted attenuation. The architecture allocates $12\ \text{dB}$ to the input filter and $8\ \text{dB}$ to layout and grounding. Allocating the budget early shows which block must improve if the measured total falls short.
+**Worked example 353.** A system requires $20\ \text{dB}$ of conducted attenuation. The architecture allocates $12\ \text{dB}$ to the input filter and $8\ \text{dB}$ to layout and grounding. Allocating the budget early shows which block must improve if the measured total falls short.
 
 The EMI architecture places the noisy and the quiet parts of a system apart. It decides where the input filter sits, how the switching planes are laid out, and how the chassis is bonded. Its purpose is to keep each filter's job small, which is how EMI design stays manageable across a system.
 
 ## Isolation architecture
 
-**Worked example 192.** A barrier with a $5\ \text{kV}$ rating and a $2\ \text{kV}$ working voltage has a margin factor of $5/2 = 2.5$. The margin must cover the transients and the aging of the insulation over the product life, and the standard sets the minimum values for each case.
+**Worked example 354.** A barrier with a $5\ \text{kV}$ rating and a $2\ \text{kV}$ working voltage has a margin factor of $5/2 = 2.5$. The margin must cover the transients and the aging of the insulation over the product life, and the standard sets the minimum values for each case.
 
 Isolation separates circuits that must not share a potential, such as mains and user-accessible parts. The isolation barrier must meet a required insulation rating, which the applicable safety standard sets, along with creepage and clearance distances (see [PCB design](../level-6/pcb-design.md)). The architecture decides how many barriers there are, where they sit, and which signals must cross them, for example by a digital isolator, an optocoupler, or a transformer.
 
 ## Fault containment
 
-**Worked example 329.** A common rule sizes a branch fuse at about $125\%$ of its continuous load. An $8\ \text{A}$ load therefore uses a $10\ \text{A}$ fuse, so a short in that branch opens the fuse rather than disturbing the bus. Confirm the rule against the wiring and the applicable code.
+**Worked example 355.** A common rule sizes a branch fuse at about $125\%$ of its continuous load. An $8\ \text{A}$ load therefore uses a $10\ \text{A}$ fuse, so a short in that branch opens the fuse rather than disturbing the bus. Confirm the rule against the wiring and the applicable code.
 
 A fault should stay in the smallest part of the system that can contain it. Fault zones use fuses, isolation switches, and current-limited buses, so that a short in one load does not take down the whole supply. The containment plan is verified by fault injection, as in [Protection and functional safety](../level-6/protection-and-safety.md).
 
 ## Redundancy strategies
 
-**Worked example 100.** Two independent units with availability $0.99$ in parallel, where either can carry the load, have availability $1 - 0.01^2 = 0.9999$. Their combined downtime is $1/100$ of one unit's, which matches the high-reliability example above.
+**Worked example 356.** Two independent units with availability $0.99$ in parallel, where either can carry the load, have availability $1 - 0.01^2 = 0.9999$. Their combined downtime is $1/100$ of one unit's, which matches the high-reliability example above.
 
 Redundancy strategies are covered in [High-reliability systems](../level-7/high-reliability-systems.md). At the architecture level, pick the strategy that matches the availability target, and make sure the redundant paths do not share a common-cause failure, such as a common bus or a common controller.
 
 ## Hardware-firmware partitioning
 
-**Worked example 193.** A device survives $3\ \mu\text{s}$ of short circuit. A hardware trip at $1\ \mu\text{s}$ protects it with $2\ \mu\text{s}$ to spare. A firmware trip at about $5\ \text{ms}$ is more than $1000$ times the withstand time, so the protection belongs in hardware.
+**Worked example 357.** A device survives $3\ \mu\text{s}$ of short circuit. A hardware trip at $1\ \mu\text{s}$ protects it with $2\ \mu\text{s}$ to spare. A firmware trip at about $5\ \text{ms}$ is more than $1000$ times the withstand time, so the protection belongs in hardware.
 
 Safety-critical functions, such as overcurrent trips and gate shutdowns, belong in hardware. A comparator that trips in nanoseconds does not depend on a firmware loop. Firmware handles the functions that can tolerate milliseconds: soft limits, derating, telemetry, and supervision.
 
@@ -90,7 +90,7 @@ The partitioning rule is simple: a function that must act within the time a devi
 
 ## Digital telemetry architecture
 
-**Worked example 330.** Four channels sampled at $100\ \text{Hz}$ with $16$-bit values generate $4\cdot16\cdot100 = 6400\ \text{bit/s}$, or $800\ \text{B/s}$. That fits comfortably on a $100\ \text{kbit/s}$ PMBus or CAN link, leaving room for status and fault messages.
+**Worked example 358.** Four channels sampled at $100\ \text{Hz}$ with $16$-bit values generate $4\cdot16\cdot100 = 6400\ \text{bit/s}$, or $800\ \text{B/s}$. That fits comfortably on a $100\ \text{kbit/s}$ PMBus or CAN link, leaving room for status and fault messages.
 
 Telemetry architecture defines what the system measures, how often, and over which bus. Power telemetry often uses PMBus, a standard for power-supply monitoring over I²C-based links, or CAN in automotive systems. Define the sample rates, the data fields, and the logging policy. Telemetry that is not used for a decision is cost without benefit.
 
@@ -102,11 +102,11 @@ Protection works in layers, and the layers must act in the right order. The desi
 - **Layer 2, firmware:** milliseconds, converter protection.
 - **Layer 3, system:** seconds, load and bus protection.
 
-**Worked example 49.** A SiC device survives $3\ \mu\text{s}$ of short circuit. If the hardware layer responds in $1\ \mu\text{s}$ and the firmware layer in $5\ \text{ms}$, only the hardware layer protects the device. The firmware layer handles the overload that follows.
+**Worked example 359.** A SiC device survives $3\ \mu\text{s}$ of short circuit. If the hardware layer responds in $1\ \mu\text{s}$ and the firmware layer in $5\ \text{ms}$, only the hardware layer protects the device. The firmware layer handles the overload that follows.
 
 ## Design verification planning
 
-**Worked example 331.** A verification plan covers $110$ of $120$ requirements with a planned test. Coverage is $110/120 = 92\%$. The $10$ untested requirements go on the risk register with an owner and a date, so each one has a known status.
+**Worked example 360.** A verification plan covers $110$ of $120$ requirements with a planned test. Coverage is $110/120 = 92\%$. The $10$ untested requirements go on the risk register with an owner and a date, so each one has a known status.
 
 A verification plan lists each requirement, the test that checks it, the conditions, the pass criterion, and the evidence produced. Test coverage is the fraction of requirements with a planned test. A requirement without a test has an unknown status, so treat it as a risk.
 
@@ -124,17 +124,17 @@ $$
 Y = e^{-D_0 A}
 $$
 
-**Worked example 50.** A board of $2\ \text{cm}^2$ with a defect density of $0.5$ per cm² yields $Y = e^{-1} = 37\%$. Halving the area to $1\ \text{cm}^2$ raises the yield to $e^{-0.5} = 61\%$. Area is a direct lever on yield, which is why board partitioning matters in manufacturing.
+**Worked example 361.** A board of $2\ \text{cm}^2$ with a defect density of $0.5$ per cm² yields $Y = e^{-1} = 37\%$. Halving the area to $1\ \text{cm}^2$ raises the yield to $e^{-0.5} = 61\%$. Area is a direct lever on yield, which is why board partitioning matters in manufacturing.
 
 ## Product lifecycle engineering
 
-**Worked example 194.** A program with five stage gates, each taking two months of review, adds $5\cdot2 = 10$ months of gating on top of the engineering work. Gates that can run in parallel with design work shorten the schedule without removing the review.
+**Worked example 362.** A program with five stage gates, each taking two months of review, adds $5\cdot2 = 10$ months of gating on top of the engineering work. Gates that can run in parallel with design work shorten the schedule without removing the review.
 
 Lifecycle engineering follows a product from concept to end of life through defined gates. Each gate has entry and exit criteria, such as a completed requirements review before design starts, and a completed verification before release. The gates stop a product from moving forward with an open risk that the gate should have closed.
 
 ## Design reviews
 
-**Worked example 195.** A design review produces $12$ actions, and $9$ are closed by the next gate. The closure rate is $9/12 = 75\%$. The $3$ open actions carry into the next review with their owners and dates, so the review's output is tracked, not lost.
+**Worked example 363.** A design review produces $12$ actions, and $9$ are closed by the next gate. The closure rate is $9/12 = 75\%$. The $3$ open actions carry into the next review with their owners and dates, so the review's output is tracked, not lost.
 
 Design reviews check the work at planned points:
 
@@ -149,17 +149,17 @@ A review should end with a named list of actions, owners, and dates. A review wi
 
 A risk register lists each risk with its likelihood, impact, owner, and mitigation. A simple score multiplies likelihood and impact on a fixed scale.
 
-**Worked example 51.** A risk with likelihood $3$ out of $5$ and impact $4$ out of $5$ scores $12$. A mitigation that cuts the likelihood to $1$ reduces the score to $4$. The register is reviewed at each gate, and the highest scores get the most attention.
+**Worked example 364.** A risk with likelihood $3$ out of $5$ and impact $4$ out of $5$ scores $12$. A mitigation that cuts the likelihood to $1$ reduces the score to $4$. The register is reviewed at each gate, and the highest scores get the most attention.
 
 ## Cross-domain optimization
 
-**Worked example 196.** A layout change cuts the loop inductance from $5\ \text{nH}$ to $4\ \text{nH}$, a $20\%$ reduction. At the same $di/dt$, the overshoot falls by $20\%$ too. The same change may also shift the EMI peak and the thermal path, so the change is accepted only after all three are checked.
+**Worked example 365.** A layout change cuts the loop inductance from $5\ \text{nH}$ to $4\ \text{nH}$, a $20\%$ reduction. At the same $di/dt$, the overshoot falls by $20\%$ too. The same change may also shift the EMI peak and the thermal path, so the change is accepted only after all three are checked.
 
 A power architecture affects thermal, EMI, mechanical, firmware, and manufacturing. Optimize across these domains together. A layout that cuts loop inductance may need a different enclosure, and a firmware change may move a thermal limit. Record these couplings in the requirements, so that a change in one domain is checked in the others.
 
 ## Platform-level technology selection
 
-**Worked example 332.** A $500\,000$ platform development cost spread across $10$ products adds $50\,000$ per product. A single product that carried the full $500\,000$ alone would pay the whole cost. Reuse pays off once the number of products is large enough to cover the platform's extra design effort.
+**Worked example 366.** A $500\,000$ platform development cost spread across $10$ products adds $50\,000$ per product. A single product that carried the full $500\,000$ alone would pay the whole cost. Reuse pays off once the number of products is large enough to cover the platform's extra design effort.
 
 A platform is a reusable power stage, controller, and software base that serves several products. Selecting a platform means choosing device families, magnetics, control hardware, and firmware that many products share. A platform pays off when its reuse saves more in development and qualification than its tailoring costs each product.
 
