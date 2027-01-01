@@ -4,6 +4,8 @@ This page covers the technologies at the frontier of power conversion. Each one 
 
 ## Ultra-wide-bandgap semiconductors
 
+**Worked example 178.** The drift-layer thickness for a fixed voltage scales as $1/E_c$. SiC at about $3\ \text{MV/cm}$ is the reference. A hypothetical ultra-wide-bandgap material with $8\ \text{MV/cm}$ would need a drift layer $3/8 = 0.375$ as thick, or $37.5\%$ thinner, for the same voltage. The value is illustrative, not a measured property.
+
 Silicon carbide (SiC) and gallium nitride (GaN) have wide bandgaps, which allow higher breakdown fields, lower on-resistance per unit area, and faster switching than silicon. Ultra-wide-bandgap materials, such as gallium oxide (Ga₂O₃) and diamond, promise still higher voltage capability. These materials are earlier in development, and they face wafer size, cost, and reliability limits. Treat them as research options for now.
 
 ## High-frequency and very-high-frequency converters
@@ -26,6 +28,8 @@ Power density is output power per unit volume, in W/in³ or kW/L. Higher density
 
 ## Integrated magnetics
 
+**Worked example 179.** Two windings on one core with coupling $k = 0.98$ leak $1 - k^2 = 0.0396$ of their self-inductance. For $L_1 = 100\ \mu\text{H}$, the leakage is $3.96\ \mu\text{H}$, about $4\ \mu\text{H}$. That leakage sets the energy a clamp or snubber must absorb, so integration trades part count against that energy.
+
 An integrated magnetic component combines two or more inductors or a transformer and inductor on one core. Coupled-inductor and integrated-transformer designs share flux and reduce the number of parts. The design must still handle saturation and the leakage flux paths.
 
 ## Planar magnetics
@@ -36,9 +40,13 @@ A planar transformer uses windings etched or stamped on PCB layers around a flat
 
 ## Integrated power electronics and power-on-chip
 
+**Worked example 180.** An on-chip inductor of $1\ \text{nH}$ with $1\ \text{V}$ across it for $0.5\ \text{ns}$ carries a current change of $\Delta I = V\,t/L = 1\cdot0.5\times10^{-9}/10^{-9} = 0.5\ \text{A}$ per switching interval. Currents of this size suit milliamp-to-amp loads, which is the practical range for on-chip power today.
+
 Integrated power electronics puts switches, drivers, and control in one package or module. Power-on-chip goes further, combining power switches and small inductors on a single die or interposer. Current demonstrations cover milliamp-to-amp loads and short-range power. Large output currents still need discrete magnetics and packaging.
 
 ## Advanced packaging
+
+**Worked example 181.** Embedding a die in the board cuts the loop inductance from $10\ \text{nH}$ to $2\ \text{nH}$. At $di/dt = 5\ \text{A/ns}$ the overshoot falls from $10\times10^{-9}\cdot5\times10^{9} = 50\ \text{V}$ to $10\ \text{V}$. The packaging change gives the same benefit as a large layout change, and it is measured with the same loop-inductance method.
 
 Packaging sets the parasitic inductance, thermal resistance, and isolation of the power stage. Advanced options include:
 
@@ -56,9 +64,13 @@ Multilevel converters (see [Level 3](../level-3/dc-ac-inverters.md)) split the v
 
 ## Modular multilevel converters
 
+**Worked example 182.** An MMC arm with $20$ submodules at $500\ \text{V}$ each has an arm voltage of $10\ \text{kV}$ when all are inserted. Inserting one fewer submodule steps the arm voltage down by $500\ \text{V}$, so the output steps in $500\ \text{V}$ increments, which gives the fine voltage resolution that makes MMCs attractive.
+
 An MMC arm is a series stack of half-bridge or full-bridge submodules, each with its own capacitor. The arm voltage follows the number of inserted submodules. MMCs dominate high-voltage DC transmission and large grid converters, and they scale to very high voltage without series-connected switches that must be balanced statically.
 
 ## Solid-state transformers
+
+**Worked example 183.** An SST with three cascaded stages at $98\%$, $97\%$, and $97\%$ efficiency has an overall efficiency of $0.98\cdot0.97\cdot0.97 = 92.2\%$. Each added stage costs efficiency multiplicatively, so the design must justify every stage with a benefit it provides.
 
 A solid-state transformer (see [AC-AC converters](../level-3/ac-ac-converters.md)) replaces a low-frequency transformer with a high-frequency converter chain. It can offer voltage regulation, fault isolation, and bidirectional power flow in a smaller package. Its open problems are cost at medium voltage, reliability over long service lives, and the protection of a converter chain that has no iron-core inertia.
 
@@ -86,13 +98,19 @@ A resonant charger drives the transmitter coil at its resonant frequency with a 
 
 ## Multiport converters
 
+**Worked example 184.** A multiport converter takes $3\ \text{kW}$ from solar, $1\ \text{kW}$ from a battery, and $2\ \text{kW}$ from the grid, $6\ \text{kW}$ in total. It delivers $5.7\ \text{kW}$ to the load, so the conversion loss is $0.3\ \text{kW}$, or $5\%$. Power balance at the ports must hold at every instant, which the control enforces.
+
 A multiport converter connects three or more sources and loads through one magnetic core or one converter stage. It lets batteries, solar panels, and the grid share one converter, with power flow controlled by phase shifts. Control is the hard part: each port's power depends on the others.
 
 ## Hybrid energy-storage converters
 
+**Worked example 185.** A battery supplies $40\ \text{kW}$ on average. A $120\ \text{kW}$ peak lasting $5\ \text{s}$ requires the supercapacitor to provide the excess $80\ \text{kW}$ for $5\ \text{s}$, which is $80\,000\cdot5 = 400\ \text{kJ}$. The battery's current stays near its average during the peak.
+
 A hybrid energy-storage system pairs a high-energy battery with a high-power supercapacitor. A bidirectional converter lets each store serve the load transients it suits. The supercapacitor handles fast transients, and the battery supplies steady power. The converter control divides the load between them by frequency or by state of charge.
 
 ## Advanced digital control
+
+**Worked example 186.** Model predictive control over a horizon of $3$ steps with $2$ possible switch states per step evaluates $2^3 = 8$ candidate sequences at every sample. Each candidate must finish within the sample period, so the number of steps and states sets the computing load.
 
 Digital controllers now run sophisticated control laws, including model predictive control (MPC). MPC predicts converter behavior over a short horizon and picks the switch state that minimizes a cost function. Its accuracy depends on the model, so a model that drifts with temperature or aging needs adaptive updates.
 
@@ -104,13 +122,19 @@ A converter reports its own state, such as capacitor ESR, device temperature, an
 
 ## Digital twins
 
+**Worked example 187.** A digital twin predicts a heat-sink temperature. A residual of $2\ \text{K}$ between prediction and measurement, against a flag threshold of $3\ \text{K}$, is normal. A residual of $5\ \text{K}$ raises a flag for inspection, because the sink or its airflow may have changed.
+
 A digital twin is a simulation model that runs in step with a physical converter, fed by its telemetry. It compares predicted and measured temperature, efficiency, and waveforms, and it flags any drift. It is a tool for diagnosis and for validating control changes.
 
 ## AI-assisted converter optimization
 
+**Worked example 188.** A learned surrogate predicts efficiency with an RMS error of $0.3\%$. An optimizer that seeks a $0.5\%$ gain may be chasing the model's error, which is of the same size. Confirm any gain on hardware before accepting it, because a gain smaller than the model error is not evidence.
+
 Optimization tools search design spaces for topology, magnetics, and control settings that meet a cost function. They are useful when many parameters interact, such as switching frequency, inductance, and device choice. Their results are only as good as the models and constraints behind them, so verify any optimized design with simulation and measurement. Treat a suggested design as a candidate, not a result.
 
 ## Summary of the advanced topic areas
+
+**Worked example 189.** A target density of $3\ \text{W/cm}^3$ for a $60\ \text{W}$ converter sets the enclosure volume at $60/3 = 20\ \text{cm}^3$. Every area in this list trades density against loss, cost, or reliability, so state the target in the requirements before choosing a technology.
 
 - **Advanced SiC and GaN converters:** converter designs that use the device properties in [Power device physics](../level-2/power-device-physics.md) to reach higher frequency and density.
 - **High-power-density converters:** designs that raise output per volume, constrained by the thermal limits in [Thermal, EMI, and reliability](../level-6/thermal-emi-reliability.md).

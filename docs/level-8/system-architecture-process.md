@@ -36,6 +36,8 @@ Topology A wins by $0.3$. Check the result against the weights: if cost rose to 
 
 ## Efficiency versus power density, cost versus performance, and reliability versus complexity
 
+**Worked example 190.** Raising the switching frequency from $300$ to $600\ \text{kHz}$ halves the required inductance, since $L \propto 1/f$. If the device's energy per transition stays the same, the switching loss doubles. The density gain is real, and the efficiency cost must be checked against the loss budget before the frequency is chosen.
+
 These are the main trade-offs in every architecture. Each one has a direction and a limit:
 
 - **Efficiency versus power density:** higher frequency raises density and switching loss, so the best point depends on the load profile.
@@ -56,9 +58,13 @@ with $\rho c_p \approx 1200\ \text{J/(m}^3\text{·K)}$ for air and $Q$ in m³/s.
 
 ## EMI architecture
 
+**Worked example 191.** A system requires $20\ \text{dB}$ of conducted attenuation. The architecture allocates $12\ \text{dB}$ to the input filter and $8\ \text{dB}$ to layout and grounding. Allocating the budget early shows which block must improve if the measured total falls short.
+
 The EMI architecture places the noisy and the quiet parts of a system apart. It decides where the input filter sits, how the switching planes are laid out, and how the chassis is bonded. Its purpose is to keep each filter's job small, which is how EMI design stays manageable across a system.
 
 ## Isolation architecture
+
+**Worked example 192.** A barrier with a $5\ \text{kV}$ rating and a $2\ \text{kV}$ working voltage has a margin factor of $5/2 = 2.5$. The margin must cover the transients and the aging of the insulation over the product life, and the standard sets the minimum values for each case.
 
 Isolation separates circuits that must not share a potential, such as mains and user-accessible parts. The isolation barrier must meet a required insulation rating, which the applicable safety standard sets, along with creepage and clearance distances (see [PCB design](../level-6/pcb-design.md)). The architecture decides how many barriers there are, where they sit, and which signals must cross them, for example by a digital isolator, an optocoupler, or a transformer.
 
@@ -75,6 +81,8 @@ A fault should stay in the smallest part of the system that can contain it. Faul
 Redundancy strategies are covered in [High-reliability systems](../level-7/high-reliability-systems.md). At the architecture level, pick the strategy that matches the availability target, and make sure the redundant paths do not share a common-cause failure, such as a common bus or a common controller.
 
 ## Hardware-firmware partitioning
+
+**Worked example 193.** A device survives $3\ \mu\text{s}$ of short circuit. A hardware trip at $1\ \mu\text{s}$ protects it with $2\ \mu\text{s}$ to spare. A firmware trip at about $5\ \text{ms}$ is more than $1000$ times the withstand time, so the protection belongs in hardware.
 
 Safety-critical functions, such as overcurrent trips and gate shutdowns, belong in hardware. A comparator that trips in nanoseconds does not depend on a firmware loop. Firmware handles the functions that can tolerate milliseconds: soft limits, derating, telemetry, and supervision.
 
@@ -120,9 +128,13 @@ $$
 
 ## Product lifecycle engineering
 
+**Worked example 194.** A program with five stage gates, each taking two months of review, adds $5\cdot2 = 10$ months of gating on top of the engineering work. Gates that can run in parallel with design work shorten the schedule without removing the review.
+
 Lifecycle engineering follows a product from concept to end of life through defined gates. Each gate has entry and exit criteria, such as a completed requirements review before design starts, and a completed verification before release. The gates stop a product from moving forward with an open risk that the gate should have closed.
 
 ## Design reviews
+
+**Worked example 195.** A design review produces $12$ actions, and $9$ are closed by the next gate. The closure rate is $9/12 = 75\%$. The $3$ open actions carry into the next review with their owners and dates, so the review's output is tracked, not lost.
 
 Design reviews check the work at planned points:
 
@@ -140,6 +152,8 @@ A risk register lists each risk with its likelihood, impact, owner, and mitigati
 **Worked example 51.** A risk with likelihood $3$ out of $5$ and impact $4$ out of $5$ scores $12$. A mitigation that cuts the likelihood to $1$ reduces the score to $4$. The register is reviewed at each gate, and the highest scores get the most attention.
 
 ## Cross-domain optimization
+
+**Worked example 196.** A layout change cuts the loop inductance from $5\ \text{nH}$ to $4\ \text{nH}$, a $20\%$ reduction. At the same $di/dt$, the overshoot falls by $20\%$ too. The same change may also shift the EMI peak and the thermal path, so the change is accepted only after all three are checked.
 
 A power architecture affects thermal, EMI, mechanical, firmware, and manufacturing. Optimize across these domains together. A layout that cuts loop inductance may need a different enclosure, and a firmware change may move a thermal limit. Record these couplings in the requirements, so that a change in one domain is checked in the others.
 
