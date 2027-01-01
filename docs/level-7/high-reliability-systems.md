@@ -61,6 +61,8 @@ Power sequencing brings up rails in a defined order and with defined timing, so 
 
 ## Mission-critical validation
 
+**Worked example 171.** A failover test removes one of three $1\ \text{kW}$ modules under a $2\ \text{kW}$ load. The two survivors supply $2\ \text{kW}$, exactly the load, with no margin. The test passes only if the survivors stay below their derated temperature limit while carrying the full load.
+
 Validation for a high-reliability system tests the whole power path, not only the converters. Typical tests include:
 
 - Full-load and light-load efficiency at the worst-case ambient.

@@ -4,6 +4,8 @@ A motor drive converts DC or AC into controlled voltage and frequency for a moto
 
 ## Motor types
 
+**Worked example 172.** A $4$-pole induction motor on a $50\ \text{Hz}$ supply has a synchronous speed of $n_s = 120\cdot50/4 = 1500\ \text{rpm}$. At $1440\ \text{rpm}$ its slip is $(1500 - 1440)/1500 = 4\%$.
+
 | Motor | Rotor | Typical drive |
 |---|---|---|
 | DC (brushed) | Wound or permanent-magnet rotor with brushes | Chopper or H-bridge |
@@ -58,6 +60,8 @@ A variable-frequency drive (VFD) with constant volts-per-hertz control keeps the
 
 ## Direct torque control
 
+**Worked example 173.** A DTC comparator uses a torque band of $\pm0.05\ \text{pu}$ and a flux band of $\pm0.02\ \text{pu}$. A $0.1\ \text{pu}$ torque error crosses its band and selects an inverter state immediately, with no PWM carrier. The switching frequency then depends on the bands and the speed, so it varies across the operating range.
+
 Direct torque control (DTC) selects inverter switching states directly from hysteresis comparators on torque and flux, without a current loop or a PWM carrier. It responds quickly to torque commands, but its switching frequency varies, which makes EMI and acoustic noise harder to control.
 
 ## Current regulation
@@ -99,6 +103,8 @@ Stopping this rotor must return or dissipate $617\ \text{J}$, which a braking re
 A servo drive holds position precisely, with a position loop outside the speed loop and the current loop. Its bandwidth depends on the motor inertia, the load, and the encoder resolution. Servo drives are common in machine tools and robotics.
 
 ## Industrial power converters and active front ends
+
+**Worked example 174.** An active front end on a $400\ \text{V}$ line-to-line grid supplying a $200\ \text{kW}$ drive at unity power factor draws $I = 200\,000/(\sqrt{3}\cdot400) = 289\ \text{A}$ per phase. Its current rating, not only its power rating, sets the size of the line filter and the semiconductors.
 
 An active front end (AFE) is a bidirectional rectifier that draws sinusoidal current from the grid and supplies a DC bus. Drives with an AFE can regenerate energy to the grid and keep harmonics low. The AFE's design follows the PFC and three-phase rectifier methods in [AC-DC rectifiers and PFC](../level-3/ac-dc-rectifiers-pfc.md).
 

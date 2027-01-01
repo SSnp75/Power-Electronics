@@ -62,23 +62,33 @@ The DC-DC converter steps the traction battery down to the 12 V or 48 V low-volt
 
 ## High-voltage interlocks
 
+**Worked example 166.** A low-current interlock loop is driven at $5\ \text{V}$ through $500\ \Omega$, so it carries $10\ \text{mA}$. One open connector drops the current to zero, and the monitor opens the high-voltage contactors within its response time. The current is kept small so that the loop itself is not a hazard.
+
 A high-voltage interlock loop (HVIL) is a low-current signal loop that passes through every high-voltage connector. If a connector opens, the HVIL breaks and the system disconnects the high-voltage bus. The HVIL is a safety signal, separate from the power path, and its loss must cut the high-voltage contactors.
 
 ## Automotive EMC and functional safety
+
+**Worked example 167.** A unit tested at an immunity level of $100\ \text{V/m}$ shows a function failure only at $120\ \text{V/m}$. Its immunity margin is $120/100 = 1.2$, or $20\log_{10}1.2 = 1.6\ \text{dB}$. A margin that small leaves little room for production spread, so the design needs more shielding or filtering.
 
 EV converters must meet automotive EMC standards, such as CISPR 25 for conducted and radiated emissions from vehicle components, and ISO 11452 for immunity. The functional safety standard for electric drive systems is ISO 26262, with a target integrity level set by a hazard analysis, as covered in [Protection and safety](../level-6/protection-and-safety.md).
 
 ## Motor-drive inverter, regenerative braking, auxiliary power supplies, and power distribution units
 
+**Worked example 168.** A $150\ \text{kW}$ motor at $95\%$ inverter efficiency draws $150/0.95 = 158\ \text{kW}$ from the bus when motoring. When regenerating $80\ \text{kW}$ of mechanical power, the bus receives $80\cdot0.95 = 76\ \text{kW}$. Regenerative energy is therefore smaller than the energy drawn for the same motion.
+
 The traction inverter is a motor-drive inverter, the same class of converter covered in [Motor drives](motor-drives.md).
 
 ## Regenerative braking, auxiliary power supplies, and power distribution units
+
+**Worked example 169.** An auxiliary DC-DC supplying $12\ \text{V}$ at $30\ \text{A}$ delivers $360\ \text{W}$. At $90\%$ efficiency it draws $400\ \text{W}$ from the $400\ \text{V}$ traction battery. Over a $2\ \text{h}$ drive that is $0.8\ \text{kWh}$, which reduces the usable range.
 
 When the vehicle slows, the motor runs as a generator, and the traction inverter returns the energy to the battery through its regenerative path. The braking torque is limited by the battery's charge rate and by the motor's speed, so the brake blend uses friction brakes above the limit.
 
 An auxiliary power supply feeds the 12 V or 48 V low-voltage loads from the DC-DC converter. A power distribution unit (PDU) holds the fuses, contactors, and precharge circuit that connect the high-voltage bus to each load, and it is the place where the protection in [Protection and functional safety](../level-6/protection-and-safety.md) meets the vehicle.
 
 ## Automotive functional safety
+
+**Worked example 170.** A safety monitor compares the torque command with the measured torque and trips when they differ by more than $10\%$. A $15\%$ error exceeds the window and trips the monitor. A $5\%$ error does not, so the window sets the smallest fault the monitor can catch.
 
 Automotive functional safety follows ISO 26262, with integrity levels from ASIL A to ASIL D, set by a hazard analysis of the vehicle function. A hazard that can cause injury at high speed, such as unintended torque, sets a high level and requires redundant, independent safety monitoring.
 

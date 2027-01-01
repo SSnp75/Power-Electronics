@@ -67,6 +67,8 @@ A grid-following inverter needs the grid's phase and frequency. A phase-locked l
 
 ## Grid support functions
 
+**Worked example 175.** A volt-VAR curve that injects $2\ \text{pu}$ of reactive power per $1\ \text{pu}$ of voltage deviation gives $Q = 2\cdot0.05 = 0.1\ \text{pu}$ for a $5\%$ voltage dip. The inverter's reactive capability must cover the largest expected deviation at full real power.
+
 Grid codes require converters to support the grid:
 
 - **Reactive power control:** the inverter adjusts reactive power to hold its terminal voltage within a band, using a volt-VAR or fixed power-factor setting.
@@ -77,6 +79,8 @@ The required behavior depends on the grid code in your market, so confirm the sp
 
 ## Anti-islanding
 
+**Worked example 176.** A passive check watches voltage and frequency against fixed windows. If the local load is matched to the inverter's output within $\pm1\%$ in real power and reactive power, the voltage and frequency barely move after the grid opens, and the passive check does not trip. That gap is the non-detection zone, and an active method must cover it.
+
 Islanding happens when an inverter keeps supplying a local load after the grid is lost. The interconnection standard, such as IEEE 1547 in the United States, requires the inverter to detect islanding and stop exporting within a stated time. Detection can be passive (monitoring voltage and frequency) or active (injecting a small disturbance and watching for the response). Active methods detect islanding reliably when the local load is close to the inverter's output.
 
 ## Energy management
@@ -86,6 +90,8 @@ Islanding happens when an inverter keeps supplying a local load after the grid i
 An energy management system (EMS) schedules the sources, storage, and loads to meet a goal: self-consumption, cost reduction, or backup. The EMS sets each converter's power reference from forecasts and the state of charge. Its limits come from the battery's power and energy ratings and from the grid-export limit.
 
 ## Solar photovoltaic converters, hybrid solar inverters, and bidirectional battery converters
+
+**Worked example 177.** A hybrid inverter receives $5\ \text{kW}$ from PV while the load draws $4\ \text{kW}$. The $1\ \text{kW}$ surplus charges the battery if its state of charge is below the charge limit. If the battery is full, the surplus exports to the grid within the export limit, or it is curtailed.
 
 A solar photovoltaic converter is any power stage that takes the PV output and delivers it to a load or grid. The architectures above (string, micro, and hybrid) are the common choices.
 
