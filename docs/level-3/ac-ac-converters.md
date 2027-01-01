@@ -49,6 +49,8 @@ The SST reduces the size and weight of the transformer, adds voltage regulation 
 
 ## Solid-state AC switches
 
+**Worked example 15a.** A solid-state AC switch carries $10\ \text{A}$ RMS through two anti-series MOSFETs, each with $R_{DS(on)} = 20\ \text{m}\Omega$. The conduction loss is $2\cdot10^2\cdot0.020 = 4\ \text{W}$, because current passes through two devices in every half cycle.
+
 A solid-state AC switch is a pair of anti-series power devices, such as two MOSFETs or IGBTs with common source, that blocks or conducts in both directions. It replaces an electromechanical relay in applications that need fast, silent switching. The controlled AC voltage and matrix converter both build on this switch as their basic element.
 
 ## Practice problems

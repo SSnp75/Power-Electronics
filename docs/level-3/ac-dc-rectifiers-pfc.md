@@ -68,6 +68,8 @@ evaluated at the instantaneous input voltage, which varies over the half cycle.
 
 ## Vienna rectifier
 
+**Worked example 11a.** On a $800\ \text{V}$ DC output, each Vienna switch blocks $V_{dc}/2 = 400\ \text{V}$, so a $600\ \text{V}$ device is adequate where a two-level boost would need an $800\ \text{V}$ or higher device.
+
 A three-phase, three-switch, three-level PFC with a neutral connection. It uses fewer switches than a full active rectifier and keeps each switch at half the bus voltage, which makes it common in telecom and industrial rectifiers.
 
 ## Three-phase PFC
