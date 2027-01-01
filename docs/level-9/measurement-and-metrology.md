@@ -60,6 +60,8 @@ $$
 
 ## Reverse-recovery characterization
 
+**Worked example 598.** A reverse-recovery current with a $5\ \text{A}$ peak that decays over $120\ \text{ns}$ in a triangular shape stores $Q_{rr} = \tfrac{1}{2}\cdot5\cdot120\times10^{-9} = 300\ \text{nC}$. The integral is taken over the full recovery, from the start of the reverse current until it returns to zero, not only the peak.
+
 The reverse-recovery charge $Q_{rr}$ is the area under the reverse current. For a triangular recovery waveform with peak $I_{rr}$ and duration $t_{rr}$:
 
 $$

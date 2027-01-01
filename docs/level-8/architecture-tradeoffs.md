@@ -14,6 +14,8 @@ Each requirement narrows the design space. A $100\ \text{A}$ output at $1\ \text
 
 ## Cascaded efficiency
 
+**Worked example 595.** Two stages at $96\%$ and $92\%$ give an overall efficiency of $0.96\cdot0.92 = 88.3\%$. Delivering $100\ \text{W}$ to the load therefore needs $100/0.883 = 113.2\ \text{W}$ at the input, and the $13.2\ \text{W}$ of loss is the figure to budget.
+
 For stages in series, the overall efficiency is the product of the stage efficiencies:
 
 $$

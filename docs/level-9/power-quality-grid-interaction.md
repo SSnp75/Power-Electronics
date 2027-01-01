@@ -92,6 +92,8 @@ Grid codes set limits on harmonic current and voltage, on power factor, and on r
 
 ## Harmonic power-flow analysis
 
+**Worked example 600.** A $4\ \text{A}$ seventh-harmonic current flowing through a $0.3\ \Omega$ grid impedance at that harmonic produces $V_7 = 0.3\cdot4 = 1.2\ \text{V}$. That voltage adds to the fundamental at the bus, so the power-flow study carries each harmonic through the network separately.
+
 A harmonic current $I_h$ flowing through the grid impedance at that harmonic produces a harmonic voltage $V_h = Z_h I_h$. Power-flow analysis adds these harmonic voltages to the fundamental to find the voltage at each bus.
 
 **Worked example 471.** A $10\ \text{A}$ fifth-harmonic current through a $0.2\ \Omega$ grid impedance at that harmonic gives $V_5 = 2\ \text{V}$ at the point of connection.

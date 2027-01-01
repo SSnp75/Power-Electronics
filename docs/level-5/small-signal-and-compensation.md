@@ -61,6 +61,8 @@ Peak current-mode control adds an inner current loop. This turns the output LC d
 
 ## Digital control delay
 
+**Worked example 593.** A digital loop with $1.5\ \mu\text{s}$ of total delay and a $60\ \text{kHz}$ crossover has a phase lag of $360\cdot60\times10^{3}\cdot1.5\times10^{-6} = 32.4^\circ$. That lag is subtracted from the phase margin, so the compensator must supply $32.4^\circ$ more lead or the crossover must move lower.
+
 A digital controller adds a delay from sampling, computation, and the PWM update. Its phase lag at crossover is
 
 $$

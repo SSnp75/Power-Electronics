@@ -101,6 +101,8 @@ Each test has a pass criterion, such as a limit on the on-resistance change, def
 
 ## Silver-sintering technology
 
+**Worked example 599.** A $30\ \mu\text{m}$ sintered layer over $1\ \text{cm}^2$ with $k = 200\ \text{W/(m·K)}$ has $R = 30\times10^{-6}/(200\cdot10^{-4}) = 0.0015\ \text{K/W}$. Its low thermal resistance is the reason sintering is chosen for high-power attach, at the cost of a more demanding process.
+
 Silver sintering joins a die to its substrate with a porous silver layer. Its conductivity is far higher than solder's, and it resists fatigue better.
 
 **Worked example 474.** A $20\ \mu\text{m}$ sintered layer over $1\ \text{cm}^2$ with $k = 200\ \text{W/(m·K)}$ has $R = 20\times10^{-6}/(200\cdot10^{-4}) = 0.001\ \text{K/W}$, the value used in the sintered-attachment example above.

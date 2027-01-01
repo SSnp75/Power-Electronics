@@ -72,6 +72,8 @@ The RC time constant of the simple model is $\tau = RC$.
 
 ## Battery impedance modeling
 
+**Worked example 596.** A cell with $30\ \text{m}\Omega$ of internal resistance drawing $10\ \text{A}$ drops $0.3\ \text{V}$. Its open-circuit voltage of $3.6\ \text{V}$ therefore reads $3.3\ \text{V}$ under that load. A model that ignores this drop overstates the usable energy at high current.
+
 A battery's internal resistance gives a voltage drop under load, $R_{int} = \Delta V/\Delta I$.
 
 **Worked example 376.** A battery's voltage drops $50\ \text{mV}$ when its current steps by $5\ \text{A}$, so $R_{int} = 0.05/5 = 10\ \text{m}\Omega$. The internal resistance rises with aging and falls with temperature, so measure it at the operating temperature.
@@ -89,6 +91,8 @@ where $Q$ is the capacity. Its drift comes from current-sensor offset and from t
 **Worked example 377.** A $50\ \text{Ah}$ battery at $80\%$ that delivers $10\ \text{A}$ for one hour drops by $10/50 = 20\%$, to $60\%$.
 
 ## Battery state-of-health estimation
+
+**Worked example 597.** A pack whose capacity falls from $50\ \text{Ah}$ to $42\ \text{Ah}$ has $SOH = 42/50 = 84\%$ by capacity. Its internal resistance rising from $30$ to $45\ \text{m}\Omega$, a factor of $1.5$, signals power fade even when the capacity figure looks acceptable, so both measures are reported.
 
 State of health (SOH) compares the present capacity, or the present internal resistance, with the new value:
 

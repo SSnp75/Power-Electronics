@@ -58,6 +58,8 @@ The output can be higher or lower than the input, depending on $D$. The switch a
 
 ## Duty-cycle relationship, inductor-current ripple, and output-voltage ripple
 
+**Worked example 594.** The ideal duty cycle of a buck from $12\ \text{V}$ to $5\ \text{V}$ is $0.417$. With the inductor ripple of $1.24\ \text{A}$ from the earlier example and $10\ \text{m}\Omega$ of ESR, the ESR contributes $12.4\ \text{mV}$ of output ripple, which adds to the capacitive ripple from the same current.
+
 The duty-cycle relationship is the volt-second result above, $D = V_{out}/V_{in}$ for an ideal buck. The inductor-current ripple is $\Delta I_L$ from the previous section. The output-voltage ripple is the inductor ripple flowing into the output capacitance and its ESR, as in worked example 150.
 
 ## Conduction modes
