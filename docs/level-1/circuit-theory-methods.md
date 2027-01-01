@@ -121,6 +121,8 @@ An impedance $Z = R + jX$ combines resistance and reactance. Its admittance $Y =
 
 ## Balanced and unbalanced loads
 
+**Worked example 292.** Take a $230\ \text{V}$ phase voltage with phase impedances of $10\ \Omega$ (phase A) and $20\ \Omega$ (phases B and C). The currents are $23\angle0^\circ$, $11.5\angle-120^\circ$, and $11.5\angle120^\circ$ A. Their sum is $23 - 11.5 = 11.5\ \text{A}$, so the neutral carries $11.5\ \text{A}$ even though the source is balanced. A balanced load would give zero neutral current.
+
 A load is balanced when its three phase impedances are equal. The unbalanced case is the one worked in example 7 above, and it matters because negative-sequence currents heat rotating machines and stress converters on a weak grid.
 
 ## Practice problems

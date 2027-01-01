@@ -139,6 +139,8 @@ Differential and integral calculus underlie every result on this page: the deriv
 
 ## Nonlinear dynamical systems
 
+**Worked example 294.** The discrete map $x_{n+1} = r\,x_n(1 - x_n)$ has a fixed point $x^* = 1 - 1/r$ with multiplier $2 - r$. At $r = 2.8$ the multiplier is $-0.8$, inside the unit circle, so the fixed point is stable. At $r = 3.2$ it is $-1.2$, outside the circle, and the orbit period-doubles. The same test, the multiplier against the unit circle, applies to a converter's sampled map.
+
 A nonlinear system has behavior that a linear model misses. Examples in converters are subharmonic oscillation in current-mode control and the chaos-like bifurcations that appear in some digital loops at high gain. Analysis tools include phase portraits and simulation over the full operating range.
 
 ## Practice problems

@@ -115,6 +115,8 @@ Magnetic saturation occurs when the flux density reaches $B_{sat}$. Above it, th
 
 ## Electric and magnetic fields and electromagnetic coupling
 
+**Worked example 293.** The energy density of an electric field in air is $\tfrac{1}{2}\varepsilon_0 E^2$. At $E = 1\ \text{MV/m}$ it is $\tfrac{1}{2}\cdot8.85\times10^{-12}\cdot10^{12} = 4.4\ \text{J/m}^3$. A gap of $1\ \text{cm}^3$ under that field holds about $4.4\ \mu\text{J}$, which is small, but it is the energy a discharge in that gap releases.
+
 Electric fields store energy between conductors at different potentials, and magnetic fields store energy around conductors carrying current. Electromagnetic coupling transfers energy between circuits through shared flux (mutual inductance) or shared electric field (capacitive coupling). Transformers use the first, and the common-mode noise path in [EMI measurement and design](../level-6/emi-measurement-and-design.md) uses the second.
 
 ## Practice problems
