@@ -79,6 +79,8 @@ Islanding happens when an inverter keeps supplying a local load after the grid i
 
 ## Energy management
 
+**Worked example 0cc.** A $10\ \text{kWh}$ battery with a $20\%$ reserve has $8\ \text{kWh}$ of usable energy. A $2\ \text{kW}$ load for $3\ \text{h}$ uses $6\ \text{kWh}$, which leaves $2\ \text{kWh}$ above the reserve. The energy management system would shed or reschedule loads before the reserve is reached.
+
 An energy management system (EMS) schedules the sources, storage, and loads to meet a goal: self-consumption, cost reduction, or backup. The EMS sets each converter's power reference from forecasts and the state of charge. Its limits come from the battery's power and energy ratings and from the grid-export limit.
 
 ## Solar photovoltaic converters, hybrid solar inverters, and bidirectional battery converters

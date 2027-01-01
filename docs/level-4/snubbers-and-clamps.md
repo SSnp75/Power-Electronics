@@ -66,6 +66,8 @@ The cost is a second switch, its driver, and a timing relationship that must be 
 
 ## Resonant snubber
 
+**Worked example 0gg.** A snubber inductance of $1\ \mu\text{H}$ with a $100\ \text{pF}$ capacitance rings at $f = 1/(2\pi\sqrt{10^{-6}\cdot10^{-10}}) = 15.9\ \text{MHz}$. Check this frequency against the EMI limits, because the ring sits in the conducted and radiated bands.
+
 A resonant snubber uses a small inductor with the switch capacitance to shape the voltage transition. The voltage rises and falls in a controlled resonant curve rather than a sharp edge. It reduces the switching loss and the overshoot together, but its resonance depends on the operating point, so it must be checked over the full range.
 
 ## Energy-recovery snubber

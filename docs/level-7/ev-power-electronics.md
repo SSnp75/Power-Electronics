@@ -50,6 +50,8 @@ $$
 
 ## Bidirectional charging and vehicle-to-grid
 
+**Worked example 0bb.** Exporting $5\ \text{kW}$ for $2\ \text{h}$ from a $60\ \text{kWh}$ battery moves $10\ \text{kWh}$, which is $10/60 = 17\%$ of its capacity. Repeated deep cycling ages the battery, so the export schedule should respect the battery's warranty limits and state-of-charge window.
+
 A bidirectional onboard or off-board charger can send battery energy back to the grid or to a home. Its converter must operate in both directions and meet grid-code limits on power quality and anti-islanding when it exports power.
 
 ## Automotive DC-DC converter

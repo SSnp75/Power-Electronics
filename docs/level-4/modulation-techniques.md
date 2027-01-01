@@ -68,6 +68,8 @@ Variable-frequency control changes the switching frequency to regulate the outpu
 
 ## Spread-spectrum modulation
 
+**Worked example 0ff.** Dithering the switching frequency by $\pm5\%$ around $500\ \text{kHz}$ spreads the energy across $475$ to $525\ \text{kHz}$. The peak in a narrow measurement bandwidth falls, but the total emitted energy does not change.
+
 Spread-spectrum modulation varies the switching frequency slightly over time, usually by a few percent around a center value. It spreads the EMI energy across a wider band, so the peak in any narrow measurement band falls. It does not reduce the total emitted energy. The measured peak falls only when the spread is wide compared with the receiver's resolution bandwidth. Check the EMC standard before you rely on spread spectrum to pass a limit.
 
 ## Phase-shift modulation

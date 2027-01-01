@@ -143,6 +143,8 @@ A power architecture affects thermal, EMI, mechanical, firmware, and manufacturi
 
 ## Platform-level technology selection
 
+**Worked example 0ee.** A $500\,000$ platform development cost spread across $10$ products adds $50\,000$ per product. A single product that carried the full $500\,000$ alone would pay the whole cost. Reuse pays off once the number of products is large enough to cover the platform's extra design effort.
+
 A platform is a reusable power stage, controller, and software base that serves several products. Selecting a platform means choosing device families, magnetics, control hardware, and firmware that many products share. A platform pays off when its reuse saves more in development and qualification than its tailoring costs each product.
 
 ## System-level power architecture and the power-distribution network

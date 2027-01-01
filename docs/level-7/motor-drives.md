@@ -13,9 +13,13 @@ A motor drive converts DC or AC into controlled voltage and frequency for a moto
 
 ## DC motor drives
 
+**Worked example 0x.** A $24\ \text{V}$ brushed DC motor with armature resistance $0.5\ \Omega$ draws $10\ \text{A}$. Its back-EMF is $E = V - IR = 24 - 5 = 19\ \text{V}$. A higher speed raises $E$ and lowers the current at the same voltage, which is why the current falls as the motor speeds up.
+
 A DC motor's torque is proportional to armature current, and its speed depends on the voltage. A chopper sets the average armature voltage with PWM. Speed regulation uses a current loop inside a speed loop, so current limit protects the motor and the drive during acceleration.
 
 ## BLDC drives
+
+**Worked example 0w.** A four-pole-pair BLDC motor at $3000\ \text{rpm}$ has an electrical frequency of $4\cdot3000/60 = 200\ \text{Hz}$. Each electrical cycle has six commutation steps, so the inverter commutates $1200$ times per second.
 
 A BLDC motor is commutated electronically. A six-step inverter energizes two phases at a time, using rotor position from Hall sensors or an encoder. Six-step drives are simple and efficient, but they produce torque ripple.
 
@@ -61,6 +65,8 @@ Direct torque control (DTC) selects inverter switching states directly from hyst
 Current regulation is the inner loop of every motor drive. It holds the phase or $d$-$q$ currents at their reference, with a bandwidth well above the speed loop. A fast current loop gives the torque response, and its limit protects the inverter and the motor.
 
 ## Sensorless control
+
+**Worked example 0y.** A PMSM with back-EMF constant $K_e = 0.05\ \text{V·s/rad}$ at $1000\ \text{rpm}$ ($\omega = 104.7\ \text{rad/s}$) has a back-EMF magnitude of $E = 0.05\cdot104.7 = 5.2\ \text{V}$. An observer estimates position from this voltage. At very low speed the back-EMF is too small to measure reliably, so the drive uses a different starting method.
 
 A sensorless drive estimates the rotor angle from the motor's electrical signals, using back-EMF or a model-based observer. Back-EMF is proportional to speed, so it vanishes at standstill. Sensorless drives therefore need a different method at low speed, such as high-frequency injection, and they usually use an encoder or Hall sensors for starting.
 

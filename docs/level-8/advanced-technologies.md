@@ -30,6 +30,8 @@ An integrated magnetic component combines two or more inductors or a transformer
 
 ## Planar magnetics
 
+**Worked example 0z.** A planar winding trace of $10\ \text{mm}$ width, $0.5\ \text{m}$ length, and $35\ \mu\text{m}$ copper thickness has $R = 1.72\times10^{-8}\cdot0.5/(0.010\cdot35\times10^{-6}) = 0.025\ \Omega$ per layer. Paralleling layers divides this resistance, but current must share evenly across them.
+
 A planar transformer uses windings etched or stamped on PCB layers around a flat core. It has low profile and consistent winding geometry, and it is well suited to high-frequency, high-density designs. Its drawbacks are higher winding loss from the wide conductor geometry, and a limited current rating per layer.
 
 ## Integrated power electronics and power-on-chip
@@ -77,6 +79,8 @@ $$
 Coupling falls with distance and misalignment, so the efficiency falls quickly as the coils move apart. Resonant wireless chargers use matching networks and frequency tracking to keep the coils near resonance as the load changes.
 
 ## Resonant wireless charging
+
+**Worked example 0aa.** A transmitter coil of $L = 10\ \mu\text{H}$ with $C = 10\ \text{nF}$ resonates at $f = 1/(2\pi\sqrt{10^{-5}\cdot10^{-8}}) \approx 503\ \text{kHz}$. The driver must switch near this frequency, and the receiver's resonance must match it for maximum power transfer.
 
 A resonant charger drives the transmitter coil at its resonant frequency with a class E or similar inverter, and the receiver uses a rectifier and a DC-DC converter. Standards such as Qi define the interface, and the safety limits on field strength and foreign-object detection apply.
 
