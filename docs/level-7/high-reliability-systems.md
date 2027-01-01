@@ -69,6 +69,48 @@ Validation for a high-reliability system tests the whole power path, not only th
 
 Keep the evidence for each requirement. A reliability claim without test data or an analysis behind it is not a validated claim.
 
+## Aerospace and avionics power
+
+Aircraft power often uses a $28\ \text{V}$ DC bus, with AC and high-voltage buses in larger aircraft. Avionics must meet environmental standards such as RTCA DO-160, which cover temperature, altitude, vibration, and electromagnetic interference. Derating is usually stricter than in commercial equipment.
+
+## Satellite power systems
+
+A satellite's power comes from solar arrays during sunlight and from batteries during eclipse. The battery must carry the load through the eclipse, with its discharge efficiency.
+
+**Worked example 56.** A $500\ \text{W}$ load during a $36$ minute eclipse needs $500\cdot0.6 = 300\ \text{Wh}$ from the battery. At $90\%$ discharge efficiency, the battery must store $300/0.9 = 333\ \text{Wh}$.
+
+## Uninterruptible power supplies
+
+A double-conversion UPS runs the load continuously through an AC-DC-AC path, so the output is isolated from the mains. Its runtime is the battery energy divided by the load, reduced by the inverter efficiency.
+
+**Worked example 57.** A $10\ \text{kWh}$ battery supplies a $5\ \text{kW}$ load through an inverter at $90\%$ efficiency. The runtime is $10\cdot0.9/5 = 1.8\ \text{h}$.
+
+## Data-center power
+
+Data-center efficiency is often stated as the power usage effectiveness:
+
+$$
+\text{PUE} = \frac{P_{total}}{P_{IT}}
+$$
+
+A PUE of $1.0$ would mean every watt reaches the IT load, which is not reachable in practice.
+
+**Worked example 58.** A facility draws $1.5\ \text{MW}$ in total, and its IT load is $1.0\ \text{MW}$. Its PUE is $1.5$, so $0.5\ \text{MW}$ goes to cooling and power conversion losses.
+
+## Telecom power systems
+
+Telecom sites often run on a $-48\ \text{V}$ DC plant with batteries on float charge. The rectifiers supply the load and keep the battery charged, and the distribution feeds the equipment racks through fused breakers. Its reliability comes from rectifier redundancy and battery backup.
+
+## Aerospace power conversion, spacecraft power distribution, and redundant architectures
+
+Aerospace power conversion follows the avionics section above, with stricter derating and environmental qualification. Spacecraft power distribution routes power from the solar arrays and batteries through a power conditioning and distribution unit to each subsystem, with fault isolation on every branch. Redundant power architectures use N+1 or dual-bus designs, as in worked example 26, and they must keep the redundant paths independent so that one fault cannot take both down.
+
+## Uninterruptible power supplies and high-current voltage regulators
+
+An uninterruptible power supply (UPS) bridges a power interruption from a battery. The double-conversion UPS in worked example 57 is the common topology for data centers.
+
+A high-current voltage regulator delivers tens to hundreds of amperes at a low voltage, typically to a processor. It is usually multiphase, with phases that share current as described in [Advanced non-isolated converters](../level-3/advanced-non-isolated.md), and its load-step response sets the output capacitance, as in the droop calculation there.
+
 ## Practice problems
 
 **Problem 1.** A $3\ \text{kW}$ load uses four modules, each rated $1\ \text{kW}$. Does the design meet N+1?

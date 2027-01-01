@@ -97,6 +97,12 @@ Telemetry reports voltages, currents, temperatures, and fault counts over a comm
 
 Firmware validation tests the code against its requirements: timing on the target hardware, behavior at limits, fault injection, and regression after each change. Run the control code in simulation before it runs on hardware, and measure the real interrupt timing on the target.
 
+## Microcontroller, DSP, and FPGA platforms
+
+A microcontroller (MCU) is the simplest platform. It has a general CPU, timers, and ADCs, and it suits moderate-rate loops at low cost. A digital signal processor (DSP) adds hardware multiply-accumulate units and fast ADCs, which suit high-rate control loops. An FPGA runs the control logic in parallel hardware, which gives the lowest and most predictable latency, at the cost of a harder design and verification task.
+
+The choice follows the control rate and the latency budget. A loop at 500 kHz with a 1 µs computation budget usually needs a DSP or an FPGA, while a slow outer loop such as a battery management loop runs well on an MCU.
+
 ## Practice problems
 
 **Problem 1.** A 10-bit ADC with a 5 V reference measures a current sense signal. Find the LSB. Then find the LSB in amperes for a $0.01\ \Omega$ shunt with a 50 V/V amplifier.

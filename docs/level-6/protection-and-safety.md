@@ -86,6 +86,32 @@ A fault tree works from a top-level hazard down to component failures, using AND
 
 **Worked example 22.** A hazard needs both a sensor failure and a controller failure, each with probability $10^{-3}$. The AND gives $P = 10^{-6}$. If the same hazard occurs on either failure alone, the OR gives $P \approx 2\times10^{-3}$. The AND structure is much safer, so a design should use redundancy or independent detection to turn OR paths into AND paths.
 
+## Reverse-polarity protection
+
+A series diode blocks reverse input, but it costs a forward drop in normal operation. A MOSFET used as an ideal diode has a much lower drop.
+
+**Worked example 59.** At $10\ \text{A}$, a series diode with $0.5\ \text{V}$ drop dissipates $5\ \text{W}$. A MOSFET with $10\ \text{m}\Omega$ dissipates $10^2\cdot0.010 = 1\ \text{W}$. The MOSFET option needs a control circuit to turn on only when the input is correct.
+
+## Ground-fault detection
+
+A ground-fault detector senses the imbalance between the outgoing and returning current. In many installations, a residual-current device trips at $30\ \text{mA}$ for personal protection. The exact threshold and its response time come from the applicable installation or product standard.
+
+## Isolation monitoring
+
+An ungrounded DC system, such as an EV traction bus, measures the insulation resistance between its live conductors and the chassis. A fall below the required value isolates the bus. Check the required minimum insulation resistance per volt of working voltage in the standard for your product.
+
+## Short-circuit, overvoltage, and undervoltage protection
+
+Short-circuit protection trips on a current that far exceeds the normal load, and it must act within the device's withstand time, as in worked example 19. Overvoltage protection clamps or shuts down when the bus or output exceeds its limit. Undervoltage protection, usually UVLO on the gate-driver supply, keeps switches off when the supply is too low to drive them fully.
+
+## Inrush-current limiting and fault-tolerant design
+
+Inrush-current limiting uses the precharge and soft-start methods above to keep the charging current within a device's surge rating. Fault-tolerant design lets a system keep operating, possibly in a degraded mode, after a single fault. It needs redundancy and fault detection, and it must not share a common failure path between the redundant parts.
+
+## Safety standards, failure-mode analysis, and protection validation
+
+The applicable safety standard depends on the product and market. The functional safety standards in the section above set the process, and product safety standards such as IEC 62368-1 set the hazard limits. Failure-mode analysis is the FMEA described above, applied to each protection function. Protection validation tests each function with an injected fault and records the measured response time and the final state, so the result can be compared with the requirement.
+
 ## Practice problems
 
 **Problem 1.** A protection path takes $0.8\ \mu\text{s}$ to detect and $0.6\ \mu\text{s}$ to turn off. The device survives $2.5\ \mu\text{s}$ of short circuit. Is the protection fast enough?

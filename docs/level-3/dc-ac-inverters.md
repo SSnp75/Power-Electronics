@@ -87,6 +87,10 @@ $$
 
 For a 50 Hz grid and a 10 kHz switching frequency, this resonance sits between the grid frequency and the switching frequency, which is the usual placement for an LCL filter. Check the damping, because the resonance itself must not be excited by grid or control dynamics.
 
+## Harmonic filtering and multilevel modulation
+
+Multilevel inverters reduce the harmonic content of the output for a given switching frequency, because each added level shrinks the voltage step between transitions. Multilevel modulation uses level-shifted carriers or space-vector methods to place the switching states, as detailed in [Modulation techniques](../level-4/modulation-techniques.md). Any remaining harmonics go to the LCL filter described above.
+
 ## Practice problems
 
 **Problem 1.** A full-bridge inverter runs from a $400\ \text{V}$ DC bus with SPWM at $m = 0.8$. Find the fundamental output amplitude.

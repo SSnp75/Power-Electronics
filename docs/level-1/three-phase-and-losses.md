@@ -90,6 +90,10 @@ $$
 
 At this frequency the capacitive loss alone is 0.8 W, so it can dominate the device's power budget.
 
+## Total harmonic distortion and harmonic filtering
+
+Total harmonic distortion (THD) is the ratio of the RMS value of the harmonics to the fundamental, as defined above. A harmonic filter is a passive or active network that removes specific harmonics from the line. A passive filter is a tuned LC branch at the harmonic frequency, and an active filter injects the opposite harmonic current. Both reduce the distortion that a load draws from the grid.
+
 ## Practice problems
 
 **Problem 1.** A balanced three-phase load takes $15\ \text{A}$ from a $208\ \text{V}$ line-to-line supply at a power factor of $0.9$. Find $P$, $Q$, and $S$.

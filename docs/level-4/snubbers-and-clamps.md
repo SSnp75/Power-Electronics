@@ -38,9 +38,9 @@ $$
 
 Loss rises with $C_s$ and $f_{sw}$ in proportion, so the RC snubber is a poor choice at high power and high frequency. Use it at low power, or use a resonant or active method.
 
-## RCD clamp
+## RCD snubber and RCD clamp
 
-A flyback or forward converter's leakage inductance $L_{lk}$ stores energy that the transformer does not transfer to the secondary. Without a clamp, this energy drives the switch voltage up. An RCD clamp (a resistor, capacitor, and diode across the primary) holds the voltage near the clamp level $V_c$ and dissipates the leakage energy in the resistor.
+An RCD snubber or clamp is the same resistor, capacitor, and diode network used across a transformer primary. A flyback or forward converter's leakage inductance $L_{lk}$ stores energy that the transformer does not transfer to the secondary. Without a clamp, this energy drives the switch voltage up. An RCD clamp (a resistor, capacitor, and diode across the primary) holds the voltage near the clamp level $V_c$ and dissipates the leakage energy in the resistor.
 
 The clamp power is
 
@@ -79,6 +79,10 @@ A transient voltage suppressor (TVS) diode clamps a surge at a set voltage. It i
 ## Snubber thermal analysis
 
 The snubber resistor dissipates its energy as heat, so its power rating and derating follow the same rules as any power component. A common practice derates a resistor to half its rating. Check the snubber's power at the worst-case voltage, frequency, and current, and confirm the resistor's surface temperature at the worst-case ambient.
+
+## Leakage-energy management and damping-network design
+
+Leakage energy in a transformer, $\tfrac{1}{2}L_{lk}I^2$, must leave the switch at turn-off. Management means either clamping it (RCD or active clamp) or damping the resonance it forms with the switch capacitance. A damping network is a resistor, alone or with a capacitor, sized near the loop's characteristic impedance $Z_0 = \sqrt{L/C_{oss}}$, as in worked example 33. Its loss, $C_s V^2 f$ for an RC snubber, must fit the thermal budget.
 
 ## Practice problems
 

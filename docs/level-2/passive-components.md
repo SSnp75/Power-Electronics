@@ -80,6 +80,20 @@ A class II ceramic (X7R or X5R) can lose a large share of its rated capacitance 
 
 A common-mode choke has two windings on one core, wound so that differential current flux cancels. It presents high impedance to common-mode current and little impedance to the differential line current. A differential-mode inductor is a plain inductor in the line. The choke, together with the X and Y capacitors, forms the EMI filter covered in [Level 6](../level-6/thermal-emi-reliability.md).
 
+## Polymer capacitors
+
+A polymer aluminum capacitor replaces the liquid electrolyte with a conductive polymer. Its ESR is low and stable over temperature, and its ripple-current rating is high for its size. Its capacitance per volume is lower than a wet electrolytic, and it can fail short, so its voltage derating matters.
+
+## Supercapacitors
+
+A supercapacitor stores energy electrostatically in a double layer, with very high capacitance and low voltage per cell. It buffers short, high-power events. Its energy is $E = \tfrac{1}{2}CV^2$, and its usable energy runs from its full voltage down to the minimum voltage of the converter that uses it.
+
+**Worked example 60.** A $100\ \text{F}$ supercapacitor charged to $2.5\ \text{V}$ stores $0.5\cdot100\cdot6.25 = 312\ \text{J}$. If the converter needs $1.5\ \text{V}$ minimum, the usable energy is $0.5\cdot100\cdot(6.25 - 2.25) = 200\ \text{J}$.
+
+## Capacitor aging
+
+Electrolytic capacitors lose capacitance and gain ESR as the electrolyte dries out. The electrolytic lifetime rule earlier on this page describes the temperature effect. A design should check ESR and capacitance at end of life, not at the start.
+
 ## Practice problems
 
 **Problem 1.** A $2\ \text{A}$ RMS current flows through a $50\ \text{m}\Omega$ capacitor ESR. Find the heat in the capacitor.

@@ -104,6 +104,13 @@ A digital twin is a simulation model that runs in step with a physical converter
 
 Optimization tools search design spaces for topology, magnetics, and control settings that meet a cost function. They are useful when many parameters interact, such as switching frequency, inductance, and device choice. Their results are only as good as the models and constraints behind them, so verify any optimized design with simulation and measurement. Treat a suggested design as a candidate, not a result.
 
+## Summary of the advanced topic areas
+
+- **Advanced SiC and GaN converters:** converter designs that use the device properties in [Power device physics](../level-2/power-device-physics.md) to reach higher frequency and density.
+- **High-power-density converters:** designs that raise output per volume, constrained by the thermal limits in [Thermal, EMI, and reliability](../level-6/thermal-emi-reliability.md).
+- **Power supply on chip and advanced power packaging:** integration of the power stage into the die or package, covered in the packaging and on-chip sections above.
+- **Multilevel power converters:** the multilevel topologies in [DC-AC inverters](../level-3/dc-ac-inverters.md), extended to high voltage.
+
 ## Practice problems
 
 **Problem 1.** A converter at $1\ \text{MHz}$ has a switching energy of $50\ \text{nJ}$ per transition and two transitions per cycle. Find the switching loss. Then find the loss at $500\ \text{kHz}$.

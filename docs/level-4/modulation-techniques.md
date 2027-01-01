@@ -88,6 +88,18 @@ Selective harmonic elimination (SHE) chooses the switching angles within one qua
 
 SHE lowers the harmonic content at a low switching frequency, which cuts switching loss. Its drawback is the need for a precomputed table and a response that is slower to change than PWM.
 
+## Quasi-resonant switching
+
+Quasi-resonant switching turns a switch on at the valley of the resonant voltage across it, where the voltage is at or near its minimum. Turning on at the valley cuts the capacitive turn-on loss, as derived in [Three-phase power and losses](../level-1/three-phase-and-losses.md). The switching frequency varies with the line and load, because the valley occurs at a point set by the resonance.
+
+## Transition-mode switching
+
+Transition-mode (or boundary-mode) switching operates at the boundary between continuous and discontinuous conduction. The switch turns on when the inductor current reaches zero, so the diode reverse-recovery loss disappears. The frequency varies with the operating point, which is the same trade-off described for boundary conduction mode in [Advanced non-isolated converters](../level-3/advanced-non-isolated.md).
+
+## Bipolar PWM and multilevel modulation
+
+Bipolar PWM switches each output between $+V_{dc}$ and $-V_{dc}$ in every period. It is simpler than unipolar PWM, but its output ripple frequency equals the switching frequency, which makes the filter larger. Multilevel modulation extends this by using several carriers or level-shifted references, so the output steps through more voltage levels and the ripple falls, as explained in [DC-AC inverters](../level-3/dc-ac-inverters.md).
+
 ## Practice problems
 
 **Problem 1.** A triangular carrier has amplitude $V_{tri} = 2\ \text{V}$. Find the duty cycle for a control voltage of $1.5\ \text{V}$.

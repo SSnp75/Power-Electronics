@@ -95,6 +95,52 @@ Numerical integration (for example, the forward Euler or Runge-Kutta methods) is
 
 Statistical tools appear in component tolerance stack-ups and reliability. A typical case is the root-sum-square of independent tolerances: $\Delta_{total} = \sqrt{\sum \Delta_i^2}$.
 
+## Calculus and ordinary differential equations
+
+A first-order linear ODE $y' + ay = f(t)$ has the solution $y(t) = e^{-at}\!\int e^{at}f(t)\,dt$, which is how the RL and RC responses in [Circuit transients](circuit-transients.md) are derived. Calculus also gives the averages and RMS values used throughout: the RMS of a waveform is the square root of the mean of its square, $\sqrt{\frac{1}{T}\int_0^T x^2\,dt}$.
+
+## Linear algebra
+
+Nodal analysis, state-space models, and the least-squares fit of a measured transfer function all reduce to solving $A\mathbf{x} = \mathbf{b}$.
+
+**Worked example 4.** Solve $\begin{bmatrix}2 & 1\\1 & 3\end{bmatrix}\mathbf{x} = \begin{bmatrix}5\\10\end{bmatrix}$. The determinant is $5$, so $\mathbf{x} = \tfrac{1}{5}\begin{bmatrix}3 & -1\\-1 & 2\end{bmatrix}\begin{bmatrix}5\\10\end{bmatrix} = \begin{bmatrix}1\\3\end{bmatrix}$. Check: $2 + 3 = 5$ and $1 + 9 = 10$.
+
+## Complex numbers
+
+A phasor is a complex number. For $z = a + jb$, the magnitude is $|z| = \sqrt{a^2 + b^2}$, and the angle is $\arctan(b/a)$. Euler's form $e^{j\theta} = \cos\theta + j\sin\theta$ turns multiplication into rotation.
+
+**Worked example 5.** For $z = 3 + j4$: $|z| = 5$ and the angle is $53.1^\circ$. Its impedance role is the same as in [Circuit analysis methods](circuit-theory-methods.md).
+
+## Optimization
+
+Many design choices minimize a sum of competing losses. A switching loss that rises with frequency and a magnetic loss that falls with it have a minimum between them.
+
+**Worked example 6.** Take $P(f) = 0.5f + 20/f$, with $f$ in kHz, as a model of switching loss plus magnetic loss. Setting $dP/df = 0.5 - 20/f^2 = 0$ gives $f = \sqrt{40} = 6.3$ kHz. Check the minimum with the second derivative, which is positive.
+
+## Probability and tolerance
+
+Independent tolerances combine as a root-sum-square, not a straight sum. Worst-case stacking is a separate and more pessimistic check.
+
+**Worked example 7.** A divider with components of $\pm5\%$ and $\pm3\%$ tolerance has an RSS tolerance of $\sqrt{5^2 + 3^2} = 5.8\%$ and a worst-case tolerance of $8\%$. Use the RSS value for typical yield and the worst case when a failure would be dangerous.
+
+## Nonlinear dynamics
+
+Converters with current-mode control, hysteresis, or a saturating inductor are nonlinear. Their small-signal model is valid only near the operating point. A subharmonic oscillation at duty cycles above $50\%$, covered in [Feedback control methods](../level-5/feedback-control-methods.md), is a nonlinear effect that a linear model cannot show.
+
+## Numerical simulation
+
+A circuit simulator solves the model in time steps. Choose a step size small enough to resolve the fastest time constant, a common rule being at least $20$ to $50$ steps per switching period for switched waveforms. Too large a step hides switching detail, and too small a step makes the run slow. Check the result by changing the step size and confirming that the answer does not move.
+
+## Fourier transform and differential and integral calculus
+
+The Fourier series covers periodic signals. The Fourier transform extends the idea to signals that are not periodic, by writing them as a continuous sum of sinusoids, $X(f) = \int x(t)e^{-j2\pi ft}\,dt$. Converter waveforms are periodic, so the series is the usual tool, and the transform is used for pulses and for transient spectra.
+
+Differential and integral calculus underlie every result on this page: the derivative gives the slope in the inductor equation $v = L\,di/dt$, and the integral gives the charge $q = \int i\,dt$ that a capacitor stores.
+
+## Nonlinear dynamical systems
+
+A nonlinear system has behavior that a linear model misses. Examples in converters are subharmonic oscillation in current-mode control and the chaos-like bifurcations that appear in some digital loops at high gain. Analysis tools include phase portraits and simulation over the full operating range.
+
 ## Practice problems
 
 **Problem 1.** Find the RMS value of a $\pm 10\ \text{V}$ square wave, and the ratio of its third-harmonic amplitude to the fundamental.

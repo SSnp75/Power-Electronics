@@ -78,6 +78,22 @@ At high current, a laminated busbar replaces wires. Its two conductors are separ
 
 A power module packages several switches and their interconnects. Its internal parasitic inductance is set by the manufacturer. Your PCB and busbar must connect to the module's terminals without adding more inductance than the datasheet assumes. Follow the module's recommended layout, which usually shows the loop geometry, the gate-drive connections, and the decoupling placement.
 
+## Grounding strategies
+
+Grounding sets the return path for every current. A solid ground plane gives the lowest-impedance return for the switching loop, as in the multilayer stackup above. Keep the power return and the signal return separate near the noisy parts, and join them at one point, usually at the connector or the input filter, so that switching return current does not flow through the sensitive signal circuits.
+
+## High-current PCB layout and switching-current loops
+
+High-current PCB layout depends on the same rules as the switching loop above: a short, wide current path, a solid plane underneath, and vias sized to the current. Keep each high-current loop as small as the package allows.
+
+## Power-ground versus signal-ground
+
+High-current returns and sensitive sense signals should share no path. A sense ground that carries switching current shifts by the drop across the shared path, which corrupts the measurement. Route the sense lines from a Kelvin point on the shunt, and keep them away from the power return, as covered in [Current-sense routing](#current-sense-routing).
+
+## High-voltage PCB layout
+
+High-voltage boards need creepage and clearance distances that match the working voltage and the pollution degree, as set by the standard. Add slots or conformal coating where the spacing is tight, and keep high-voltage traces away from low-voltage connectors and test points.
+
 ## Practice problems
 
 **Problem 1.** A switching loop of $8\ \text{nH}$ carries a current that turns off at $di/dt = 1.5\ \text{A/ns}$. Find the voltage overshoot. If the device is rated 650 V and the bus is 400 V, does the overshoot fit?

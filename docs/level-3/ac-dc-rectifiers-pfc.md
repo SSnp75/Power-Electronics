@@ -78,6 +78,18 @@ A three-phase active rectifier uses six switches in a bridge and a boost-type in
 
 A bidirectional converter (an active front end) works as a rectifier when power flows from the grid and as an inverter when power flows back. Grid-tied battery systems and regenerative motor drives use this topology.
 
+## Single-phase and three-phase diode rectifiers
+
+A single-phase diode rectifier feeds a capacitor. The output voltage follows the peak of the input, and the current flows in short pulses, as described above. A three-phase diode rectifier (six-pulse bridge) produces a DC voltage of $1.35\,V_{LL}$ with a ripple at six times the line frequency, which is lower than the single-phase ripple at the same power.
+
+## Interleaved PFC
+
+Interleaved PFC runs two or more boost stages out of phase. It shares the current, lowers the input and output ripple, and uses smaller magnetics per phase. Its design follows the interleaving rule in [Modulation techniques](../level-4/modulation-techniques.md).
+
+## PWM and regenerative rectifiers
+
+A PWM rectifier is an active rectifier: its switches shape the input current to follow the grid voltage, so it draws near-sinusoidal current at unity power factor. A regenerative rectifier is a PWM rectifier that can reverse power flow and return energy to the grid, which is how a motor drive or an elevator returns braking energy. The control and filter follow the rules in [DC-AC inverters](dc-ac-inverters.md).
+
 ## Practice problems
 
 **Problem 1.** A single-phase bridge with a large capacitor is fed from $230\ \text{V}$ RMS. Find the DC output voltage when the capacitor is large enough to hold the peak.

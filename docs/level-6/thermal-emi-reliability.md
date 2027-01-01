@@ -92,6 +92,52 @@ A test at $85\ \text{°C}$ that runs for 1000 hours represents about 26 000 hour
 
 Failure rates add for components in series. A failure rate in FIT (failures per $10^9$ device-hours) gives the MTBF as $10^9/\lambda_{FIT}$ hours.
 
+## Heat-sink selection
+
+Choose a heat sink that keeps the junction below its limit at the worst-case ambient. Solve the thermal chain for the sink-to-ambient resistance:
+
+$$
+R_{\theta SA,max} = \frac{T_{j,max} - T_a}{P} - (R_{\theta JC} + R_{\theta CS})
+$$
+
+**Worked example 52.** A $4\ \text{W}$ device with $T_{j,max} = 125\ \text{°C}$, $T_a = 50\ \text{°C}$, and $R_{\theta JC} + R_{\theta CS} = 2\ \text{°C/W}$ needs $R_{\theta SA} \le (75/4) - 2 = 16.75\ \text{°C/W}$.
+
+## Forced-air and liquid cooling
+
+Forced air raises the heat transfer of a sink by moving air over its fins. Liquid cooling carries heat away in a coolant loop. The coolant temperature rise is
+
+$$
+P = \dot m\, c_p\, \Delta T
+$$
+
+**Worked example 53.** Water ($c_p = 4186\ \text{J/(kg·K)}$) flowing at $0.1\ \text{kg/s}$ removes $2\ \text{kW}$ with a rise of $2000/(0.1\cdot4186) = 4.8\ \text{K}$. A liquid loop keeps the coolant close to its inlet temperature, which lets the devices run cooler than air cooling at the same loss.
+
+## Thermal interface materials
+
+A thermal interface material (TIM) fills the gap between a device and its sink. Its thermal resistance is $R = t/(kA)$, where $t$ is the thickness, $k$ the conductivity, and $A$ the area.
+
+**Worked example 54.** A $50\ \mu\text{m}$ layer of TIM with $k = 3\ \text{W/(m·K)}$ over $1\ \text{cm}^2$ gives $R = 50\times10^{-6}/(3\cdot10^{-4}) = 0.17\ \text{°C/W}$. A thinner, better-conducting layer cuts this value, and the mounting pressure sets the final thickness.
+
+## Hotspot identification and infrared thermography
+
+A hotspot is the device or region with the highest temperature, which sets the design margin. Infrared thermography maps surface temperature. Its readings depend on emissivity, so calibrate the camera against a thermocouple, and remember that a camera sees the surface, not the junction.
+
+## Electrothermal simulation
+
+Losses depend on temperature, and temperature depends on losses. An electrothermal simulation iterates between the two until they settle. It shows runaway behavior that a single-pass estimate misses.
+
+## Temperature-dependent losses and thermal derating
+
+A conductor's resistance rises with temperature:
+
+$$
+R(T) = R_{25}\left[1 + \alpha(T - 25)\right], \qquad \alpha \approx 0.0039\ \text{/K for copper}
+$$
+
+**Worked example 55.** A $10\ \text{m}\Omega$ conductor at $100\ \text{°C}$ has $R = 0.010\cdot(1 + 0.0039\cdot75) = 12.9\ \text{m}\Omega$, which is $29\%$ more loss.
+
+Thermal derating reduces the allowed current or power above a set temperature. A linear derating from full rating at $50\ \text{°C}$ to zero at $125\ \text{°C}$ gives $50\%$ of rated power at $87.5\ \text{°C}$.
+
 ## Practice problems
 
 **Problem 1.** A converter's hot-spot device dissipates $3\ \text{W}$ with $R_{\theta JA} = 25\ \text{°C/W}$. The ambient is $60\ \text{°C}$, and the maximum junction temperature is $125\ \text{°C}$. Does the design pass? If not, what is the largest allowed $R_{\theta JA}$?

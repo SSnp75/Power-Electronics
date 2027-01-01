@@ -55,45 +55,57 @@ nav:
   - Roadmap: roadmap.md
   - Level 1 - Fundamentals:
       - level-1/index.md
+      - Circuit analysis methods: level-1/circuit-theory-methods.md
       - Circuit transients: level-1/circuit-transients.md
       - Three-phase power and losses: level-1/three-phase-and-losses.md
       - Mathematics for power electronics: level-1/math-for-power-electronics.md
+      - Electromagnetic fundamentals: level-1/electromagnetics.md
+      - Semiconductor physics: level-1/semiconductor-physics.md
   - Level 2 - Power devices:
       - level-2/index.md
       - Devices, losses, and gate drive: level-2/devices-and-gate-drive.md
-      - Passive components: level-2/passive-components.md
+      - Power device physics and selection: level-2/power-device-physics.md
       - Gate driver engineering: level-2/gate-driver-engineering.md
+      - Passive components: level-2/passive-components.md
   - Level 3 - Converter topologies:
       - level-3/index.md
       - Buck, boost, and buck-boost: level-3/buck-boost-families.md
       - Advanced non-isolated converters: level-3/advanced-non-isolated.md
       - Isolated DC-DC converters: level-3/isolated-dc-dc.md
+      - Resonant and variant converters: level-3/resonant-and-variant-converters.md
       - AC-DC rectifiers and PFC: level-3/ac-dc-rectifiers-pfc.md
       - DC-AC inverters: level-3/dc-ac-inverters.md
       - AC-AC converters: level-3/ac-ac-converters.md
   - Level 4 - Advanced design:
       - level-4/index.md
       - Magnetics and loss budgets: level-4/magnetics-and-losses.md
+      - Magnetic materials and loss models: level-4/magnetic-materials-and-loss-models.md
       - Modulation techniques: level-4/modulation-techniques.md
       - Snubbers and clamps: level-4/snubbers-and-clamps.md
   - Level 5 - Modeling and control:
       - level-5/index.md
+      - Converter modeling and stability: level-5/modeling-and-stability.md
       - Small-signal models and compensation: level-5/small-signal-and-compensation.md
+      - Feedback control methods: level-5/feedback-control-methods.md
       - Digital power control: level-5/digital-power-control.md
   - Level 6 - Hardware, EMI, and reliability:
       - level-6/index.md
       - Thermal, EMI, and reliability: level-6/thermal-emi-reliability.md
+      - EMI measurement and design: level-6/emi-measurement-and-design.md
       - PCB design: level-6/pcb-design.md
       - Protection and functional safety: level-6/protection-and-safety.md
+      - Reliability testing: level-6/reliability-testing.md
   - Level 7 - Applications:
       - level-7/index.md
       - Solar, grid, and motor drives: level-7/solar-grid-motor.md
+      - Renewable energy converters: level-7/renewable-energy-converters.md
       - Motor drives and industrial power: level-7/motor-drives.md
       - EV power electronics: level-7/ev-power-electronics.md
       - High-reliability systems: level-7/high-reliability-systems.md
   - Level 8 - Architecture:
       - level-8/index.md
       - Architecture trade-offs: level-8/architecture-tradeoffs.md
+      - System architecture and process: level-8/system-architecture-process.md
       - Advanced technologies: level-8/advanced-technologies.md
   - Projects: projects/index.md
   - Resources: resources.md

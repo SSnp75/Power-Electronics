@@ -56,6 +56,10 @@ A variable-frequency drive (VFD) with constant volts-per-hertz control keeps the
 
 Direct torque control (DTC) selects inverter switching states directly from hysteresis comparators on torque and flux, without a current loop or a PWM carrier. It responds quickly to torque commands, but its switching frequency varies, which makes EMI and acoustic noise harder to control.
 
+## Current regulation
+
+Current regulation is the inner loop of every motor drive. It holds the phase or $d$-$q$ currents at their reference, with a bandwidth well above the speed loop. A fast current loop gives the torque response, and its limit protects the inverter and the motor.
+
 ## Sensorless control
 
 A sensorless drive estimates the rotor angle from the motor's electrical signals, using back-EMF or a model-based observer. Back-EMF is proportional to speed, so it vanishes at standstill. Sensorless drives therefore need a different method at low speed, such as high-frequency injection, and they usually use an encoder or Hall sensors for starting.

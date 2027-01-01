@@ -47,6 +47,10 @@ A solid-state transformer (SST) replaces a 50 or 60 Hz iron-core transformer wit
 
 The SST reduces the size and weight of the transformer, adds voltage regulation and fault isolation, and allows bidirectional power flow. Its cost and reliability at medium voltage are the main open questions.
 
+## Solid-state AC switches
+
+A solid-state AC switch is a pair of anti-series power devices, such as two MOSFETs or IGBTs with common source, that blocks or conducts in both directions. It replaces an electromechanical relay in applications that need fast, silent switching. The controlled AC voltage and matrix converter both build on this switch as their basic element.
+
 ## Practice problems
 
 **Problem 1.** A TRIAC controls a $230\ \text{V}$ RMS resistive load at a firing angle of $120^\circ$. Find the output RMS voltage.
